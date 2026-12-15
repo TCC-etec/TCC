@@ -1,28 +1,28 @@
 # Plano técnico inicial — TCC Vicentinos
 
-Este documento registra as escolhas técnicas iniciais e os critérios para evoluir o sistema. As decisões de domínio continuam abertas até os fluxos do projeto serem confirmados.
+Este documento registra as escolhas técnicas iniciais. O roteiro oficial resumido em `docs/ROTEIRO_PROJETO.md` é a referência principal para escopo, prazos e regras de negócio; consulte-o antes de implementar ou alterar decisões de produto.
 
 ## Estado atual do repositório
 
-- `Main` continua como branch padrão e sem arquivos de aplicação.
-- `Website`, `App-mobile` e `Backend` mantêm os protótipos separados por branch.
-- Ao integrar as aplicações, a estrutura final recomendada é um monorepo com `apps/web`, `apps/mobile` e `apps/api`. Cada aplicação terá seu próprio `package.json`; contratos compartilhados só serão extraídos quando houver necessidade concreta.
+- `Main` continua como branch padrão e sem arquivos de aplicação; alinhar com a equipe sua função de integração.
+- `Website`, `App-mobile` e `Backend` mantêm as frentes separadas por branch; os dois frontends consomem a API central.
+- Manter Website e mobile como aplicações distintas. O roteiro não pede migrar o Website para Expo/React Native Web dentro do prazo.
 - O branch `App-mobile` usa hífen porque o Git não aceita espaços em nomes de branches.
 
 ## Tecnologias e onde serão usadas
 
 | Área | Escolha inicial | Uso |
 | --- | --- | --- |
-| Website | React, TypeScript, Vite e React Router | Interface web e rotas em `apps/web` (atualmente branch `Website`). |
-| Aplicativo | React Native, Expo, TypeScript e Expo Router | Telas e navegação mobile em `apps/mobile` (atualmente branch `App-mobile`). Instalar bibliotecas Expo com `npx expo install` para respeitar a versão do SDK. |
-| API | Node.js 24 LTS, TypeScript e Express 5 | API HTTP em `apps/api` (atualmente branch `Backend`). Node 24 é uma linha LTS e atende aos requisitos publicados pelo Expo SDK 58. |
-| Banco | PostgreSQL no Neon e Prisma ORM 7 | Schema, geração do client e migrations em `apps/api/prisma`. O Prisma CLI usa a URL direta; a API usa a URL pooled do Neon com `@prisma/adapter-neon`. |
-| Validação | Zod | Validar variáveis de ambiente e dados de entrada na API. Reaproveitar contratos entre aplicações somente após estabilizar os fluxos e definir como compartilhar pacotes. |
-| Proteções HTTP | Helmet e CORS | Cabeçalhos de segurança e origens permitidas na API. O CORS deve ser configurado com os domínios reais antes de publicar. |
-| Requisições web/mobile | `fetch` nativo | Comunicação com a API. Não adicionar Axios enquanto `fetch` atender aos casos necessários. |
-| Interface visual | Componentes próprios e estilos nativos | Evitar uma biblioteca visual antes de conhecer a identidade visual e os componentes necessários. |
+| Website | React, TypeScript, Vite e React Router | Interface principal da primeira versão na branch `Website`. |
+| Aplicativo | React Native, Expo, TypeScript e Expo Router | Aplicativo complementar na branch `App-mobile`; instalar módulos Expo com `npx expo install`. |
+| API | Node.js 22+ (usar uma linha LTS suportada), TypeScript e Express 5 | API HTTP na branch `Backend`, com autenticação, autorização, regras e auditoria. |
+| Banco | PostgreSQL no Neon e Prisma ORM 7 | Schema e migrations na branch `Backend`. Prisma CLI usa URL direta; a API usa URL pooled com `@prisma/adapter-neon`. |
+| Validação | Zod | Validar dados recebidos na API; compartilhar contratos só quando a estrutura entre branches estiver definida. |
+| Proteções HTTP | Helmet e CORS | Cabeçalhos de segurança e origens permitidas; configurar CORS com os domínios reais antes de publicar. |
+| Requisições web/mobile | `fetch` nativo | Comunicação com a API; não adicionar Axios enquanto `fetch` atender aos fluxos. |
+| Interface visual | Componentes próprios e estilos nativos | Evitar biblioteca visual até haver necessidade validada de componentes adicionais. |
 
-Expo SDK 58 associa versões compatíveis de React Native e React e recomenda instalar módulos Expo pela ferramenta `expo install`. Express 5 suporta rotas e middleware atuais. Prisma 7 usa driver adapters e configuração do CLI em `prisma.config.ts`; para Neon, o adapter oficial é `@prisma/adapter-neon`.
+Expo SDK 58 associa versões compatíveis de React Native e React e recomenda instalar módulos Expo pela ferramenta `expo install`. Express 5 suporta rotas e middleware atuais. Prisma 7 usa driver adapters e configuração do CLI em `prisma.config.ts`; para Neon, o adapter oficial é `@prisma/adapter-neon`. A identidade visual está definida no roteiro do projeto.
 
 ## Organização prevista
 
@@ -53,7 +53,7 @@ Expo SDK 58 associa versões compatíveis de React Native e React e recomenda in
 
 ## Plano de dados inicial
 
-O primeiro schema propõe somente contas de acesso do sistema (`User`) com papéis básicos de administrador e voluntário. Não inclui dados de famílias, atendimentos, endereços, doações ou saúde: essas decisões dependem de confirmar o que o TCC precisa registrar e quem poderá consultar cada dado.
+O schema inicial local propõe somente contas de acesso (`User`) com papéis básicos. A migration `20261215120000_init` ainda não foi aplicada e é apenas uma proposta temporária criada antes da leitura do roteiro. Na Semana 2, validar o ER completo do MVP com a equipe/instituição e revisar ou substituir essa migration antes de aplicá-la em desenvolvimento. O escopo inclui membros, conferências, participação no Conselho, famílias, eventos, produtos, movimentações de estoque, modelos e distribuições de bolsas, anexos e auditoria. Visitas/atendimentos seguem condicionais à confirmação institucional.
 
 Antes de acrescentar entidades de pessoas atendidas, definir finalidade, dados realmente necessários, acesso por papel, retenção e forma de correção ou remoção. Não armazenar senhas em texto puro; o campo previsto comporta somente hash produzido por uma biblioteca de autenticação a ser escolhida ao implementar login.
 
@@ -89,8 +89,8 @@ Antes de acrescentar entidades de pessoas atendidas, definir finalidade, dados r
 
 ## Próximas decisões
 
-1. Confirmar os principais fluxos: gestão de voluntários, famílias atendidas, pedidos de ajuda, doações, estoque, visitas ou outros.
-2. Definir perfis de acesso e regras para consultar ou alterar cada tipo de dado.
-3. Ajustar o schema às entidades confirmadas e revisar a migration inicial.
-4. Definir autenticação e ciclo de vida dos dados antes de implementar login e cadastros.
-5. Integrar as branches como aplicações separadas em `apps/` e validar uma chamada real entre frontend e API.
+1. Validar com a instituição os pontos em aberto listados no roteiro, inclusive a matriz de permissões e o escopo de visitas.
+2. Produzir e revisar o diagrama ER com as entidades conceituais do MVP antes de criar as próximas migrations.
+3. Corrigir `DIRECT_URL` para usar a conexão Neon sem pooler antes de aplicar migrations; manter segredos fora do Git.
+4. Definir autenticação, armazenamento protegido de atas e acesso inicial de administração antes de publicar esses fluxos.
+5. Seguir as entregas semanais e critérios de produção do roteiro, priorizando Website e API e mantendo o mobile encaminhado.
