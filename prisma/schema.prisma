@@ -1,10 +1,50 @@
+/// Configura a geração do cliente Prisma usado pelo backend.
 generator client {
+  /// Usa o gerador TypeScript atual do Prisma ORM 7.
   provider = "prisma-client"
+
+  /// Salva o client gerado dentro do código-fonte da API.
   output   = "../src/generated/prisma"
 }
 
+/// Define o tipo de banco usado por este projeto.
 datasource db {
+  /// Usa PostgreSQL, compatível com o banco hospedado no Neon.
   provider = "postgresql"
 }
 
-// Adicione os modelos do projeto aqui.
+/// Define os perfis que podem acessar inicialmente o sistema.
+enum UserRole {
+  /// Permite administrar configurações e contas do sistema.
+  ADMIN
+
+  /// Representa um voluntário com acesso operacional.
+  VOLUNTEER
+}
+
+/// Guarda as contas que podem entrar nas aplicações do projeto.
+model User {
+  /// Identificador UUID estável para referências entre tabelas.
+  id           String   @id @default(uuid()) @db.Uuid
+
+  /// Nome para identificação da pessoa nas interfaces.
+  name         String   @db.VarChar(120)
+
+  /// E-mail de login, normalizado pela aplicação e único no banco.
+  email        String   @unique @db.VarChar(254)
+
+  /// Hash de senha; nunca deve receber nem armazenar senha em texto puro.
+  passwordHash String   @db.VarChar(255)
+
+  /// Perfil inicial usado futuramente para autorizar operações.
+  role         UserRole @default(VOLUNTEER)
+
+  /// Permite bloquear o acesso sem apagar o histórico da conta.
+  isActive     Boolean  @default(true)
+
+  /// Momento em que o registro foi criado no banco.
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  /// Atualizado automaticamente quando o registro é alterado.
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+}

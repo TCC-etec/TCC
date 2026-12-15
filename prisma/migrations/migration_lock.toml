@@ -1,0 +1,2 @@
+# The provider identifies the database type used by these migrations.
+provider = "postgresql"
