@@ -1,13 +1,28 @@
 # Roteiro de referência — SSVP Tech
 
-Este é o resumo persistente do roteiro oficial do projeto. Use-o como referência de produto e prazo ao planejar, implementar, testar ou revisar alterações. O PDF original, versão 1.0 de 12/12/2026, está em `C:\Users\Fernando\Downloads\roteiro_ssvp_tech (1).pdf`.
+Este é o resumo persistente do roteiro oficial e das decisões posteriores da instituição. Use-o junto de `docs/DECISOES_INSTITUICAO.md` e `docs/PLANO_DE_EXECUCAO.md`. As respostas mais recentes da instituição prevalecem quando alteram o PDF original, versão 1.0 de 12/12/2026, disponível em `C:\Users\Fernando\Downloads\roteiro_ssvp_tech (1).pdf`.
+
+## Atualização validada em 16/12/2026
+
+- Não há data de entrega definida. A equipe vai priorizar qualidade e concluir por etapas verificáveis.
+- Anexos e upload de documentos foram retirados do MVP. Não construir armazenamento de arquivos nesta fase.
+- Visitas/atendimentos entram no MVP. Cada visita registra família, data e descrição.
+- A instituição orientou que o saldo de estoque possa ficar negativo. Se houver divergência, gerar alerta de manutenção; um responsável verifica o estoque físico, corrige o registro, encerra o alerta e avisa todos sobre a importância do registro correto. Saldo negativo acontecerá apenas quando houver conflito de dados, ou seja, quando alguém marcar uma movimentação de retirada do estoque com um valor maior do que tinha registrado, após a correção, o dado negativo irá sumir
+- O software (Website e app) é para usuários cadastrados. Registros operacionais listados abaixo não exigem aprovação; ações protegidas exigem aprovação dos três responsáveis iniciais (Joaquim, Regina e Maura).
+- Cadastro de membro: CPF, e-mail, telefone, endereço e data de nascimento, usada para verificar idade mínima de 18 anos em movimentações.
+- Cargos do Conselho: Presidente, Vice-presidente, 1º/2º Tesoureiro, 1º/2º Secretário, Responsável pela Comissão de Jovens, Presidente da CCA, Presidente da DECOM, Responsável pela Escola de Capacitação Frederico Ozanam, Diretor de patrimônio e Diretor de eventos. As permissões por cargo serão mapeadas antes da implementação.
+- Todos os campos definidos para o cadastro familiar são obrigatórios, inclusive o período de acompanhamento negociado com a família e o estado de verificação de renda/residência.
+- Distribuições podem atender famílias ou outras organizações e combinar modelo de bolsa com itens avulsos.
+- O sistema exibe os calendários Vicentinos, Metropolitano e Central. Colisões entre eventos vicentinos e metropolitanos são verificadas externamente, sem bloqueio automático. Solicitações de inclusão/alteração de eventos são aprovadas pelos três responsáveis antes da gravação.
+- Os testes e a homologação serão conduzidos pela equipe do projeto. A instituição receberá a versão pronta para uso; Joaquim Inocêncio Coelho, Regina e Maura conduzirão o treinamento.
+- Backup solicitado: a cada três meses, acompanhado por Joaquim Inocêncio Coelho. A equipe deve avaliar se a frequência é suficiente para os dados operacionais antes de configurar produção.
 
 ## Objetivo e prazo
 
 - Projeto: sistema interno de gestão da Sociedade de São Vicente de Paulo, unidade Jardim Paulista.
-- Período definido: 15/12/2026 a 15/02/2027.
-- Meta de 15/02/2027: Website e API prontos para uso institucional real, após validação e preparação operacional; aplicativo mobile encaminhado e demonstrável.
-- Não tratar a entrega como apenas uma demonstração acadêmica: segurança, dados íntegros, testes, implantação, backup/restauração, treinamento e suporte fazem parte da entrega.
+- Sem data de entrega definida. A liberação ocorrerá quando a equipe concluir os critérios de qualidade, operação, treinamento e suporte.
+- Website e API são as superfícies principais; o aplicativo mobile atende aos fluxos operacionais definidos para Conselho e presidentes.
+- Tratar a entrega como software para uso real: segurança, dados íntegros, testes internos, implantação, backup/restauração, treinamento e suporte fazem parte do trabalho.
 - É um sistema de uma instituição, não um SaaS multi-organização.
 
 ## Prioridade e limites do MVP
@@ -17,17 +32,17 @@ O Website e a API são a prioridade da entrada em produção. O mobile evolui em
 ### Obrigatório
 
 1. **Autenticação e permissões:** autenticar antes de acessar áreas restritas; validar autorização no backend em todas as operações protegidas.
-2. **Membros:** cadastrar, consultar, editar e arquivar; associar cada membro a uma única conferência; representar participação no Conselho Particular como vínculo independente; permitir atribuir funções apenas a lideranças autorizadas.
+2. **Membros:** cadastrar, consultar, editar e arquivar; guardar CPF, e-mail, telefone, endereço e data de nascimento; associar cada membro a uma única conferência; representar participação no Conselho Particular como vínculo independente; os três responsáveis iniciais cadastram usuários e concedem acesso.
 3. **Famílias:** cadastrar, consultar, editar e arquivar; associar cada família a uma conferência responsável; guardar somente dados necessários ao contato e atendimento.
-4. **Eventos:** cadastrar, consultar, editar e arquivar; atribuir um ou mais responsáveis conforme a validação institucional; cada responsável gerencia somente os eventos designados.
-5. **Produtos e estoque:** cadastrar produtos, unidade de medida e saldo; registrar entradas e saídas com itens, quantidade, origem/finalidade, data e responsável; manter histórico.
-6. **Bolsas:** manter modelos e composição sugerida; registrar a composição e as quantidades realmente entregues a uma família; efetuar a baixa de estoque uma única vez, na mesma transação da distribuição.
-7. **Atas e auditoria:** anexar foto/documento à movimentação correspondente; registrar autor e data/hora das operações relevantes.
+4. **Eventos e calendários:** solicitações de inclusão/alteração precisam de aprovação dos três responsáveis iniciais e registram solicitante, instante, detalhes e decisão. Registro de quantos membros irão ao evento é direto; exibir os três calendários sem bloqueio automático de conflito externo.
+5. **Produtos e estoque:** usuários ativos registram diretamente produtos e unidades fracionárias, entradas e saídas; registrar responsável, tipo, quantidade e instante automático. Saídas exigem destino; entradas exigem arrecadação ou doação. Manter histórico e alertar quando o saldo ficar negativo.
+6. **Bolsas e doações:** manter modelos e composição sugerida; permitir itens avulsos; distribuir a famílias ou outras organizações; efetuar uma única baixa por item, na mesma transação.
+7. **Visitas e auditoria:** registrar família, data, descrição, autor e horário. Não incluir anexos/upload no MVP.
 
 ### Condicional ou fora do MVP
 
-- Visitas/atendimentos vinculados a famílias são RF06 e só entram no MVP se a instituição confirmar a necessidade; caso contrário, ficam para evolução posterior.
 - Não são requisitos mínimos: aplicativo mobile completo ou paridade com a Web, dashboards avançados, automações não essenciais, validade/lote de produtos, notificações push e integrações externas não necessárias ao fluxo básico.
+- Anexos digitais e armazenamento de arquivos estão fora do MVP.
 - Não adicionar funcionalidades futuras sem validação institucional, salvo correção crítica ou necessidade operacional acordada.
 
 ## Stack e arquitetura acordadas
@@ -38,8 +53,8 @@ O Website e a API são a prioridade da entrada em produção. O mobile evolui em
 - **Website:** React 19, TypeScript, Vite e React Router 7; interface principal da primeira versão, com páginas, formulários, tabelas e consumo da API.
 - **Mobile:** React Native, Expo e TypeScript; cliente complementar da mesma API.
 - **Integração:** API REST central. Nenhum frontend acessa o banco diretamente. Validar payloads na API e nunca confiar em IDs, papéis ou quantidades enviados pelo cliente.
-- **Arquivos:** guardar no banco metadados e referência segura; o binário pode ficar em armazenamento próprio. Anexos não podem ser públicos por URL aberta.
-- **Estoque:** chaves estrangeiras, restrições e transações. Validar saldo dentro da operação transacional para evitar saldo negativo e inconsistência concorrente.
+- **Arquivos:** anexos e upload estão fora do MVP; não implementar armazenamento de arquivos nesta fase.
+- **Estoque:** chaves estrangeiras, restrições e transações. Permitir saldo negativo conforme orientação vigente e registrar autor, horário e alerta persistente para divergências. Gerar instante com `Date` no backend e exibir data/hora no fuso local sem deslocamentos indevidos.
 - **Branches existentes:** `Backend`, `Website`, `App-mobile` e `Main`. Fazer integrações frequentes, revisadas, com contratos acordados; a função de integração de `Main` deve ser alinhada pela equipe.
 
 ## Entidades conceituais para o modelo ER
@@ -52,11 +67,10 @@ A lista orienta a modelagem e não é um schema fechado. Validar o diagrama ER c
 - `Family`: dados mínimos e conferência responsável.
 - `Event` / `EventResponsibility`: evento e atribuição de responsáveis.
 - `Product`: produto, unidade e estado ativo/arquivado.
-- `StockMovement` / `StockMovementItem`: tipo de movimento, data real, data do registro, autor, origem/finalidade e itens/quantidades.
+- `StockMovement` / `StockMovementItem`: tipo, quantidade, instante de registro gerado pelo sistema, autor, destino obrigatório na saída e forma de entrada (arrecadação/doação); estoque não requer aprovação prévia individual.
 - `StockBalance` é opcional se for necessário acelerar consulta; deve sempre ser reconciliável com o histórico de movimentações.
 - `BagTemplate` / `BagTemplateItem`: modelo sugerido e composição.
 - `BagDistribution` / `BagDistributionItem`: entrega efetiva, família, responsável e itens/quantidades reais.
-- `Attachment`: metadados e referência segura para arquivos ligados às movimentações/entregas.
 - `AuditLog`: alterações relevantes, permissões, funções, cadastros e operações.
 
 ### Estado do schema no repositório
@@ -68,15 +82,14 @@ O schema Prisma atual contém somente `User` e `UserRole`. A migration local `20
 - **Conferências:** cada membro pertence a uma única conferência; participação no Conselho Particular é separada e pode coexistir com ela. Cada família tem uma conferência responsável.
 - **Funções:** só presidente/secretário autorizado pode cadastrar membros e atribuir funções, conforme concessão explícita validada. O próprio membro não escolhe o cargo. Registrar quem concedeu/alterou.
 - **Eventos:** acesso de gerenciamento é limitado à atribuição do evento.
-- **Estoque:** somente pessoa com 18 anos ou mais **e** permissão explícita pode movimentar estoque. Ambas as condições devem ser verificadas pelo backend a cada operação. A idade vem de data de nascimento confiável.
+- **Estoque:** a pessoa precisa ter 18 anos ou mais; o backend valida automaticamente pela data de nascimento do membro. Movimentação rotineira não exige aprovação prévia dos responsáveis.
 - **Movimentos confirmados:** preservar o histórico. Corrigir com estorno ou lançamento compensatório autorizado, nunca apagando ou reescrevendo a movimentação original.
-- **Saldo:** proibir saldo negativo; tratar concorrência dentro da transação. Distribuir uma bolsa deve baixar o estoque uma só vez por item.
-- **Datas:** registrar separadamente a data real da operação e a data em que foi lançada quando forem diferentes.
+- **Saldo:** permitir saldo negativo conforme orientação institucional vigente; alertar usuários e registrar quem gerou a divergência e quando. Um dos três responsáveis verifica o estoque físico, corrige o registro digital, encerra o alerta e comunica todos sobre a importância do registro correto. Somente os responsáveis podem cancelar/estornar entradas e saídas. Distribuir uma bolsa deve baixar o estoque uma só vez por item.
+- **Datas de movimentação:** usar o instante atual no momento do registro, gerado no backend com `Date`; não permitir data retroativa manual. Armazenar instante com fuso de forma consistente e apresentar data/hora no fuso da instituição.
 - **Arquivamento:** membros, famílias, eventos e produtos relacionados ao histórico são arquivados/inativados, não apagados definitivamente.
-- **Privacidade/LGPD:** minimizar dados; restringir dados familiares a quem precisa deles; definir finalidade, base legal, retenção, responsável e processo de correção com a instituição. Evitar diagnósticos de saúde quando uma observação objetiva for suficiente.
+- **Privacidade/LGPD:** minimizar dados; restringir todo o sistema a usuários com conta ativa e nunca expor dados familiares publicamente. Definir finalidade, base legal, retenção, responsável e processo de correção com a instituição. Evitar diagnósticos de saúde quando uma observação objetiva for suficiente.
 - **Credenciais e logs:** senha sempre com hash seguro; HTTPS em produção; segredos fora do código; nunca registrar senhas, tokens ou dados sensíveis desnecessários em logs.
-- **Acesso a anexos:** validar formato/tamanho e autorização; atas e documentos devem ter acesso controlado.
-- **Operação:** backup periódico e restauração testada antes da produção; ambiente de produção separado; treinamento, suporte e processo de incidentes definidos.
+- **Operação:** backup periódico e restauração testada antes da produção; ambiente de produção separado; treinamento, suporte e processo de incidentes definidos. A instituição solicitou backup trimestral; avaliar a frequência para dados operacionais antes de configurar produção.
 
 ## Contratos REST sugeridos
 
@@ -91,41 +104,34 @@ Os nomes são sugestões; manter contratos documentados, validação e respostas
 - Bags: `/api/bag-templates`, `/api/bag-distributions` e detalhes da distribuição.
 - Padronizar erros, paginação, ordenação e filtros. Usar códigos HTTP apropriados, por exemplo 200/201, 400, 401, 403, 404, 409, 422 e 500.
 
-## Plano semanal e evidência mínima
+## Sequência de execução e evidência mínima
 
-As semanas são o piso de entrega; avaliar evidências e resultado integrado, não horas. Cada semana termina com funcionalidade demonstrável, migration aplicada, contrato documentado, teste executado, fluxo validado ou decisão registrada. Código não integrado e não testado não conta como concluído.
+Não há calendário ou data de entrega acordados. Avançar por etapas, com revisão e validação interna antes de iniciar a seguinte. As entregas são critérios de progresso, não prazos.
 
-| Semana | Datas | Entrega mínima |
-| --- | --- | --- |
-| 1 | 15–21/12/2026 | Confirmar fluxos e permissões com a instituição; revisar as três branches; alinhar convenções de Git/PR; criar backlog priorizado; configurar ambiente e `.env.example`; apresentar entidades propostas e mapear telas; registrar dúvidas/aceite. |
-| 2 | 22–28/12/2026 | Validar modelo ER de usuários, membros, conferências, Conselho, famílias, eventos e estoque; definir funções/permissões/histórico, unidades, movimentos, bolsas e anexos; criar schema e primeira migration em desenvolvimento; acordar contratos API, erros/paginação, rotas web, navegação mobile e docs ER/permissões. |
-| 3 | 29/12/2026–04/01/2027 | API conectada ao banco de desenvolvimento e health check; autenticação básica e middleware inicial; Zod e erros padronizados em um recurso; Website autenticando e chamando endpoint protegido; estrutura dos módulos; mobile executável com comunicação iniciada; testes iniciais de auth/integração. |
-| 4 | 05–11/01/2027 | CRUD/arquivamento de membros e famílias; conferência/Conselho corretos; permissões de cadastro e funções no backend; Website integrado; mobile com auth e pelo menos consulta/navegação se possível; testar vínculos e permissões. |
-| 5 | 12–18/01/2027 | Eventos CRUD/arquivamento/responsáveis com escopo; produtos CRUD/arquivamento/unidades; telas Website; consultas mobile compatíveis; testes; revisão institucional de membros/famílias/eventos. |
-| 6 | 19–25/01/2027 | Entradas/saídas; idade 18+ e concessão explícita no backend; transações e histórico com datas real/registro; Website estoque/histórico; anexos protegidos; testes de saldo, concorrência, autorização e anexos. |
-| 7 | 26/01–01/02/2027 | Modelos de bolsa e itens sugeridos; distribuição por família com quantidades reais; uma única baixa atômica; fluxo completo Website e histórico; instituição valida entrada/retirada/entrega; mobile adicional conforme prioridade. |
-| 8 | 02–08/02/2027 | Quatro módulos completos no Website; regressão e matriz de permissões positivos/negativos; corrigir bloqueios/risco de dados; backup e restauração testados; revisar anexos, secrets, CORS, HTTPS e logs; atualizar documentação; demonstrar estado mobile. |
-| 9 | 09–15/02/2027 | Congelar escopo exceto correções críticas/pequenas; versão candidata e smoke tests em produção; conferir migrations, configuração, permissões, usuários e conectividade; backup final/restauração; treinar usuários-chave; registrar aceite/pendências; liberar Website se critérios operacionais e de segurança passarem; plano de suporte e backlog mobile. |
+1. **Preparação:** consolidar decisões, mapear fluxos e perfis, revisar branches e convenções, conferir ambientes e registrar riscos/dependências.
+2. **Modelagem:** fechar entidades e relações, permissões, dados mínimos, retenção e regras de auditoria; validar ER antes de ampliar migrations.
+3. **Base técnica:** concluir configuração segura da API e banco, autenticação, autorização, validação, erros, logs e clientes Web/mobile conectados à API.
+4. **Cadastros institucionais:** implementar membros, conferências, participação no Conselho e famílias, com arquivamento, dados essenciais e acesso familiar autenticado.
+5. **Eventos e visitas:** implementar eventos, responsáveis e visualização dos três calendários; colisões Vicentinos/Metropolitano são verificadas externamente, sem bloqueio automático; registrar visitas com autor, horário, data e descrição.
+6. **Estoque e distribuições:** implementar produtos/unidades fracionárias, entradas e saídas, saldo negativo com alerta auditável, modelos e itens avulsos, distribuição a famílias ou organizações e baixa atômica.
+7. **Qualidade e operação:** executar testes internos, revisar segurança/permissões, preparar backup e restauração, implantação, dados iniciais, treinamento e suporte.
+8. **Liberação:** liberar somente quando os critérios de segurança, integridade, operação e treinamento forem atendidos; registrar pendências e plano de suporte.
+
+Cada etapa concluída deve ter evidência verificável: fluxo funcionando, revisão de permissões, documentação/contrato atualizado e testes pertinentes executados pela equipe do projeto. A instituição receberá o software pronto para uso; não será responsável pela homologação.
 
 ## Testes e critérios de aceite
 
-Cobrir login válido/inválido, usuário inativo, sessão ausente/expirada; testes negativos de autorização; vínculos/conferências/Conselho; CRUD e arquivamento; responsabilidade por evento; unidades de estoque, entrada, saída e saldo insuficiente; distribuição real e não duplicada; anexos inválidos/grandes e acesso não autorizado; backup/restauração e smoke test de produção.
+Cobrir login válido/inválido, usuário inativo, sessão ausente/expirada; testes negativos de autorização; vínculos/conferências/Conselho; CRUD e arquivamento; responsabilidade por evento e conflito na mesma data; unidades fracionárias, entrada, saída, saldo negativo e alerta persistente; distribuição real e não duplicada; visitas/auditoria; backup/restauração e smoke test de produção.
 
 Só concluir funcionalidade quando estiver integrada à branch acordada, funcionar no fluxo real, validar dados, respeitar autorização no servidor, tratar erros de forma clara, preservar histórico, tiver testes pertinentes executados e tiver sido demonstrada a outro integrante ou responsável.
 
-## Critérios de liberação em 15/02/2027
+## Critérios de liberação
 
-Não colocar dados oficiais em uso se falhar qualquer item crítico: autenticação/permissões testadas; nenhuma ação não autorizada; regra 18+ e permissão explícita no estoque; saldo e distribuição corretos sem duplicidade; histórico/anexos protegidos; backup e restauração testados; usuários-chave treinados e fluxos validados; responsável por suporte definido. Se um item crítico falhar, informar a instituição e corrigir antes do uso real.
+Não colocar dados oficiais em uso se falhar qualquer item crítico: autenticação e ações protegidas testadas; regra 18+ do estoque; saldo e distribuição corretos sem duplicidade; histórico protegido; backup e restauração testados; usuários-chave treinados; responsável por suporte definido. Se um item crítico falhar, corrigir antes do uso real. A data será definida após a conclusão desses critérios.
 
 ## Decisões que continuam abertas
 
-- Nomes oficiais dos cargos, atribuições e quem concede cada permissão.
-- Se liderança pode designar qualquer membro como responsável por evento.
-- Campos realmente necessários de membro/família e quem pode ver cada dado.
-- Se visitas/atendimentos pertencem ao MVP.
-- Se uma distribuição permite vários modelos/itens avulsos além de uma composição sugerida.
-- Formatos/tamanho e quantidade de atas por movimento; regras de estorno e quem autoriza.
-- Responsável institucional, administração inicial de usuários, suporte e conferência do saldo inicial.
+- Critérios de retenção dos dados familiares podem ser definidos na política operacional; não bloqueiam o schema inicial.
 
 ## Identidade visual definida
 

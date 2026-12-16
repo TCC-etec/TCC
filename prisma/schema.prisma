@@ -1,50 +1,477 @@
-/// Configura a geração do cliente Prisma usado pelo backend.
 generator client {
-  /// Usa o gerador TypeScript atual do Prisma ORM 7.
   provider = "prisma-client"
-
-  /// Salva o client gerado dentro do código-fonte da API.
   output   = "../src/generated/prisma"
 }
 
-/// Define o tipo de banco usado por este projeto.
 datasource db {
-  /// Usa PostgreSQL, compatível com o banco hospedado no Neon.
   provider = "postgresql"
 }
 
-/// Define os perfis que podem acessar inicialmente o sistema.
 enum UserRole {
-  /// Permite administrar configurações e contas do sistema.
   ADMIN
-
-  /// Representa um voluntário com acesso operacional.
-  VOLUNTEER
+  USER
 }
 
-/// Guarda as contas que podem entrar nas aplicações do projeto.
+enum RecordStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum CouncilOffice {
+  PRESIDENT
+  VICE_PRESIDENT
+  TREASURER_1
+  TREASURER_2
+  SECRETARY_1
+  SECRETARY_2
+  YOUTH_COMMITTEE_LEAD
+  CCA_PRESIDENT
+  DECOM_PRESIDENT
+  FREDERIC_OZANAM_SCHOOL_LEAD
+  PROPERTY_DIRECTOR
+  EVENTS_DIRECTOR
+}
+
+enum CalendarKind {
+  VICENTINOS
+  METROPOLITANO
+  CENTRAL
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum StockMovementType {
+  ENTRY
+  EXIT
+  ADJUSTMENT
+}
+
+enum EntryMethod {
+  COLLECTION
+  DONATION
+}
+
+enum DestinationType {
+  FAMILY
+  ORGANIZATION
+  OTHER
+}
+
+enum ProductUnit {
+  KG
+  L
+  ML
+  UNIT
+}
+
+enum StockAlertKind {
+  NEGATIVE_BALANCE
+  PHYSICAL_RECONCILIATION
+}
+
+enum StockAlertStatus {
+  OPEN
+  RESOLVED
+}
+
 model User {
-  /// Identificador UUID estável para referências entre tabelas.
-  id           String   @id @default(uuid()) @db.Uuid
+  id                     String                    @id @default(uuid()) @db.Uuid
+  name                   String                    @db.VarChar(120)
+  email                  String                    @unique @db.VarChar(254)
+  passwordHash           String                    @db.VarChar(255)
+  role                   UserRole                  @default(USER)
+  isActive               Boolean                   @default(true)
+  memberId               String?                   @unique @db.Uuid
+  member                 Member?                   @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  createdMembers         Member[]                  @relation("MemberCreatedBy")
+  createdFamilies        Family[]                  @relation("FamilyCreatedBy")
+  createdVisits          FamilyVisit[]             @relation("VisitCreatedBy")
+  assignedCouncilOffices CouncilOfficeAssignment[] @relation("OfficeAssignedBy")
+  requestedApprovals     ApprovalRequest[]         @relation("ApprovalRequestedBy")
+  decidedApprovals       ApprovalRequest[]         @relation("ApprovalDecidedBy")
+  createdEvents          Event[]                   @relation("EventCreatedBy")
+  approvedEvents         Event[]                   @relation("EventApprovedBy")
+  attendanceCounts       EventAttendanceCount[]    @relation("AttendanceCreatedBy")
+  stockMovements         StockMovement[]           @relation("MovementCreatedBy")
+  distributions          BagDistribution[]         @relation("DistributionPerformedBy")
+  resolvedStockAlerts    StockAlert[]              @relation("AlertResolvedBy")
+  reconciliations        StockReconciliation[]     @relation("ReconciliationCreatedBy")
+  announcements          SystemAnnouncement[]      @relation("AnnouncementCreatedBy")
+  announcementReads      AnnouncementRead[]        @relation("AnnouncementReadBy")
+  auditLogs              AuditLog[]                @relation("AuditActor")
+  createdAt              DateTime                  @default(now()) @db.Timestamptz(3)
+  updatedAt              DateTime                  @updatedAt @db.Timestamptz(3)
 
-  /// Nome para identificação da pessoa nas interfaces.
-  name         String   @db.VarChar(120)
+  @@index([role, isActive])
+}
 
-  /// E-mail de login, normalizado pela aplicação e único no banco.
-  email        String   @unique @db.VarChar(254)
+model Conference {
+  id               String                 @id @default(uuid()) @db.Uuid
+  name             String                 @unique @db.VarChar(120)
+  isActive         Boolean                @default(true)
+  members          Member[]
+  families         Family[]
+  attendanceCounts EventAttendanceCount[]
+  createdAt        DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime               @updatedAt @db.Timestamptz(3)
+}
 
-  /// Hash de senha; nunca deve receber nem armazenar senha em texto puro.
-  passwordHash String   @db.VarChar(255)
+model Member {
+  id                  String                    @id @default(uuid()) @db.Uuid
+  fullName            String                    @db.VarChar(160)
+  cpf                 String                    @unique @db.VarChar(11)
+  email               String                    @db.VarChar(254)
+  phone               String                    @db.VarChar(30)
+  address             String                    @db.VarChar(300)
+  dateOfBirth         DateTime                  @db.Date
+  status              RecordStatus              @default(ACTIVE)
+  conferenceId        String                    @db.Uuid
+  conference          Conference                @relation(fields: [conferenceId], references: [id], onDelete: Restrict)
+  user                User?
+  createdByUserId     String                    @db.Uuid
+  createdBy           User                      @relation("MemberCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  councilAssignments  CouncilOfficeAssignment[]
+  authorizedDonations StockMovement[]           @relation("DonationAuthorizedBy")
+  createdAt           DateTime                  @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime                  @updatedAt @db.Timestamptz(3)
+  archivedAt          DateTime?                 @db.Timestamptz(3)
 
-  /// Perfil inicial usado futuramente para autorizar operações.
-  role         UserRole @default(VOLUNTEER)
+  @@index([conferenceId, status])
+  @@index([fullName])
+}
 
-  /// Permite bloquear o acesso sem apagar o histórico da conta.
-  isActive     Boolean  @default(true)
+model CouncilOfficeAssignment {
+  id               String        @id @default(uuid()) @db.Uuid
+  memberId         String        @db.Uuid
+  member           Member        @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  office           CouncilOffice
+  startsOn         DateTime      @db.Date
+  endsOn           DateTime?     @db.Date
+  assignedByUserId String        @db.Uuid
+  assignedBy       User          @relation("OfficeAssignedBy", fields: [assignedByUserId], references: [id], onDelete: Restrict)
+  createdAt        DateTime      @default(now()) @db.Timestamptz(3)
 
-  /// Momento em que o registro foi criado no banco.
-  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  @@index([memberId, office, endsOn])
+}
 
-  /// Atualizado automaticamente quando o registro é alterado.
-  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+model Family {
+  id                        String                  @id @default(uuid()) @db.Uuid
+  conferenceId              String                  @db.Uuid
+  conference                Conference              @relation(fields: [conferenceId], references: [id], onDelete: Restrict)
+  address                   String                  @db.VarChar(300)
+  grossMonthlyIncome        Decimal                 @db.Decimal(12, 2)
+  isRenting                 Boolean
+  monthlyRent               Decimal                 @db.Decimal(12, 2)
+  monthlyWaterCost          Decimal                 @db.Decimal(12, 2)
+  monthlyElectricityCost    Decimal                 @db.Decimal(12, 2)
+  receivesGovernmentBenefit Boolean
+  followUpPeriod            String                  @db.VarChar(160)
+  incomeResidenceVerified   Boolean
+  status                    RecordStatus            @default(ACTIVE)
+  householdMembers          FamilyHouseholdMember[]
+  visits                    FamilyVisit[]
+  stockMovements            StockMovement[]         @relation("FamilyRecipient")
+  createdByUserId           String                  @db.Uuid
+  createdBy                 User                    @relation("FamilyCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt                 DateTime                @default(now()) @db.Timestamptz(3)
+  updatedAt                 DateTime                @updatedAt @db.Timestamptz(3)
+  archivedAt                DateTime?               @db.Timestamptz(3)
+
+  @@index([conferenceId, status])
+}
+
+model FamilyHouseholdMember {
+  id          String   @id @default(uuid()) @db.Uuid
+  familyId    String   @db.Uuid
+  family      Family   @relation(fields: [familyId], references: [id], onDelete: Restrict)
+  fullName    String   @db.VarChar(160)
+  dateOfBirth DateTime @db.Date
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([familyId, fullName])
+}
+
+model FamilyVisit {
+  id              String   @id @default(uuid()) @db.Uuid
+  familyId        String   @db.Uuid
+  family          Family   @relation(fields: [familyId], references: [id], onDelete: Restrict)
+  visitDate       DateTime @db.Date
+  description     String   @db.Text
+  createdByUserId String   @db.Uuid
+  createdBy       User     @relation("VisitCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([familyId, visitDate])
+}
+
+model Calendar {
+  id        String       @id @default(uuid()) @db.Uuid
+  kind      CalendarKind @unique
+  name      String       @db.VarChar(120)
+  events    Event[]
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+}
+
+model Event {
+  id               String                 @id @default(uuid()) @db.Uuid
+  calendarId       String                 @db.Uuid
+  calendar         Calendar               @relation(fields: [calendarId], references: [id], onDelete: Restrict)
+  name             String                 @db.VarChar(180)
+  eventDate        DateTime               @db.Date
+  location         String                 @db.VarChar(240)
+  theme            String                 @db.VarChar(240)
+  speaker          String                 @db.VarChar(160)
+  status           RecordStatus           @default(ACTIVE)
+  createdByUserId  String                 @db.Uuid
+  createdBy        User                   @relation("EventCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  approvedByUserId String                 @db.Uuid
+  approvedBy       User                   @relation("EventApprovedBy", fields: [approvedByUserId], references: [id], onDelete: Restrict)
+  attendanceCounts EventAttendanceCount[]
+  approvalRequests ApprovalRequest[]
+  createdAt        DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime               @updatedAt @db.Timestamptz(3)
+  archivedAt       DateTime?              @db.Timestamptz(3)
+
+  @@index([calendarId, eventDate, status])
+}
+
+model ApprovalRequest {
+  id                String         @id @default(uuid()) @db.Uuid
+  actionType        String         @db.VarChar(60)
+  targetType        String         @db.VarChar(60)
+  targetId          String?        @db.Uuid
+  requestedData     Json
+  status            ApprovalStatus @default(PENDING)
+  requestedByUserId String         @db.Uuid
+  requestedBy       User           @relation("ApprovalRequestedBy", fields: [requestedByUserId], references: [id], onDelete: Restrict)
+  requestedAt       DateTime       @default(now()) @db.Timestamptz(3)
+  decidedByUserId   String?        @db.Uuid
+  decidedBy         User?          @relation("ApprovalDecidedBy", fields: [decidedByUserId], references: [id], onDelete: Restrict)
+  decidedAt         DateTime?      @db.Timestamptz(3)
+  decisionNote      String?        @db.Text
+  eventId           String?        @db.Uuid
+  event             Event?         @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([status, requestedAt])
+  @@index([requestedByUserId, requestedAt])
+}
+
+model EventAttendanceCount {
+  id              String     @id @default(uuid()) @db.Uuid
+  eventId         String     @db.Uuid
+  event           Event      @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  conferenceId    String     @db.Uuid
+  conference      Conference @relation(fields: [conferenceId], references: [id], onDelete: Restrict)
+  memberCount     Int
+  createdByUserId String     @db.Uuid
+  createdBy       User       @relation("AttendanceCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt       DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime   @updatedAt @db.Timestamptz(3)
+
+  @@unique([eventId, conferenceId])
+}
+
+model Organization {
+  id             String          @id @default(uuid()) @db.Uuid
+  name           String          @unique @db.VarChar(180)
+  contact        String?         @db.VarChar(180)
+  isActive       Boolean         @default(true)
+  stockMovements StockMovement[] @relation("OrganizationRecipient")
+  createdAt      DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime        @updatedAt @db.Timestamptz(3)
+}
+
+model Product {
+  id                  String                    @id @default(uuid()) @db.Uuid
+  name                String                    @unique @db.VarChar(180)
+  unit                ProductUnit
+  isActive            Boolean                   @default(true)
+  movementItems       StockMovementItem[]
+  stockAlerts         StockAlert[]
+  reconciliationItems StockReconciliationItem[]
+  bagTemplateItems    BagTemplateItem[]
+  createdAt           DateTime                  @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime                  @updatedAt @db.Timestamptz(3)
+  archivedAt          DateTime?                 @db.Timestamptz(3)
+}
+
+model StockMovement {
+  id                           String               @id @default(uuid()) @db.Uuid
+  type                         StockMovementType
+  entryMethod                  EntryMethod?
+  destinationType              DestinationType?
+  destinationDescription       String?              @db.VarChar(240)
+  familyRecipientId            String?              @db.Uuid
+  familyRecipient              Family?              @relation("FamilyRecipient", fields: [familyRecipientId], references: [id], onDelete: Restrict)
+  organizationRecipientId      String?              @db.Uuid
+  organizationRecipient        Organization?        @relation("OrganizationRecipient", fields: [organizationRecipientId], references: [id], onDelete: Restrict)
+  donationPlace                String?              @db.VarChar(240)
+  donationAuthorizedByMemberId String?              @db.Uuid
+  donationAuthorizedByMember   Member?              @relation("DonationAuthorizedBy", fields: [donationAuthorizedByMemberId], references: [id], onDelete: Restrict)
+  createdByUserId              String               @db.Uuid
+  createdBy                    User                 @relation("MovementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  createdAt                    DateTime             @db.Timestamptz(3)
+  reversalOfId                 String?              @unique @db.Uuid
+  reversalOf                   StockMovement?       @relation("MovementReversal", fields: [reversalOfId], references: [id], onDelete: Restrict)
+  reversal                     StockMovement?       @relation("MovementReversal")
+  reversalReason               String?              @db.Text
+  items                        StockMovementItem[]
+  alerts                       StockAlert[]
+  reconciliation               StockReconciliation?
+  bagDistribution              BagDistribution?
+
+  @@index([type, createdAt])
+  @@index([createdByUserId, createdAt])
+}
+
+model StockMovementItem {
+  id                 String                   @id @default(uuid()) @db.Uuid
+  movementId         String                   @db.Uuid
+  movement           StockMovement            @relation(fields: [movementId], references: [id], onDelete: Restrict)
+  productId          String                   @db.Uuid
+  product            Product                  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity           Decimal                  @db.Decimal(14, 3)
+  reconciliationLine StockReconciliationItem?
+  distributionItem   BagDistributionItem?
+
+  @@unique([movementId, productId])
+  @@index([productId, movementId])
+}
+
+model StockAlert {
+  id               String               @id @default(uuid()) @db.Uuid
+  productId        String               @db.Uuid
+  product          Product              @relation(fields: [productId], references: [id], onDelete: Restrict)
+  kind             StockAlertKind
+  status           StockAlertStatus     @default(OPEN)
+  observedBalance  Decimal              @db.Decimal(14, 3)
+  movementId       String?              @db.Uuid
+  movement         StockMovement?       @relation(fields: [movementId], references: [id], onDelete: Restrict)
+  reconciliationId String?              @db.Uuid
+  reconciliation   StockReconciliation? @relation("ReconciliationAlerts", fields: [reconciliationId], references: [id], onDelete: Restrict)
+  resolvedByUserId String?              @db.Uuid
+  resolvedBy       User?                @relation("AlertResolvedBy", fields: [resolvedByUserId], references: [id], onDelete: Restrict)
+  resolvedAt       DateTime?            @db.Timestamptz(3)
+  resolutionNote   String?              @db.Text
+  announcement     SystemAnnouncement?
+  createdAt        DateTime             @default(now()) @db.Timestamptz(3)
+
+  @@index([productId, status, createdAt])
+}
+
+model StockReconciliation {
+  id                   String                    @id @default(uuid()) @db.Uuid
+  createdByUserId      String                    @db.Uuid
+  createdBy            User                      @relation("ReconciliationCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  adjustmentMovementId String                    @unique @db.Uuid
+  adjustmentMovement   StockMovement             @relation(fields: [adjustmentMovementId], references: [id], onDelete: Restrict)
+  notes                String?                   @db.Text
+  items                StockReconciliationItem[]
+  alerts               StockAlert[]              @relation("ReconciliationAlerts")
+  createdAt            DateTime                  @default(now()) @db.Timestamptz(3)
+}
+
+model StockReconciliationItem {
+  id                       String              @id @default(uuid()) @db.Uuid
+  reconciliationId         String              @db.Uuid
+  reconciliation           StockReconciliation @relation(fields: [reconciliationId], references: [id], onDelete: Restrict)
+  productId                String              @db.Uuid
+  product                  Product             @relation(fields: [productId], references: [id], onDelete: Restrict)
+  systemQuantity           Decimal             @db.Decimal(14, 3)
+  physicalQuantity         Decimal             @db.Decimal(14, 3)
+  difference               Decimal             @db.Decimal(14, 3)
+  adjustmentMovementItemId String?             @unique @db.Uuid
+  adjustmentMovementItem   StockMovementItem?  @relation(fields: [adjustmentMovementItemId], references: [id], onDelete: Restrict)
+
+  @@unique([reconciliationId, productId])
+}
+
+model BagTemplate {
+  id            String            @id @default(uuid()) @db.Uuid
+  name          String            @unique @db.VarChar(160)
+  isActive      Boolean           @default(true)
+  items         BagTemplateItem[]
+  distributions BagDistribution[]
+  createdAt     DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime          @updatedAt @db.Timestamptz(3)
+}
+
+model BagTemplateItem {
+  id                   String                @id @default(uuid()) @db.Uuid
+  templateId           String                @db.Uuid
+  template             BagTemplate           @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  productId            String                @db.Uuid
+  product              Product               @relation(fields: [productId], references: [id], onDelete: Restrict)
+  suggestedQty         Decimal               @db.Decimal(14, 3)
+  bagDistributionItems BagDistributionItem[]
+
+  @@unique([templateId, productId])
+}
+
+model BagDistribution {
+  id                String                @id @default(uuid()) @db.Uuid
+  stockMovementId   String                @unique @db.Uuid
+  stockMovement     StockMovement         @relation(fields: [stockMovementId], references: [id], onDelete: Restrict)
+  templateId        String?               @db.Uuid
+  template          BagTemplate?          @relation(fields: [templateId], references: [id], onDelete: Restrict)
+  performedByUserId String                @db.Uuid
+  performedBy       User                  @relation("DistributionPerformedBy", fields: [performedByUserId], references: [id], onDelete: Restrict)
+  distributedAt     DateTime              @db.Timestamptz(3)
+  items             BagDistributionItem[]
+  createdAt         DateTime              @default(now()) @db.Timestamptz(3)
+
+  @@index([distributedAt])
+}
+
+model BagDistributionItem {
+  id             String            @id @default(uuid()) @db.Uuid
+  distributionId String            @db.Uuid
+  distribution   BagDistribution   @relation(fields: [distributionId], references: [id], onDelete: Restrict)
+  movementItemId String            @unique @db.Uuid
+  movementItem   StockMovementItem @relation(fields: [movementItemId], references: [id], onDelete: Restrict)
+  templateItemId String?           @db.Uuid
+  templateItem   BagTemplateItem?  @relation(fields: [templateItemId], references: [id], onDelete: Restrict)
+}
+
+model SystemAnnouncement {
+  id              String             @id @default(uuid()) @db.Uuid
+  title           String             @db.VarChar(180)
+  message         String             @db.Text
+  stockAlertId    String?            @unique @db.Uuid
+  stockAlert      StockAlert?        @relation(fields: [stockAlertId], references: [id], onDelete: Restrict)
+  createdByUserId String             @db.Uuid
+  createdBy       User               @relation("AnnouncementCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  reads           AnnouncementRead[]
+  createdAt       DateTime           @default(now()) @db.Timestamptz(3)
+
+  @@index([createdAt])
+}
+
+model AnnouncementRead {
+  announcementId String             @db.Uuid
+  announcement   SystemAnnouncement @relation(fields: [announcementId], references: [id], onDelete: Restrict)
+  userId         String             @db.Uuid
+  user           User               @relation("AnnouncementReadBy", fields: [userId], references: [id], onDelete: Restrict)
+  readAt         DateTime           @default(now()) @db.Timestamptz(3)
+
+  @@id([announcementId, userId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String   @db.Uuid
+  actor      User     @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  action     String   @db.VarChar(80)
+  entityType String   @db.VarChar(80)
+  entityId   String   @db.VarChar(80)
+  details    Json?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
 }
