@@ -75,6 +75,8 @@ Não é necessário construir todos os módulos de uma vez. A primeira migration
 
 Sim, o backend pode começar agora. A API é testada enviando requisições HTTP diretamente, sem website ou app. Postman é uma interface gráfica para montar requisições e ver status, cabeçalhos e JSON de resposta; não é preciso dominar o produto todo.
 
+Para execução local, a aplicação valida estas variáveis: `PORT` (padrão 3000), `NODE_ENV`, `DATABASE_URL` (conexão Neon usada pelo runtime e pelos comandos do Prisma) e `CORS_ORIGINS` (origens Web/mobile separadas por vírgula). Não versionar o valor de conexão.
+
 1. Subir API e banco de desenvolvimento, validar `GET /api/health`.
 2. Criar no Postman uma collection `SSVP Tech API` e environment local com `baseUrl` (ex.: `http://localhost:3000/api`) e depois `token`.
 3. Cadastrar requests com método, URL e JSON em **Body → raw → JSON**; validar código HTTP, corpo e efeitos esperados no banco.

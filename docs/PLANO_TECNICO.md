@@ -85,12 +85,12 @@ Antes de acrescentar entidades de pessoas atendidas, definir finalidade, dados r
 - Testes de serviço e rotas; o test runner e o cliente HTTP de teste serão escolhidos antes do primeiro fluxo da API, evitando dependências prematuras.
 - Conferir `prisma migrate status` antes de qualquer migration. Em desenvolvimento, revisar o SQL gerado antes de aplicar. Em produção, aplicar somente migrations versionadas e aprovadas.
 - Fazer uma verificação de fumaça em `GET /api/health` e testar respostas de erro, validação e autorização conforme esses recursos forem adicionados.
-- Manter `DATABASE_URL` fora do Git, usando conexão pooled para a aplicação; manter `DIRECT_URL` fora do Git, usando conexão direta para migrations.
+- Manter `DATABASE_URL` fora do Git. A configuração atual usa essa mesma URL no runtime da API e nos comandos do Prisma.
 
 ## Próximas decisões
 
 1. Validar com a instituição os pontos em aberto listados no roteiro, inclusive a matriz de permissões e o escopo de visitas.
 2. Produzir e revisar o diagrama ER com as entidades conceituais do MVP antes de criar as próximas migrations.
-3. Corrigir `DIRECT_URL` para usar a conexão Neon sem pooler antes de aplicar migrations; manter segredos fora do Git.
+3. Conferir `DATABASE_URL` e verificar o estado das migrations antes de qualquer operação; manter segredos fora do Git.
 4. Definir autenticação, armazenamento protegido de atas e acesso inicial de administração antes de publicar esses fluxos.
 5. Seguir as entregas semanais e critérios de produção do roteiro, priorizando Website e API e mantendo o mobile encaminhado.

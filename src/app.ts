@@ -1,13 +1,30 @@
 import express from "express";
-import cors from "cors";
+import cors, { type CorsOptions } from "cors";
 import helmet from "helmet";
+import { env } from "./config/env.js";
 import { healthRouter } from "./routes/health.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
+import { HttpError } from "./utils/http-error.js";
 
 export const app = express();
+app.disable("x-powered-by");
 app.use(helmet());
-app.use(cors());
-app.use(express.json());
+
+const corsOptions: CorsOptions = {
+  origin(origin, callback) {
+    // Clientes sem Origin (como Postman e aplicativos nativos) não usam CORS; navegadores precisam estar na lista permitida.
+    if (!origin || env.CORS_ORIGINS.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new HttpError(403, "CORS_ORIGIN_DENIED", "Esta origem não está autorizada."));
+  },
+};
+
+app.use(cors(corsOptions));
+app.use(express.json({ limit: "1mb" }));
 app.use("/api/health", healthRouter);
 app.use(notFoundHandler);
+// Deve vir depois das rotas para capturar erros enviados pelos handlers anteriores.
 app.use(errorHandler);

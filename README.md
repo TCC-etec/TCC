@@ -5,7 +5,7 @@ API em Node.js, Express e TypeScript, com Prisma ORM 7 e PostgreSQL hospedado no
 ## Iniciar
 
 1. Instale Node.js 22 ou superior.
-2. Copie `.env.example` para `.env` e configure as URLs pooled (`DATABASE_URL`) e direta (`DIRECT_URL`) do Neon.
+2. Configure `DATABASE_URL` no `.env` local; ela será usada pela API e pelos comandos do Prisma.
 3. Instale dependências e gere o Prisma Client:
 
 ```bash
