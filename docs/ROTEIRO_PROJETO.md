@@ -1,6 +1,6 @@
 # Roteiro de referência — SSVP Tech
 
-Este é o resumo persistente do roteiro oficial e das decisões posteriores da instituição. Use-o junto de `docs/DECISOES_INSTITUICAO.md` e `docs/PLANO_DE_EXECUCAO.md`. As respostas mais recentes da instituição prevalecem quando alteram o PDF original, versão 1.0 de 12/12/2026, disponível em `C:\Users\Fernando\Downloads\roteiro_ssvp_tech (1).pdf`.
+Este documento resume o roteiro oficial e as decisões posteriores da instituição. Consulte [Acompanhamento](ACOMPANHAMENTO.md) para o andamento, [Decisões](DECISOES_INSTITUICAO.md) para as regras e [Plano de execução](PLANO_DE_EXECUCAO.md) para as etapas. As decisões posteriores prevalecem sobre o roteiro original.
 
 ## Atualização validada em 16/12/2026
 
@@ -49,7 +49,7 @@ O aplicativo é desenvolvido primeiro. A partir da mesma base Expo, a versão we
 
 - **Backend/API:** Node.js 22+, Express 5 e TypeScript; autenticação, autorização, regras de negócio, validação, auditoria e integração com o banco.
 - **Validação e segurança:** Zod e Helmet; complementar com CORS restrito a origens autorizadas, limitação de requisições e tratamento seguro de erros.
-- **Persistência:** Prisma 7, PostgreSQL e Neon. URL pooled para o runtime e URL direta para migrations quando necessária, seguindo a configuração Neon/Prisma.
+- **Persistência:** Prisma 7, PostgreSQL e Neon. A API e o Prisma CLI usam `DATABASE_URL`.
 - **Frontend:** React Native, Expo, TypeScript e Expo Router. Desenvolver o app primeiro e gerar a versão web com Expo e React Native Web a partir da mesma base de telas, formulários e serviços.
 - **Integração:** API REST central. Nenhum frontend acessa o banco diretamente. Validar payloads na API e nunca confiar em IDs, papéis ou quantidades enviados pelo cliente.
 - **Arquivos:** anexos e upload estão fora do MVP; não implementar armazenamento de arquivos nesta fase.
@@ -74,7 +74,7 @@ A lista orienta a modelagem e não é um schema fechado. Validar o diagrama ER c
 
 ### Estado do schema no repositório
 
-O schema Prisma atual contém somente `User` e `UserRole`. A migration local `20261215120000_init` foi gerada antes da leitura deste roteiro e ainda não foi aplicada; tratá-la como proposta temporária, não como o modelo final nem como a primeira migration aprovada. Na Semana 2, validar o ER completo e então revisar/substituir a migration inicial em ambiente de desenvolvimento antes de qualquer aplicação.
+O schema Prisma contém os modelos de domínio. A migration `20261216184752_create_new_schema` está no histórico do projeto. Consulte [Acompanhamento](ACOMPANHAMENTO.md) para as verificações registradas e a revisão com a equipe.
 
 ## Regras obrigatórias de negócio e segurança
 

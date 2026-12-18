@@ -1,6 +1,6 @@
 # Plano de execução — SSVP Tech
 
-Plano sem datas de entrega. As etapas devem ser concluídas com revisão e evidências internas antes da liberação de dados reais. Decisões confirmadas e pendências estão em [DECISOES_INSTITUICAO.md](DECISOES_INSTITUICAO.md); este plano complementa o [ROTEIRO_PROJETO.md](ROTEIRO_PROJETO.md) e o roteiro oficial.
+Plano sem datas de entrega. Consulte [Acompanhamento](ACOMPANHAMENTO.md) para tarefas e testes, [Decisões](DECISOES_INSTITUICAO.md) para regras institucionais e [Roteiro](ROTEIRO_PROJETO.md) para o escopo.
 
 ## Princípios de implementação
 
@@ -16,7 +16,7 @@ Plano sem datas de entrega. As etapas devem ser concluídas com revisão e evid�
 | Área | Tecnologia | Uso |
 | --- | --- | --- |
 | API | Node.js, TypeScript, Express | Rotas REST, regras, autenticação/autorização e integração de domínio |
-| Banco | PostgreSQL no Neon, Prisma | Persistência e migrations versionadas; URL pooled na aplicação e URL direta para migrations conforme configuração |
+| Banco | PostgreSQL no Neon, Prisma | Persistência e migrations versionadas com `DATABASE_URL` |
 | Validação | Zod | Validar payloads e parâmetros na fronteira da API |
 | Segurança HTTP | Helmet, CORS restrito e rate limit quando justificado | Cabeçalhos seguros, origens permitidas e proteção de endpoints de acesso |
 | App e web | React Native, Expo, React Native Web, TypeScript, Expo Router | Mesmas funcionalidades e base de código. Desenvolver no app e exportar para navegador com Expo. |
@@ -26,7 +26,7 @@ Não incluir serviço de arquivos, upload, push notification ou analytics no MVP
 
 ## Schema relacional proposto
 
-Esta é a proposta inicial para discussão e implementação no Prisma. O schema atual do repositório ainda tem apenas `User` e `UserRole`; esta seção não aplica migrations nem substitui o arquivo atual. Antes de criar a migration de domínio, comparar esta proposta com as telas e validar o SQL gerado em desenvolvimento.
+Esta seção registra as decisões de modelagem. O schema de domínio está em `prisma/schema.prisma` e possui uma migration em `prisma/migrations/20261216184752_create_new_schema`. Consulte o acompanhamento para o estado das verificações.
 
 ### Entidades e relações
 
