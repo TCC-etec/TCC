@@ -4,7 +4,7 @@ Consolidação das respostas registradas no roteiro de entrevista e das confirma
 
 ## Escopo confirmado
 
-- O sistema atenderá a unidade Jardim Paulista, com Website e API como base e aplicativo mobile para os fluxos operacionais autorizados.
+- O sistema atenderá a unidade Jardim Paulista. O frontend será desenvolvido primeiro como app Expo e exportado para web com React Native Web, compartilhando funcionalidades e consumindo a mesma API.
 - Não existe data de entrega definida. A equipe desenvolverá até cumprir os critérios de qualidade e operação; a instituição receberá o software pronto para uso.
 - Testes e homologação são responsabilidade da equipe do projeto. Joaquim Inocêncio Coelho, Regina e Maura conduzirão o treinamento.
 - Upload e anexos digitais foram retirados do MVP. Não armazenar arquivos nesta fase.

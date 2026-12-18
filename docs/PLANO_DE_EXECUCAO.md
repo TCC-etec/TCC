@@ -4,8 +4,8 @@ Plano sem datas de entrega. As etapas devem ser concluídas com revisão e evid�
 
 ## Princípios de implementação
 
-- API é a única fronteira de acesso ao PostgreSQL/Neon; Website e app mobile consomem a mesma API.
-- Manter Website React e aplicativo React Native como clientes separados.
+- API é a única fronteira de acesso ao PostgreSQL/Neon. O frontend Expo consome a mesma API no app e na web.
+- Desenvolver primeiro o app e gerar a versão web com Expo e React Native Web. Compartilhar telas, funcionalidades e serviços, adaptando a apresentação quando a plataforma exigir.
 - Implementar regras de autorização no backend, com validação de entrada, trilha de auditoria e histórico preservado.
 - Preferir dependências já previstas na stack; adicionar uma biblioteca somente quando uma necessidade concreta não puder ser atendida com a base existente.
 - Não aplicar migration de domínio até revisar o modelo ER e resolver as decisões que alteram campos, restrições ou permissões.
@@ -19,8 +19,7 @@ Plano sem datas de entrega. As etapas devem ser concluídas com revisão e evid�
 | Banco | PostgreSQL no Neon, Prisma | Persistência e migrations versionadas; URL pooled na aplicação e URL direta para migrations conforme configuração |
 | Validação | Zod | Validar payloads e parâmetros na fronteira da API |
 | Segurança HTTP | Helmet, CORS restrito e rate limit quando justificado | Cabeçalhos seguros, origens permitidas e proteção de endpoints de acesso |
-| Web | React, TypeScript, Vite, React Router | Área administrativa, formulários, tabelas e consultas |
-| Mobile | React Native, Expo, TypeScript | Operação autorizada em campo, incluindo consulta e registro de movimentações conforme permissões |
+| App e web | React Native, Expo, React Native Web, TypeScript, Expo Router | Mesmas funcionalidades e base de código. Desenvolver no app e exportar para navegador com Expo. |
 | Testes | Ferramentas nativas do stack escolhidas após inspeção dos manifests | Testes unitários de regras, integração API/banco e fluxos críticos; evitar instalar ferramentas duplicadas |
 
 Não incluir serviço de arquivos, upload, push notification ou analytics no MVP sem nova decisão institucional.
@@ -131,7 +130,7 @@ Implementar composição sugerida, itens avulsos e destinatário que possa ser f
 
 ### 8. Clientes, operação e entrega
 
-Conectar Web e mobile aos contratos estáveis da API. Revisar acessibilidade e mensagens operacionais, configurar ambientes, revisar usuários iniciais, preparar backup e restauração, manual e treinamento. A frequência trimestral solicitada será avaliada contra risco e capacidade de recuperação. Joaquim recebe e prioriza suporte; registrar canal e processo.
+Conectar o frontend Expo aos contratos estáveis da API. Desenvolver primeiro no app, exportar para web e verificar a equivalência dos fluxos. Revisar acessibilidade e mensagens operacionais, configurar ambientes, revisar usuários iniciais, preparar backup e restauração, manual e treinamento. A frequência trimestral solicitada será avaliada contra risco e capacidade de recuperação. Joaquim recebe e prioriza suporte por e-mail.
 
 **Concluída quando:** equipe conclui regressão, segurança, restauração de backup, fluxo operacional completo e treinamento; só então planejar a liberação para uso real.
 

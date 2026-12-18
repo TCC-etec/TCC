@@ -21,13 +21,13 @@ Este é o resumo persistente do roteiro oficial e das decisões posteriores da i
 
 - Projeto: sistema interno de gestão da Sociedade de São Vicente de Paulo, unidade Jardim Paulista.
 - Sem data de entrega definida. A liberação ocorrerá quando a equipe concluir os critérios de qualidade, operação, treinamento e suporte.
-- Website e API são as superfícies principais; o aplicativo mobile atende aos fluxos operacionais definidos para Conselho e presidentes.
+- O frontend será desenvolvido primeiro como aplicativo com Expo e React Native. A versão web será gerada com suporte do Expo para web, compartilhando telas e regras de interface.
 - Tratar a entrega como software para uso real: segurança, dados íntegros, testes internos, implantação, backup/restauração, treinamento e suporte fazem parte do trabalho.
 - É um sistema de uma instituição, não um SaaS multi-organização.
 
 ## Prioridade e limites do MVP
 
-O Website e a API são a prioridade da entrada em produção. O mobile evolui em paralelo, usando a mesma API, sem atrasar a estabilidade da versão web. Website e mobile continuam como aplicações distintas; não migrar o Website para Expo/React Native Web neste prazo.
+O aplicativo é desenvolvido primeiro. A partir da mesma base Expo, a versão web será preparada para navegador. As duas plataformas terão as mesmas funcionalidades e consumirão a mesma API. Ajustes de apresentação específicos de plataforma serão feitos quando necessários.
 
 ### Obrigatório
 
@@ -41,7 +41,7 @@ O Website e a API são a prioridade da entrada em produção. O mobile evolui em
 
 ### Condicional ou fora do MVP
 
-- Não são requisitos mínimos: aplicativo mobile completo ou paridade com a Web, dashboards avançados, automações não essenciais, validade/lote de produtos, notificações push e integrações externas não necessárias ao fluxo básico.
+- Não são requisitos mínimos: dashboards avançados, automações não essenciais, validade/lote de produtos, notificações push e integrações externas não necessárias ao fluxo básico. As funcionalidades do frontend devem estar disponíveis no app e na web.
 - Anexos digitais e armazenamento de arquivos estão fora do MVP.
 - Não adicionar funcionalidades futuras sem validação institucional, salvo correção crítica ou necessidade operacional acordada.
 
@@ -50,8 +50,7 @@ O Website e a API são a prioridade da entrada em produção. O mobile evolui em
 - **Backend/API:** Node.js 22+, Express 5 e TypeScript; autenticação, autorização, regras de negócio, validação, auditoria e integração com o banco.
 - **Validação e segurança:** Zod e Helmet; complementar com CORS restrito a origens autorizadas, limitação de requisições e tratamento seguro de erros.
 - **Persistência:** Prisma 7, PostgreSQL e Neon. URL pooled para o runtime e URL direta para migrations quando necessária, seguindo a configuração Neon/Prisma.
-- **Website:** React 19, TypeScript, Vite e React Router 7; interface principal da primeira versão, com páginas, formulários, tabelas e consumo da API.
-- **Mobile:** React Native, Expo e TypeScript; cliente complementar da mesma API.
+- **Frontend:** React Native, Expo, TypeScript e Expo Router. Desenvolver o app primeiro e gerar a versão web com Expo e React Native Web a partir da mesma base de telas, formulários e serviços.
 - **Integração:** API REST central. Nenhum frontend acessa o banco diretamente. Validar payloads na API e nunca confiar em IDs, papéis ou quantidades enviados pelo cliente.
 - **Arquivos:** anexos e upload estão fora do MVP; não implementar armazenamento de arquivos nesta fase.
 - **Estoque:** chaves estrangeiras, restrições e transações. Permitir saldo negativo conforme orientação vigente e registrar autor, horário e alerta persistente para divergências. Gerar instante com `Date` no backend e exibir data/hora no fuso local sem deslocamentos indevidos.

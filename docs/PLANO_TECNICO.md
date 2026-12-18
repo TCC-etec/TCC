@@ -5,16 +5,15 @@ Este documento registra as escolhas técnicas iniciais. O roteiro oficial resumi
 ## Estado atual do repositório
 
 - `Main` continua como branch padrão e sem arquivos de aplicação; alinhar com a equipe sua função de integração.
-- `Website`, `App-mobile` e `Backend` mantêm as frentes separadas por branch; os dois frontends consomem a API central.
-- Manter Website e mobile como aplicações distintas. O roteiro não pede migrar o Website para Expo/React Native Web dentro do prazo.
+- `App-mobile` e `Backend` identificam as frentes de desenvolvimento. O frontend Expo atende app e web pela mesma API.
+- Desenvolver primeiro o app e gerar a versão web a partir da mesma base Expo com React Native Web. A branch `Website` pode acompanhar a entrega web dessa base.
 - O branch `App-mobile` usa hífen porque o Git não aceita espaços em nomes de branches.
 
 ## Tecnologias e onde serão usadas
 
 | Área | Escolha inicial | Uso |
 | --- | --- | --- |
-| Website | React, TypeScript, Vite e React Router | Interface principal da primeira versão na branch `Website`. |
-| Aplicativo | React Native, Expo, TypeScript e Expo Router | Aplicativo complementar na branch `App-mobile`; instalar módulos Expo com `npx expo install`. |
+| Frontend | React Native, Expo, React Native Web, TypeScript e Expo Router | Desenvolver o app primeiro e exportar a versão web da mesma base. Instalar módulos Expo com `npx expo install`. |
 | API | Node.js 22+ (usar uma linha LTS suportada), TypeScript e Express 5 | API HTTP na branch `Backend`, com autenticação, autorização, regras e auditoria. |
 | Banco | PostgreSQL no Neon e Prisma ORM 7 | Schema e migrations na branch `Backend`. Prisma CLI usa URL direta; a API usa URL pooled com `@prisma/adapter-neon`. |
 | Validação | Zod | Validar dados recebidos na API; compartilhar contratos só quando a estrutura entre branches estiver definida. |
@@ -26,15 +25,7 @@ Expo SDK 58 associa versões compatíveis de React Native e React e recomenda in
 
 ## Organização prevista
 
-### Website
-
-- `src/pages`: páginas e telas por rota.
-- `src/components`: componentes visuais reutilizáveis.
-- `src/routes`: configuração do React Router.
-- `src/services`: chamadas HTTP à API.
-- `src/hooks`, `src/types`, `src/styles`, `src/assets`: lógica e recursos compartilhados.
-
-### Aplicativo mobile
+### Frontend para app e web
 
 - `app`: rotas e layouts do Expo Router.
 - `src/components`: componentes reutilizáveis.
@@ -66,13 +57,11 @@ Antes de acrescentar entidades de pessoas atendidas, definir finalidade, dados r
 3. Rodar os testes unitários e de integração correspondentes ao fluxo alterado.
 4. Revisar tratamento de erros, validação de entrada, permissões e acessibilidade da interface.
 
-### Website
+### Frontend para app e web
 
-- `tsc -b` e `vite build` como verificações de tipos e produção.
-- Adicionar Vitest e Testing Library ao começar componentes e fluxos que precisem de testes automatizados; cobrir rotas, estados vazios, erros e formulários.
+- Verificar tipos e exportação web com as ferramentas do Expo, usando a mesma base do app.
+- Cobrir rotas, estados vazios, erros e formulários no navegador.
 - Verificar navegação por teclado, rótulos de formulário e layout em telas pequenas.
-
-### Aplicativo mobile
 
 - `tsc --noEmit`, `npx expo-doctor` e exportação de desenvolvimento em CI quando o ambiente nativo estiver configurado.
 - Adicionar `jest-expo` e React Native Testing Library ao implementar telas com comportamento próprio.
@@ -93,4 +82,4 @@ Antes de acrescentar entidades de pessoas atendidas, definir finalidade, dados r
 2. Produzir e revisar o diagrama ER com as entidades conceituais do MVP antes de criar as próximas migrations.
 3. Conferir `DATABASE_URL` e verificar o estado das migrations antes de qualquer operação; manter segredos fora do Git.
 4. Definir autenticação, armazenamento protegido de atas e acesso inicial de administração antes de publicar esses fluxos.
-5. Seguir as entregas semanais e critérios de produção do roteiro, priorizando Website e API e mantendo o mobile encaminhado.
+5. Seguir os critérios de produção do roteiro, desenvolvendo primeiro o app e gerando a versão web da mesma base Expo.
