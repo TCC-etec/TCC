@@ -1,5 +1,7 @@
 # Decisões e respostas da instituição
 
+Consulte [Acompanhamento](ACOMPANHAMENTO.md) para o estado das entregas e testes.
+
 Consolidação das respostas registradas no roteiro de entrevista e das confirmações recebidas em 16/12/2026. Quando houver diferença em relação ao roteiro original, esta decisão mais recente prevalece. Questões ainda sem resposta estão listadas ao final e não devem ser convertidas em regra irreversível de banco antes da validação.
 
 ## Escopo confirmado

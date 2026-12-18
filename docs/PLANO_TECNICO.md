@@ -1,6 +1,6 @@
 # Plano técnico inicial — TCC Vicentinos
 
-Este documento registra as escolhas técnicas iniciais. O roteiro oficial resumido em `docs/ROTEIRO_PROJETO.md` é a referência principal para escopo, prazos e regras de negócio; consulte-o antes de implementar ou alterar decisões de produto.
+Este documento registra as escolhas técnicas. Consulte [Acompanhamento](ACOMPANHAMENTO.md) para estados e testes, e [Roteiro](ROTEIRO_PROJETO.md) para regras de negócio.
 
 ## Estado atual do repositório
 
@@ -15,7 +15,7 @@ Este documento registra as escolhas técnicas iniciais. O roteiro oficial resumi
 | --- | --- | --- |
 | Frontend | React Native, Expo, React Native Web, TypeScript e Expo Router | Desenvolver o app primeiro e exportar a versão web da mesma base. Instalar módulos Expo com `npx expo install`. |
 | API | Node.js 22+ (usar uma linha LTS suportada), TypeScript e Express 5 | API HTTP na branch `Backend`, com autenticação, autorização, regras e auditoria. |
-| Banco | PostgreSQL no Neon e Prisma ORM 7 | Schema e migrations na branch `Backend`. Prisma CLI usa URL direta; a API usa URL pooled com `@prisma/adapter-neon`. |
+| Banco | PostgreSQL no Neon e Prisma ORM 7 | Schema e migrations na branch `Backend`. API e Prisma CLI usam `DATABASE_URL`. |
 | Validação | Zod | Validar dados recebidos na API; compartilhar contratos só quando a estrutura entre branches estiver definida. |
 | Proteções HTTP | Helmet e CORS | Cabeçalhos de segurança e origens permitidas; configurar CORS com os domínios reais antes de publicar. |
 | Requisições web/mobile | `fetch` nativo | Comunicação com a API; não adicionar Axios enquanto `fetch` atender aos fluxos. |
@@ -44,9 +44,9 @@ Expo SDK 58 associa versões compatíveis de React Native e React e recomenda in
 
 ## Plano de dados inicial
 
-O schema inicial local propõe somente contas de acesso (`User`) com papéis básicos. A migration `20261215120000_init` ainda não foi aplicada e é apenas uma proposta temporária criada antes da leitura do roteiro. Na Semana 2, validar o ER completo do MVP com a equipe/instituição e revisar ou substituir essa migration antes de aplicá-la em desenvolvimento. O escopo inclui membros, conferências, participação no Conselho, famílias, eventos, produtos, movimentações de estoque, modelos e distribuições de bolsas, anexos e auditoria. Visitas/atendimentos seguem condicionais à confirmação institucional.
+O schema atual em `prisma/schema.prisma` inclui contas, membros, conferências, famílias, visitas, calendários, pedidos, estoque, distribuições e auditoria. A migration de domínio está em `prisma/migrations/20261216184752_create_new_schema`. O status de migrations foi verificado anteriormente. Registre a revisão conjunta do ER no acompanhamento.
 
-Antes de acrescentar entidades de pessoas atendidas, definir finalidade, dados realmente necessários, acesso por papel, retenção e forma de correção ou remoção. Não armazenar senhas em texto puro; o campo previsto comporta somente hash produzido por uma biblioteca de autenticação a ser escolhida ao implementar login.
+Os dados familiares seguem os campos definidos pela instituição. O registro de visitas faz parte do MVP e anexos digitais ficam fora do escopo. Senhas devem ser armazenadas apenas como hash.
 
 ## Verificações previstas
 
@@ -78,8 +78,4 @@ Antes de acrescentar entidades de pessoas atendidas, definir finalidade, dados r
 
 ## Próximas decisões
 
-1. Validar com a instituição os pontos em aberto listados no roteiro, inclusive a matriz de permissões e o escopo de visitas.
-2. Produzir e revisar o diagrama ER com as entidades conceituais do MVP antes de criar as próximas migrations.
-3. Conferir `DATABASE_URL` e verificar o estado das migrations antes de qualquer operação; manter segredos fora do Git.
-4. Definir autenticação, armazenamento protegido de atas e acesso inicial de administração antes de publicar esses fluxos.
-5. Seguir os critérios de produção do roteiro, desenvolvendo primeiro o app e gerando a versão web da mesma base Expo.
+Consulte [Acompanhamento](ACOMPANHAMENTO.md) para tarefas pendentes e decisões em discussão. As próximas migrations devem ser revisadas antes da aplicação. Mantenha `DATABASE_URL` e demais segredos fora do Git.
