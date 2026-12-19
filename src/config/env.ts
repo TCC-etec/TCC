@@ -6,6 +6,7 @@ dotenv.config();
 const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3333),
   DATABASE_URL: z.string().min(1),
+  CORS_ORIGINS: z.string().transform((value) => value.split(",").map((origin) => origin.trim())),
   JWT_SECRET: z.string().min(16),
   JWT_EXPIRES_IN: z.string().min(1),});
 
