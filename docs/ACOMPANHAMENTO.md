@@ -39,7 +39,7 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 
 - **Equipe do projeto** — registrar a revisão conjunta do ER e as evidências de conclusão dos módulos e testes pendentes.
 - **Equipe do projeto** — definir os detalhes de implantação, recuperação e treinamento antes da entrega.
-- **Com os responsáveis da instituição** — confirmar a rotina operacional de retenção de dados e o canal de suporte por e-mail quando a política de operação for preparada.
+- **Com os responsáveis da instituição** — confirmar a rotina operacional de retenção de dados quando a política de operação for preparada. Os três administradores poderão receber mensagens pelo aplicativo; Joaquim notificará a equipe do projeto por e-mail quando necessário.
 
 ## Documentos relacionados
 

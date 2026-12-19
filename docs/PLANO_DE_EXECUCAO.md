@@ -130,7 +130,7 @@ Implementar composição sugerida, itens avulsos e destinatário que possa ser f
 
 ### 8. Clientes, operação e entrega
 
-Conectar o frontend Expo aos contratos estáveis da API. Desenvolver primeiro no app, exportar para web e verificar a equivalência dos fluxos. Revisar acessibilidade e mensagens operacionais, configurar ambientes, revisar usuários iniciais, preparar backup e restauração, manual e treinamento. A frequência trimestral solicitada será avaliada contra risco e capacidade de recuperação. Joaquim recebe e prioriza suporte por e-mail.
+Conectar o frontend Expo aos contratos estáveis da API. Desenvolver primeiro no app, exportar para web e verificar a equivalência dos fluxos. Revisar acessibilidade e mensagens operacionais, configurar ambientes, revisar usuários iniciais, preparar backup e restauração, manual e treinamento. A frequência trimestral solicitada será avaliada contra risco e capacidade de recuperação. Joaquim, Regina e Maura poderão receber mensagens pelo aplicativo. Joaquim notificará a equipe do projeto por e-mail quando necessário.
 
 **Concluída quando:** equipe conclui regressão, segurança, restauração de backup, fluxo operacional completo e treinamento; só então planejar a liberação para uso real.
 
@@ -143,7 +143,7 @@ Conectar o frontend Expo aos contratos estáveis da API. Desenvolver primeiro no
 - **Privacidade e segurança:** revisão de campos mínimos, autorização em servidor, segredos, logs, CORS, HTTPS em produção e exposição de dados familiares.
 - **Operação:** migration em ambiente controlado, backup, restauração documentada e smoke test de produção antes de dados oficiais.
 
-A instituição não será responsável pelos testes de homologação. A equipe mantém evidências dos testes e corrige bloqueios antes da entrega. Problemas devem notificar Joaquim por e-mail.
+A instituição não será responsável pelos testes de homologação. A equipe mantém evidências dos testes e corrige bloqueios antes da entrega. Os três administradores poderão receber mensagens pelo aplicativo. Joaquim notificará a equipe do projeto por e-mail quando necessário.
 
 ## Critério para considerar o projeto pronto
 

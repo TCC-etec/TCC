@@ -45,7 +45,7 @@ Consolidação das respostas registradas no roteiro de entrevista e das confirma
 ## Operação e suporte
 
 - A instituição solicitou backup trimestral acompanhado por Joaquim Inocêncio Coelho. A equipe deve avaliar e validar uma frequência adequada ao risco dos dados e testar restauração antes da produção.
-- Joaquim Inocêncio Coelho será notificado por e-mail sobre problemas. DECOR é a função dele no Conselho, não o canal de suporte.
+- Joaquim, Regina e Maura poderão receber mensagens pelo próprio aplicativo. Joaquim Inocêncio Coelho notificará a equipe do projeto por e-mail quando necessário. DECOR é a função dele no Conselho.
 - A equipe do projeto revisa os registros iniciais e executa todos os testes antes de entregar o sistema.
 
 ## Administração de contas
