@@ -6,6 +6,7 @@ import {
 } from "express";
 import { z, type ZodType } from "zod";
 import { authMiddleware } from "../middlewares/auth.middleware.js";
+import { activityRouter } from "./activity.routes.js";
 import { validateBody } from "../validators/validate-body.js";
 import {
   idSchema,
@@ -22,6 +23,7 @@ import { registry } from "../services/registry.service.js";
 
 export const registryRouter = Router();
 registryRouter.use(authMiddleware);
+registryRouter.use(activityRouter);
 
 const id = (req: Request, key = "id") => idSchema.parse(req.params[key]);
 const actor = (req: Request) => {

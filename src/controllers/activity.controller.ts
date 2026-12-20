@@ -1,0 +1,13 @@
+import { respond, id, actor } from "./registry.controller-helpers.js";
+import * as activity from "../services/activity.service.js";
+import { eventListSchema } from "../validators/activity.validator.js";
+
+export const listCalendars = respond(200, async () => activity.calendars());
+export const listEvents = respond(200, req => activity.events(eventListSchema.parse(req.query)));
+export const getEvent = respond(200, req => activity.event(id(req)));
+export const requestCreation = respond(201, req => activity.requestEvent(req.body, actor(req)));
+export const requestUpdate = respond(201, req => activity.requestEvent(req.body, actor(req), id(req)));
+export const recordAttendance = respond(200, req =>
+  activity.recordAttendance(id(req), req.body.conferenceId, req.body.memberCount, actor(req)));
+export const listVisits = respond(200, req => activity.visits(id(req, "familyId")));
+export const createVisit = respond(201, req => activity.createVisit(id(req, "familyId"), req.body, actor(req)));

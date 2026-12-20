@@ -6,6 +6,7 @@ import { healthRouter } from "./routes/health.routes.js";
 import { registryRouter } from "./routes/registry.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
 import { HttpError } from "./utils/http-error.js";
+import { authRouter } from "./routes/auth.routes.js";
 
 export const app = express();
 app.disable("x-powered-by");
@@ -26,7 +27,9 @@ const corsOptions: CorsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/health", healthRouter);
+app.use("/api/auth", authRouter);
 app.use("/api", registryRouter);
+
 app.use(notFoundHandler);
 // Deve vir depois das rotas para capturar erros enviados pelos handlers anteriores.
 app.use(errorHandler);

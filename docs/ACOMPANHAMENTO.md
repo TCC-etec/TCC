@@ -18,7 +18,7 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 | Fluxo de contas e acesso | Em desenvolvimento | Há arquivos de rotas, controller, serviço e middleware. Conclusão e testes específicos não foram confirmados neste acompanhamento. |
 | Provisionamento inicial das três contas | Pendente de confirmação | Não há evidência registrada de conclusão. |
 | Cadastros de conferências, membros e famílias | Implementado, verificação integrada pendente | Rotas, serviço e validadores em `src/routes/registry.routes.ts`, `src/services/registry.service.ts` e `src/validators/registry.validator.ts`. Cinco testes de validação passaram. Veja [evidências](CADASTROS_E_EVIDENCIAS.md). |
-| Visitas, eventos, calendários e aprovações | Pendente | Modelos no Prisma. Fluxos e testes de negócio pendentes. |
+| Visitas, eventos, calendários e aprovações | Parcialmente implementado | Rotas de consulta, pedidos, contagens e visitas presentes. Nove testes de validação passaram. Decisão e publicação pendentes; integração com banco não verificada nesta etapa. Veja [evidências](EVENTOS_E_VISITAS.md). |
 | Produtos, estoque, reconciliação e distribuições | Pendente | Modelos no Prisma. Fluxos e testes de negócio pendentes. |
 | Frontend Expo para app e web | Pendente neste repositório | Desenvolver primeiro no app e verificar os mesmos fluxos no navegador. |
 | Preparar operação, backup, treinamento e entrega | Pendente | Registrar evidências antes da liberação. |
