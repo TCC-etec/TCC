@@ -113,26 +113,40 @@ export const meService = async ({ userId }: MeInput) => {
         id: userId,
       },
       select: {
-        passwordHash: false,
-        id: true,
-        name: true,
-        email: true,
-        isActive: true,
-        role: true,
-      }
+        member: {
+          select: {
+            id: true,
+            fullName: true,
+            cpf: true,
+            email: true,
+            phone: true,
+            address: true,
+            dateOfBirth: true,
+            conferenceId: true,
+          },
+        },
+      },
     });
 
-    if (!user) {
-      throw new HttpError(404, "USER_NOT_FOUND", "Usuário não encontrado.");
+    if (!user?.member) {
+      throw new HttpError(
+        404,
+        "MEMBER_NOT_FOUND",
+        "Cadastro de membro não encontrado."
+      );
     }
 
-    return user;
-  } catch (error: any) {
+    return user.member;
+  } catch (error) {
     if (error instanceof HttpError) {
       throw error;
     }
 
-    throw new HttpError(500, "GET_USER_FAILED", "Erro ao buscar informações do usuário.");
+    throw new HttpError(
+      500,
+      "GET_MEMBER_FAILED",
+      "Erro ao buscar informações do membro."
+    );
   }
 };
 

@@ -5,7 +5,8 @@ import {
   type RequestHandler,
 } from "express";
 import { z, type ZodType } from "zod";
-import { authMiddleware } from "../middlewares/auth.middleware.js";
+import { authMiddleware, checkRole } from "../middlewares/auth.middleware.js";
+import { stockRouter } from "./stock.routes.js";
 import { activityRouter } from "./activity.routes.js";
 import { validateBody } from "../validators/validate-body.js";
 import {
@@ -23,6 +24,7 @@ import { registry } from "../services/registry.service.js";
 
 export const registryRouter = Router();
 registryRouter.use(authMiddleware);
+registryRouter.use(stockRouter);
 registryRouter.use(activityRouter);
 
 const id = (req: Request, key = "id") => idSchema.parse(req.params[key]);
@@ -55,6 +57,7 @@ registryRouter.get(
 );
 registryRouter.post(
   "/conferences",
+  checkRole("ADMIN"),
   body(conferenceSchema),
   reply(201, (req) => registry.createConference(req.body, actor(req))),
 );
@@ -65,6 +68,7 @@ registryRouter.patch(
 );
 registryRouter.post(
   "/conferences/:id/archive",
+  checkRole("ADMIN"),
   reply(200, (req) => registry.archiveConference(id(req), actor(req))),
 );
 
@@ -79,6 +83,7 @@ registryRouter.get(
 registryRouter.post(
   "/members",
   body(memberSchema),
+  checkRole("ADMIN"),
   reply(201, (req) => registry.createMember(req.body, actor(req))),
 );
 registryRouter.patch(
@@ -88,10 +93,12 @@ registryRouter.patch(
 );
 registryRouter.post(
   "/members/:id/archive",
+  checkRole("ADMIN"),
   reply(200, (req) => registry.archiveMember(id(req), actor(req))),
 );
 registryRouter.post(
   "/members/:id/offices",
+  checkRole("ADMIN"),
   body(officeSchema),
   reply(201, (req) => registry.assignOffice(id(req), req.body, actor(req))),
 );

@@ -1,0 +1,27 @@
+import { z } from "zod";
+import { ProductUnit, EntryMethod, DestinationType } from "../generated/prisma/enums.js";
+import { idSchema } from "./registry.validator.js";
+
+const name = z.string().trim().min(1).max(180);
+const description = z.string().trim().min(1).max(240);
+const quantity = z.number().positive().max(99999999999.999).multipleOf(0.001);
+export const productSchema = z.object({ name, unit: z.enum(ProductUnit) });
+export const productUpdateSchema = productSchema.partial().refine(v => Object.keys(v).length > 0);
+const items = z.array(z.object({ productId: idSchema, quantity })).min(1).max(100)
+  .refine(v => new Set(v.map(i => i.productId)).size === v.length, { message: "Produto repetido." });
+export const entrySchema = z.object({
+  entryMethod: z.enum(EntryMethod), items,
+  donationPlace: description.optional(), donationAuthorizedByMemberId: idSchema.optional(),
+}).refine(v => v.entryMethod !== EntryMethod.DONATION || !!v.donationPlace,
+  { path: ["donationPlace"], message: "Informe a origem da doação." });
+export const exitSchema = z.object({
+  destinationType: z.enum(DestinationType), familyRecipientId: idSchema.optional(),
+  organizationRecipientId: idSchema.optional(), destinationDescription: description.optional(), items,
+}).refine(v => {
+  if (v.destinationType === DestinationType.FAMILY) return !!v.familyRecipientId && !v.organizationRecipientId && !v.destinationDescription;
+  if (v.destinationType === DestinationType.ORGANIZATION) return !!v.organizationRecipientId && !v.familyRecipientId && !v.destinationDescription;
+  return !!v.destinationDescription && !v.familyRecipientId && !v.organizationRecipientId;
+}, { message: "Informe somente o destino correspondente ao tipo." });
+export type ProductInput = z.infer<typeof productSchema>;
+export type EntryInput = z.infer<typeof entrySchema>;
+export type ExitInput = z.infer<typeof exitSchema>;

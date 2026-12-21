@@ -1,0 +1,32 @@
+# Estoque e evidências
+
+## Rotas implementadas
+
+As rotas ficam em `src/routes/stock.routes.ts`, os controladores em `src/controllers/stock.controller.ts`, as regras e consultas em `src/services/stock.service.ts` e a validação em `src/validators/stock.validator.ts`.
+
+| Método | Caminho | Operação |
+| --- | --- | --- |
+| GET | `/api/stock/units` | Listar unidades fixas KG, L, ML e UNIT |
+| GET, POST | `/api/stock/products` | Listar e cadastrar produtos |
+| GET, PATCH | `/api/stock/products/:id` | Consultar e editar produto |
+| POST | `/api/stock/products/:id/archive` | Arquivar produto |
+| GET | `/api/stock/products/:id/balance` | Consultar saldo |
+| GET | `/api/stock/movements` | Consultar até 100 movimentos recentes |
+| POST | `/api/stock/entries` | Registrar entrada |
+| POST | `/api/stock/exits` | Registrar saída |
+| GET | `/api/stock/alerts` | Consultar até 100 alertas recentes |
+
+As unidades são um enum do schema. O cadastro de produtos escolhe uma unidade existente. A unidade não pode mudar após a primeira movimentação para preservar o significado do histórico.
+
+Quantidades usam até três casas decimais. A entrada por doação exige local de origem. A saída exige um destino compatível com o tipo informado. O horário é gerado no servidor. A idade é calculada pela data de nascimento do membro vinculado à conta. O saldo é calculado a partir dos movimentos, permitindo valor negativo. Um novo saldo negativo abre alerta se não houver outro alerta negativo aberto para o produto. Movimento, alerta e auditoria são gravados na mesma transação.
+
+## Pendências
+
+- A lógica transacional de reconciliação e encerramento está em `stock-maintenance.service.ts`, sem rota pública disponível. O fluxo protegido de estorno permanece pendente.
+- Verificar persistência, saldo, concorrência e alertas com banco de teste isolado.
+- Confirmar com a equipe como provisionar unidades administrativas e registrar evidências da operação completa.
+- A restrição de alterações protegidas permanece no ToDo de encerramento do projeto.
+
+## Verificações
+
+Os testes automatizados de validação usam dados fictícios. O build e a verificação de tipos passaram. A persistência não foi testada nesta etapa.
