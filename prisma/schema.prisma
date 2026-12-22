@@ -58,6 +58,7 @@ enum EntryMethod {
 enum DestinationType {
   FAMILY
   ORGANIZATION
+  MEMBER
   OTHER
 }
 
@@ -136,6 +137,7 @@ model Member {
   createdBy           User                      @relation("MemberCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict)
   councilAssignments  CouncilOfficeAssignment[]
   authorizedDonations StockMovement[]           @relation("DonationAuthorizedBy")
+  receivedMovements   StockMovement[]           @relation("MemberRecipient")
   createdAt           DateTime                  @default(now()) @db.Timestamptz(3)
   updatedAt           DateTime                  @updatedAt @db.Timestamptz(3)
   archivedAt          DateTime?                 @db.Timestamptz(3)
@@ -308,6 +310,8 @@ model StockMovement {
   destinationDescription       String?              @db.VarChar(240)
   familyRecipientId            String?              @db.Uuid
   familyRecipient              Family?              @relation("FamilyRecipient", fields: [familyRecipientId], references: [id], onDelete: Restrict)
+  memberRecipientId            String?              @db.Uuid
+  memberRecipient              Member?              @relation("MemberRecipient", fields: [memberRecipientId], references: [id], onDelete: Restrict)
   organizationRecipientId      String?              @db.Uuid
   organizationRecipient        Organization?        @relation("OrganizationRecipient", fields: [organizationRecipientId], references: [id], onDelete: Restrict)
   donationPlace                String?              @db.VarChar(240)
@@ -408,6 +412,7 @@ model BagTemplateItem {
   productId            String                @db.Uuid
   product              Product               @relation(fields: [productId], references: [id], onDelete: Restrict)
   suggestedQty         Decimal               @db.Decimal(14, 3)
+  isActive             Boolean               @default(true)
   bagDistributionItems BagDistributionItem[]
 
   @@unique([templateId, productId])

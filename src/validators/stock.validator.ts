@@ -16,11 +16,13 @@ export const entrySchema = z.object({
   { path: ["donationPlace"], message: "Informe a origem da doação." });
 export const exitSchema = z.object({
   destinationType: z.enum(DestinationType), familyRecipientId: idSchema.optional(),
-  organizationRecipientId: idSchema.optional(), destinationDescription: description.optional(), items,
+  organizationRecipientId: idSchema.optional(), memberRecipientId: idSchema.optional(), destinationDescription: description.optional(), items,
 }).refine(v => {
-  if (v.destinationType === DestinationType.FAMILY) return !!v.familyRecipientId && !v.organizationRecipientId && !v.destinationDescription;
-  if (v.destinationType === DestinationType.ORGANIZATION) return !!v.organizationRecipientId && !v.familyRecipientId && !v.destinationDescription;
-  return !!v.destinationDescription && !v.familyRecipientId && !v.organizationRecipientId;
+  if ([v.familyRecipientId, v.organizationRecipientId, v.memberRecipientId, v.destinationDescription].filter(Boolean).length !== 1) return false;
+  if (v.destinationType === DestinationType.FAMILY) return !!v.familyRecipientId;
+  if (v.destinationType === DestinationType.ORGANIZATION) return !!v.organizationRecipientId;
+  if (v.destinationType === DestinationType.MEMBER) return !!v.memberRecipientId;
+  return !!v.destinationDescription;
 }, { message: "Informe somente o destino correspondente ao tipo." });
 export type ProductInput = z.infer<typeof productSchema>;
 export type EntryInput = z.infer<typeof entrySchema>;

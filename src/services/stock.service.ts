@@ -52,7 +52,7 @@ export async function archiveProduct(id: string, actor: string) {
 }
 
 // Ajustes armazenam a diferença com sinal; entradas somam e saídas subtraem.
-async function balance(tx: Tx, productId: string) {
+export async function balance(tx: Tx, productId: string) {
   const groups = await tx.stockMovementItem.groupBy({ by: ["movementId"], where: { productId }, _sum: { quantity: true } });
   if (!groups.length) return new Prisma.Decimal(0);
   const movements = await tx.stockMovement.findMany({ where: { id: { in: groups.map(g => g.movementId) } }, select: { id: true, type: true } });
@@ -61,6 +61,15 @@ async function balance(tx: Tx, productId: string) {
     const qty = g._sum.quantity ?? new Prisma.Decimal(0);
     return types.get(g.movementId) === StockMovementType.EXIT ? sum.sub(qty) : sum.add(qty);
   }, new Prisma.Decimal(0));
+}
+
+// Compartilhado com entregas para que uma saída gere o mesmo alerta de estoque.
+export async function checkNegativeBalances(tx: Tx, productIds: string[], movementId: string) {
+  for (const productId of productIds) {
+    const current = await balance(tx, productId);
+    if (current.isNegative() && !(await tx.stockAlert.findFirst({ where: { productId, kind: StockAlertKind.NEGATIVE_BALANCE, status: StockAlertStatus.OPEN } })))
+      await tx.stockAlert.create({ data: { productId, kind: StockAlertKind.NEGATIVE_BALANCE, observedBalance: current, movementId } });
+  }
 }
 export async function productBalance(id: string) {
   await product(id);
@@ -77,6 +86,8 @@ export async function movement(data: EntryInput | ExitInput, actor: string) {
     const ids = data.items.map(i => i.productId);
     if (await tx.product.count({ where: { id: { in: ids }, isActive: true } }) !== ids.length) throw missing();
     if (!isEntry && data.destinationType === DestinationType.FAMILY) await activeFamily(tx, data.familyRecipientId!);
+    if (!isEntry && data.destinationType === DestinationType.MEMBER &&
+      !(await tx.member.findFirst({ where: { id: data.memberRecipientId, status: "ACTIVE" }, select: { id: true } }))) throw missing();
     if (!isEntry && data.destinationType === DestinationType.ORGANIZATION &&
       !(await tx.organization.findFirst({ where: { id: data.organizationRecipientId, isActive: true }, select: { id: true } }))) throw missing();
     if (isEntry && data.donationAuthorizedByMemberId &&
@@ -86,17 +97,13 @@ export async function movement(data: EntryInput | ExitInput, actor: string) {
       ...(isEntry ? { entryMethod: data.entryMethod, donationPlace: data.donationPlace,
         donationAuthorizedByMemberId: data.donationAuthorizedByMemberId } : {
         destinationType: data.destinationType, familyRecipientId: data.familyRecipientId,
-        organizationRecipientId: data.organizationRecipientId, destinationDescription: data.destinationDescription,
+        organizationRecipientId: data.organizationRecipientId, memberRecipientId: data.memberRecipientId, destinationDescription: data.destinationDescription,
       }),
       createdByUserId: actor, createdAt: new Date(),
       items: { create: data.items.map(i => ({ productId: i.productId, quantity: new Prisma.Decimal(i.quantity) })) },
     }, include: { items: true } });
     // O saldo negativo é permitido. O alerta registra a divergência na mesma transação.
-    for (const id of ids) {
-      const current = await balance(tx, id);
-      if (current.isNegative() && !(await tx.stockAlert.findFirst({ where: { productId: id, kind: StockAlertKind.NEGATIVE_BALANCE, status: StockAlertStatus.OPEN } })))
-        await tx.stockAlert.create({ data: { productId: id, kind: StockAlertKind.NEGATIVE_BALANCE, observedBalance: current, movementId: item.id } });
-    }
+    await checkNegativeBalances(tx, ids, item.id);
     await audit(tx, actor, "CREATE", "StockMovement", item.id);
     return item;
   }, { isolationLevel: "Serializable" });

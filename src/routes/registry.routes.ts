@@ -7,6 +7,7 @@ import {
 import { z, type ZodType } from "zod";
 import { authMiddleware, checkRole } from "../middlewares/auth.middleware.js";
 import { stockRouter } from "./stock.routes.js";
+import { bagRouter } from "./bag.routes.js";
 import { activityRouter } from "./activity.routes.js";
 import { validateBody } from "../validators/validate-body.js";
 import {
@@ -25,6 +26,7 @@ import { registry } from "../services/registry.service.js";
 export const registryRouter = Router();
 registryRouter.use(authMiddleware);
 registryRouter.use(stockRouter);
+registryRouter.use(bagRouter);
 registryRouter.use(activityRouter);
 
 const id = (req: Request, key = "id") => idSchema.parse(req.params[key]);
