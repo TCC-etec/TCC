@@ -2,7 +2,7 @@
 
 ## Entregas
 
-As rotas de conferências, membros, cargos e famílias estão em `src/routes/registry.routes.ts`. As regras estão em `src/services/registry.service.ts` e os formatos de entrada em `src/validators/registry.validator.ts`.
+As rotas de conferências, membros, cargos e famílias estão em `src/routes/registry.routes.ts`. Os formatos de entrada estão em `src/validators/registry.validator.ts`. A referência de métodos, caminhos e efeitos está em [Endpoints](API_ENDPOINTS.md).
 
 | Recurso | Operações |
 | --- | --- |
@@ -25,12 +25,11 @@ As rotas de conferências, membros, cargos e famílias estão em `src/routes/reg
 ## Verificações
 
 - Cinco testes de validação passaram com dados fictícios. Cobrem nome de conferência, campos de membro, período de cargo, integrantes e valores familiares e limites de paginação.
-- O build e a verificação de tipos encontram um erro preexistente em `src/app.ts` pela ausência de `CORS_ORIGINS` no tipo de ambiente. A compilação completa permanece pendente.
+- A geração do Prisma, o build e a verificação de tipos passaram na revisão mais recente registrada em [Plano final](PLANO_FINAL_API.md). O erro de compilação citado em uma etapa anterior foi superado.
 - Os fluxos de persistência dos novos cadastros e as respostas HTTP completas ainda precisam de verificação integrada em ambiente de desenvolvimento. Não foi executada migration nesta etapa.
 - O workflow de backend passa a executar `npm test` além das verificações de tipos e build.
 
 ## Pendências
 
-- Corrigir a incompatibilidade de configuração que impede a compilação.
 - Verificar os fluxos integrados com dados fictícios, inclusive vínculos, arquivamento e paginação.
 - Registrar as evidências finais e atualizar a lista em [Acompanhamento](ACOMPANHAMENTO.md).

@@ -66,10 +66,16 @@ export async function distribute(data: DistributionInput, actor: string) {
     const model = data.templateId ? await tx.bagTemplate.findFirst({ where: { id: data.templateId, isActive: true },
       include: { items: { where: { isActive: true } } } }) : null;
     if (data.templateId && !model) throw missing();
-    const items = consolidateBagItems([
-      ...(model?.items.map(i => ({ productId: i.productId, quantity: i.suggestedQty, templateItemId: i.id })) ?? []),
-      ...data.extraItems,
-    ]);
+    let items: ReturnType<typeof consolidateBagItems>;
+    try {
+      items = consolidateBagItems([
+        ...(model?.items.map(i => ({ productId: i.productId, quantity: i.suggestedQty, templateItemId: i.id })) ?? []),
+        ...data.extraItems,
+      ]);
+    } catch (error) {
+      if (error instanceof RangeError) throw new HttpError(422, "QUANTITY_LIMIT", error.message);
+      throw error;
+    }
     if (!items.length) throw new HttpError(422, "EMPTY_DISTRIBUTION", "Informe itens para a entrega.");
     await activeProducts(tx, items.map(i => i.productId));
     // Uma única saída contém os totais consolidados e é vinculada à entrega.

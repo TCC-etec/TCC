@@ -2,6 +2,7 @@ import { NextFunction, Request, Response, RequestHandler } from "express";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import { HttpError } from "../utils/http-error.js";
+import { prisma } from "../db/prisma.js";
 
 declare global {
   namespace Express {
@@ -17,19 +18,37 @@ declare global {
 type UserRole = "ADMIN" | "USER";
 
 
-export function authMiddleware(req: Request, _res: Response, next: NextFunction) {
+export async function authMiddleware(req: Request, _res: Response, next: NextFunction) {
   const authorization = req.headers.authorization;
-  if (!authorization?.startsWith("Bearer ")) return next(new HttpError(401, "UNAUTHORIZED", "Token de autenticação não fornecido."));
+  if (!authorization?.startsWith("Bearer ")) {
+    return next(new HttpError(401, "UNAUTHORIZED", "Token de autenticação não fornecido."));
+  }
 
+  let userId: string;
   try {
     const payload = jwt.verify(authorization.slice(7), env.JWT_SECRET);
     if (typeof payload === "string" || typeof payload.sub !== "string") {
       return next(new HttpError(401, "UNAUTHORIZED", "Token de autenticação inválido."));
     }
-    req.userId = payload.sub;
-    next();
+    userId = payload.sub;
   } catch {
-    next(new HttpError(401, "UNAUTHORIZED", "Token de autenticação inválido ou expirado."));
+    return next(new HttpError(401, "UNAUTHORIZED", "Token de autenticação inválido ou expirado."));
+  }
+
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: true },
+    });
+    if (!user) {
+      return next(new HttpError(401, "UNAUTHORIZED", "Usuário não encontrado."));
+    }
+
+    req.userId = userId;
+    req.user = { role: user.role };
+    next();
+  } catch (error) {
+    next(error);
   }
 }
 

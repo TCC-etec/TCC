@@ -3,6 +3,7 @@ import { ApprovalStatus, CalendarKind, RecordStatus } from "../generated/prisma/
 import type { Prisma } from "../generated/prisma/client.js";
 import { activeConference, activeFamily, asDate, audit, missing } from "../helpers/registry.helpers.js";
 import type { EventData, EventList, VisitData } from "../validators/activity.validator.js";
+import { requireAvailableEventDate } from "../helpers/event-date.js";
 
 const calendarNames: Record<CalendarKind, string> = {
   VICENTINOS: "Vicentinos", METROPOLITANO: "Metropolitano", CENTRAL: "Central",
@@ -41,6 +42,9 @@ export async function event(id: string) {
 export async function requestEvent(data: EventData, actorId: string, eventId?: string) {
   return prisma.$transaction(async tx => {
     if (eventId && !(await tx.event.findFirst({ where: { id: eventId, status: RecordStatus.ACTIVE }, select: { id: true } }))) throw missing();
+    const calendar = await tx.calendar.findUnique({ where: { kind: data.calendarKind }, select: { id: true } });
+    if (!calendar) throw missing();
+    await requireAvailableEventDate(tx, calendar.id, asDate(data.eventDate), eventId);
     const item = await tx.approvalRequest.create({ data: {
       actionType: eventId ? "UPDATE_EVENT" : "CREATE_EVENT", targetType: "Event", targetId: eventId,
       eventId, requestedData: data as Prisma.InputJsonValue, requestedByUserId: actorId,

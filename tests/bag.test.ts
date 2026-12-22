@@ -19,3 +19,10 @@ test("modelo e avulso do mesmo produto geram uma baixa consolidada", () => {
   assert.equal(items[0].quantity.toString(), "1.375");
   assert.equal(items[0].templateItemId, "item");
 });
+
+test("a soma não pode ultrapassar a capacidade da coluna", () => {
+  assert.throws(() => consolidateBagItems([
+    { productId: id, quantity: 99999999999 },
+    { productId: id, quantity: 1 },
+  ]), RangeError);
+});

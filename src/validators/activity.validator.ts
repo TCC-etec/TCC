@@ -19,6 +19,10 @@ export const eventListSchema = z.object({
 }).refine(v => !v.from || !v.to || v.from <= v.to, { message: "Intervalo de datas inválido." });
 export const attendanceSchema = z.object({ conferenceId: idSchema, memberCount: z.number().int().min(0).max(2147483647) });
 export const visitSchema = z.object({ visitDate: z.iso.date(), description: text(5000) });
+export const eventDecisionSchema = z.object({
+  decision: z.enum(["APPROVED", "REJECTED"]),
+  note: z.string().trim().max(500).optional(),
+});
 export type EventData = z.infer<typeof eventDataSchema>;
 export type EventList = z.infer<typeof eventListSchema>;
 export type VisitData = z.infer<typeof visitSchema>;

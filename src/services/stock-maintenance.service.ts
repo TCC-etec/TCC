@@ -2,21 +2,15 @@ import { prisma } from "../db/prisma.js";
 import { Prisma, StockAlertStatus, StockMovementType } from "../generated/prisma/client.js";
 import { audit, missing } from "../helpers/registry.helpers.js";
 import { reconciliationDifference } from "../helpers/stock-reconciliation.js";
+import { balance } from "./stock.service.js";
 
 type Tx = Prisma.TransactionClient;
-
-async function currentBalance(tx: Tx, productId: string) {
-  const rows = await tx.stockMovementItem.findMany({ where: { productId },
-    select: { quantity: true, movement: { select: { type: true } } } });
-  return rows.reduce((sum, row) => row.movement.type === StockMovementType.EXIT
-    ? sum.sub(row.quantity) : sum.add(row.quantity), new Prisma.Decimal(0));
-}
 
 // A correção preserva o saldo anterior e a contagem física na mesma transação.
 export async function reconcileProduct(productId: string, physical: string | number | Prisma.Decimal, notes: string, actorId: string) {
   return prisma.$transaction(async tx => {
     if (!(await tx.product.findFirst({ where: { id: productId, isActive: true }, select: { id: true } }))) throw missing();
-    const system = await currentBalance(tx, productId);
+    const system = await balance(tx, productId);
     const counted = new Prisma.Decimal(physical);
     const difference = reconciliationDifference(system, counted);
     const adjustment = await tx.stockMovement.create({ data: {

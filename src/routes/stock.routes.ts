@@ -10,7 +10,7 @@ stockRouter.get("/stock/products", stock.listProducts);
 stockRouter.get("/stock/products/:id", stock.getProduct);
 stockRouter.post("/stock/products", validateBody(productSchema), stock.createProduct);
 stockRouter.patch("/stock/products/:id", checkRole("ADMIN"), validateBody(productUpdateSchema), stock.updateProduct);
-stockRouter.post("/stock/products/:id/archive", stock.archiveProduct);
+stockRouter.post("/stock/products/:id/archive", checkRole("ADMIN"), stock.archiveProduct);
 stockRouter.get("/stock/products/:id/balance", stock.balance);
 stockRouter.get("/stock/movements", stock.movements);
 stockRouter.post("/stock/entries", validateBody(entrySchema), stock.entry);

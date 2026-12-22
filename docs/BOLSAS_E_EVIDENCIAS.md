@@ -1,5 +1,7 @@
 # Bolsas e entregas
 
+Consulte [Endpoints](API_ENDPOINTS.md) para as operações CRUD, entradas e efeitos de cada rota.
+
 ## Rotas
 
 | Método | Caminho | Operação |

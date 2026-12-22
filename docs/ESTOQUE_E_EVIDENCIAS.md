@@ -1,5 +1,7 @@
 # Estoque e evidências
 
+Consulte [Endpoints](API_ENDPOINTS.md) para a classificação CRUD e os efeitos de cada rota.
+
 ## Rotas implementadas
 
 As rotas ficam em `src/routes/stock.routes.ts`, os controladores em `src/controllers/stock.controller.ts`, as regras e consultas em `src/services/stock.service.ts` e a validação em `src/validators/stock.validator.ts`.

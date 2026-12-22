@@ -3,6 +3,7 @@ import { Prisma, StockMovementType, StockAlertKind, StockAlertStatus, Destinatio
 import { audit, missing, activeFamily } from "../helpers/registry.helpers.js";
 import { HttpError } from "../utils/http-error.js";
 import { isAdult } from "../helpers/stock-rules.js";
+import { calculateBalance } from "../helpers/stock-balance.js";
 import type { ProductInput, EntryInput, ExitInput } from "../validators/stock.validator.js";
 
 type Tx = Prisma.TransactionClient;
@@ -53,14 +54,9 @@ export async function archiveProduct(id: string, actor: string) {
 
 // Ajustes armazenam a diferença com sinal; entradas somam e saídas subtraem.
 export async function balance(tx: Tx, productId: string) {
-  const groups = await tx.stockMovementItem.groupBy({ by: ["movementId"], where: { productId }, _sum: { quantity: true } });
-  if (!groups.length) return new Prisma.Decimal(0);
-  const movements = await tx.stockMovement.findMany({ where: { id: { in: groups.map(g => g.movementId) } }, select: { id: true, type: true } });
-  const types = new Map(movements.map(m => [m.id, m.type]));
-  return groups.reduce((sum, g) => {
-    const qty = g._sum.quantity ?? new Prisma.Decimal(0);
-    return types.get(g.movementId) === StockMovementType.EXIT ? sum.sub(qty) : sum.add(qty);
-  }, new Prisma.Decimal(0));
+  const rows = await tx.stockMovementItem.findMany({ where: { productId },
+    select: { quantity: true, movement: { select: { type: true } } } });
+  return calculateBalance(rows.map(row => ({ type: row.movement.type, quantity: row.quantity })));
 }
 
 // Compartilhado com entregas para que uma saída gere o mesmo alerta de estoque.

@@ -1,0 +1,1006 @@
+{
+  "info": {
+    "name": "TCC Vicentinos — Dados fictícios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "testCpf",
+      "value": ""
+    },
+    {
+      "key": "conferenceId",
+      "value": ""
+    },
+    {
+      "key": "memberId",
+      "value": ""
+    },
+    {
+      "key": "officeId",
+      "value": ""
+    },
+    {
+      "key": "familyId",
+      "value": ""
+    },
+    {
+      "key": "requestId",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "templateId",
+      "value": ""
+    },
+    {
+      "key": "distributionId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Conferência",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/conferences",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Conferência fictícia {{runId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const run = Date.now().toString();",
+              "pm.collectionVariables.set('runId', run);",
+              "pm.collectionVariables.set('testCpf', '9' + run.slice(-10));",
+              "pm.collectionVariables.unset('conferenceId');",
+              "pm.collectionVariables.unset('memberId');",
+              "pm.collectionVariables.unset('officeId');",
+              "pm.collectionVariables.unset('familyId');",
+              "pm.collectionVariables.unset('requestId');",
+              "pm.collectionVariables.unset('productId');",
+              "pm.collectionVariables.unset('templateId');",
+              "pm.collectionVariables.unset('distributionId');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 01 Conferência\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"conferenceId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Listar conferências",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/conferences"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 02 Listar conferências\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Consultar conferência",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/conferences/{{conferenceId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 03 Consultar conferência\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Editar conferência",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/conferences/{{conferenceId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Conferência fictícia editada {{runId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 04 Editar conferência\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Membro",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/members",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Pessoa Fictícia {{runId}}\",\n  \"cpf\": \"{{testCpf}}\",\n  \"email\": \"membro@example.invalid\",\n  \"phone\": \"11900000000\",\n  \"address\": \"Rua Fictícia, 10\",\n  \"dateOfBirth\": \"1990-05-12\",\n  \"conferenceId\": \"{{conferenceId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 05 Membro\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"memberId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Consultar membro",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/members/{{memberId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 06 Consultar membro\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Editar membro",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/members/{{memberId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"11900000001\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 07 Editar membro\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Cargo",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/members/{{memberId}}/offices",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"office\": \"PRESIDENT\",\n  \"startsOn\": \"2026-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 08 Cargo\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"officeId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Encerrar cargo",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/members/{{memberId}}/offices/{{officeId}}/end",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"endsOn\": \"2026-12-31\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 09 Encerrar cargo\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Família",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/families",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"conferenceId\": \"{{conferenceId}}\",\n  \"address\": \"Rua Fictícia, 20\",\n  \"grossMonthlyIncome\": 1500,\n  \"isRenting\": true,\n  \"monthlyRent\": 500,\n  \"monthlyWaterCost\": 40,\n  \"monthlyElectricityCost\": 60,\n  \"receivesGovernmentBenefit\": false,\n  \"followUpPeriod\": \"6 meses\",\n  \"incomeResidenceVerified\": true,\n  \"householdMembers\": [\n    {\n      \"fullName\": \"Integrante Fictício\",\n      \"dateOfBirth\": \"1992-04-10\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 10 Família\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"familyId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Consultar família",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/families/{{familyId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 11 Consultar família\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Editar família",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/families/{{familyId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"followUpPeriod\": \"8 meses\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 12 Editar família\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Registrar visita",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/families/{{familyId}}/visits",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"visitDate\": \"2026-12-20\",\n  \"description\": \"Visita fictícia de acompanhamento.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 13 Registrar visita\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Consultar visitas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/families/{{familyId}}/visits"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 14 Consultar visitas\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Calendários",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/calendars"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 15 Calendários\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Solicitar evento",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/events/requests",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"calendarKind\": \"VICENTINOS\",\n  \"name\": \"Encontro fictício {{runId}}\",\n  \"eventDate\": \"2027-03-15\",\n  \"location\": \"Sala fictícia\",\n  \"theme\": \"Encontro\",\n  \"speaker\": \"Pessoa fictícia\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 16 Solicitar evento\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"requestId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Consultar eventos publicados",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/events?calendarKind=VICENTINOS"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 17 Consultar eventos publicados\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Produto",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/stock/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Arroz fictício {{runId}}\",\n  \"unit\": \"KG\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 18 Produto\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"productId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Consultar produto",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/stock/products/{{productId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 19 Consultar produto\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Entrada",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/stock/entries",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"entryMethod\": \"COLLECTION\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 10.5\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 20 Entrada\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Saída",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/stock/exits",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"destinationType\": \"FAMILY\",\n  \"familyRecipientId\": \"{{familyId}}\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 2\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 21 Saída\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 Saldo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/stock/products/{{productId}}/balance"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 22 Saldo\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Modelo de bolsa",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/bags/templates",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bolsa fictícia {{runId}}\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 3\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 23 Modelo de bolsa\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"templateId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 Distribuição",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/bags/distributions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"templateId\": \"{{templateId}}\",\n  \"familyId\": \"{{familyId}}\",\n  \"extraItems\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 0.5\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 201;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 24 Distribuição\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "} else {",
+              "  const body = pm.response.json();",
+              "  if (!body.id) {",
+              "    pm.test(\"Resposta contém id\", function () { throw new Error(\"ID ausente\"); });",
+              "    pm.execution.setNextRequest(null);",
+              "  } else {",
+              "    pm.collectionVariables.set(\"distributionId\", body.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 Consultar entrega",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bags/distributions/{{distributionId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 25 Consultar entrega\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 Histórico",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bags/distributions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 26 Histórico\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 Movimentos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/stock/movements"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 27 Movimentos\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 Alertas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/stock/alerts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = 200;",
+              "pm.test(\"HTTP esperado: \" + expected, function () { pm.response.to.have.status(expected); });",
+              "if (pm.response.code !== expected) {",
+              "  console.warn(\"Etapa falhou: 28 Alertas\", pm.response.code);",
+              "  pm.execution.setNextRequest(null);",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
