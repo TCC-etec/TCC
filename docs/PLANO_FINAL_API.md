@@ -13,7 +13,7 @@ Os testes automatizados desta etapa cobrem validações e cálculos. Não foi ex
 O serviço interno de decisão de eventos foi implementado nesta etapa. A integração administrativa, a rota e os testes de persistência continuam pendentes.
 
 1. Concluir a decisão de eventos, publicação após aprovação e registro de decisão. O quórum institucional é uma das três contas responsáveis. Encaminhar a verificação dos controles de acesso à equipe responsável.
-2. Disponibilizar a reconciliação e os estornos previstos, preservando movimentos e registros de auditoria. A lógica interna de reconciliação existe, sem rota disponível.
+2. Verificar a reconciliação disponível em `POST /api/stock/products/:id/reconciliations` e concluir os estornos previstos, preservando movimentos e auditoria.
 3. Conferir a auditoria dos fluxos restantes e a consistência entre movimentos, entregas e alertas.
 4. Executar integração em banco isolado com dados fictícios. Cobrir rollback de entrega com falha simulada, concorrência de saldo e persistência. Registrar versões e resultados.
 5. Completar a referência de endpoints e exemplos conforme os fluxos finais. Atualizar o acompanhamento e o material do TCC.

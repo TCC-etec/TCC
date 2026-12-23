@@ -1,4 +1,6 @@
+// @ts-ignore -- declarações de tipos do Node.js não estão disponíveis neste projeto
 import { test } from "node:test";
+// @ts-ignore -- declarações de tipos do Node.js não estão disponíveis neste projeto
 import assert from "node:assert/strict";
 import { eventDataSchema, eventListSchema, attendanceSchema, visitSchema } from "../src/validators/activity.validator.js";
 

@@ -1,6 +1,9 @@
 import { respond, id, actor } from "./registry.controller-helpers.js";
 import * as stock from "../services/stock.service.js";
 import { ProductUnit } from "../generated/prisma/enums.js";
+import { Request, Response } from "express";
+import { z } from "zod";
+import { reconcileProduct } from "../services/stock-maintenance.service.js";
 
 export const units = respond(200, async () => Object.values(ProductUnit));
 export const listProducts = respond(200, () => stock.products());
@@ -13,3 +16,10 @@ export const entry = respond(201, req => stock.movement(req.body, actor(req)));
 export const exit = respond(201, req => stock.movement(req.body, actor(req)));
 export const movements = respond(200, () => stock.movements());
 export const alerts = respond(200, () => stock.alerts());
+export async function reconcile(req: Request, res: Response) {
+  const productId = z.uuid().parse(req.params.id);
+  const { physical, notes } = req.body;
+
+  const result = await reconcileProduct(productId, physical, notes, req.userId!);
+  res.status(201).json(result);
+}

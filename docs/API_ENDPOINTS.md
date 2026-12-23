@@ -63,13 +63,15 @@ O filtro Vicentinos inclui eventos metropolitanos. A decisão de pedidos possui 
 | GET `/api/stock/products/:id` | Read | Consulta os dados do produto. |
 | POST `/api/stock/products` | Create | Cadastra produto com `name` e `unit`. |
 | POST `/api/stock/products/:id/archive` | Arquivamento | Desativa o produto preservando os movimentos. |
+| PATCH `/api/stock/products/:id` | Update | Altera nome ou unidade. A unidade não pode mudar após movimentações. |
+| POST `/api/stock/products/:id/reconciliations` | Ação de negócio | Registra a contagem física com `physical` e `notes`, ajusta o saldo e encerra alertas abertos. |
 | GET `/api/stock/products/:id/balance` | Read | Calcula o saldo a partir dos movimentos do produto. |
 | GET `/api/stock/movements` | Read | Consulta até 100 movimentos recentes. |
 | POST `/api/stock/entries` | Create | Registra entrada com `entryMethod` e `items`; doação exige `donationPlace`. |
 | POST `/api/stock/exits` | Create | Registra saída com `destinationType`, destino correspondente e `items`. |
 | GET `/api/stock/alerts` | Read | Consulta até 100 alertas recentes. |
 
-Cada item contém `productId` e `quantity`. Uma saída pode gerar saldo negativo e abrir alerta. Reconciliação e estornos ainda não possuem rotas disponíveis.
+Cada item contém `productId` e `quantity`. Uma saída pode gerar saldo negativo e abrir alerta. Estornos ainda não possuem rota disponível.
 
 ## Bolsas e entregas
 
