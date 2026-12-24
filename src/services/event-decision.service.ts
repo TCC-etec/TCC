@@ -9,6 +9,15 @@ import type { EventData } from "../validators/activity.validator.js";
 
 type Decision = "APPROVED" | "REJECTED";
 
+export async function eventRequests(query: { status: "PENDING" | "APPROVED" | "REJECTED"; page: number; limit: number }) {
+  const where = { targetType: "Event", actionType: { in: ["CREATE_EVENT", "UPDATE_EVENT"] }, status: query.status };
+  const [items, total] = await prisma.$transaction([
+    prisma.approvalRequest.findMany({ where, skip: (query.page - 1) * query.limit, take: query.limit, orderBy: [{ requestedAt: "asc" }, { id: "asc" }] }),
+    prisma.approvalRequest.count({ where }),
+  ]);
+  return { items, total, page: query.page, limit: query.limit, pages: Math.ceil(total / query.limit) };
+}
+
 // A alteração preserva o identificador e os registros de participação existentes.
 async function applyEventUpdate(tx: Prisma.TransactionClient, eventId: string, data: EventData, calendarId: string, actorId: string) {
   if (!(await tx.event.findFirst({ where: { id: eventId, status: RecordStatus.ACTIVE }, select: { id: true } }))) throw missing();

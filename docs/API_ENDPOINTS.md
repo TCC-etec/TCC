@@ -37,6 +37,8 @@ As rotas de arquivamento não excluem fisicamente os registros. Os códigos de r
 | PATCH `/api/families/:id` | Update | Altera os campos enviados. Uma nova lista de integrantes substitui a anterior. |
 | POST `/api/families/:id/archive` | Arquivamento | Arquiva a família preservando seu histórico. |
 
+Nas rotas de famílias e visitas, administradores acessam todas as conferências. Contas comuns precisam de membro e conferência ativos e só acessam famílias da própria conferência. Um ID fora desse escopo recebe 404, como um ID inexistente. A listagem aplica o mesmo filtro no servidor. A regra também impede transferir uma família para outra conferência por uma conta comum.
+
 As listagens de cadastros aceitam `search`, `page`, `limit` e `includeArchived`.
 
 ## Calendários, eventos e visitas
@@ -55,6 +57,10 @@ As listagens de cadastros aceitam `search`, `page`, `limit` e `includeArchived`.
 O filtro Vicentinos inclui eventos metropolitanos. A decisão de pedidos possui serviço interno, ainda sem endpoint disponível. A verificação de data considera eventos ativos do mesmo calendário.
 
 ## Estoque
+
+O estorno usa `POST /api/stock/movements/:id/reversal` com `reason`. A consulta de pedidos de eventos usa `GET /api/events/requests` com `status`, `page` e `limit`. A decisão usa `POST /api/events/requests/:id/decision` com `decision` igual a `APPROVED` ou `REJECTED` e `note` opcional.
+
+O relatório mensal está disponível em `GET /api/stock/reports/monthly?year=2026`. Consulte [Relatório mensal](RELATORIO_MENSAL_ESTOQUE.md) para o formato e as regras de agregação.
 
 | Método e caminho | Operação | Efeito e entrada |
 | --- | --- | --- |

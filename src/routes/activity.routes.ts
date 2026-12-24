@@ -11,6 +11,8 @@ export const activityRouter = Router();
 activityRouter.get("/calendars", activity.listCalendars);
 
 activityRouter.get("/events", activity.listEvents);
+// A rota fixa deve preceder /events/:id para que "requests" não seja tratado como UUID.
+activityRouter.get("/events/requests", checkRole("ADMIN"), activity.listRequests);
 activityRouter.get("/events/:id", activity.getEvent);
 activityRouter.post("/events/requests", validateBody(eventDataSchema), activity.requestCreation);
 activityRouter.post("/events/:id/update-requests", validateBody(eventDataSchema), activity.requestUpdate);

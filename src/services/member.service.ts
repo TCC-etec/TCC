@@ -32,11 +32,19 @@ export async function createMember(data: MemberInput, actor: string) {
 export async function updateMember(id: string, data: Partial<MemberInput>, actor: string) {
   return prisma.$transaction(async tx => {
     await activeMember(tx, id);
-    if (data.conferenceId) await activeConference(tx, data.conferenceId);
+    if (data.conferenceId) {
+      const current = await tx.member.findUniqueOrThrow({ where: { id }, select: { conferenceId: true } });
+      if (data.conferenceId !== current.conferenceId) {
+        const user = await tx.user.findFirst({ where: { id: actor, isActive: true }, select: { role: true } });
+        // Mudar a conferência altera o escopo de acesso de uma conta vinculada ao membro.
+        if (user?.role !== "ADMIN") throw new HttpError(403, "FORBIDDEN", "Somente administradores podem transferir membros.");
+      }
+      await activeConference(tx, data.conferenceId);
+    }
     const item = await tx.member.update({ where: { id }, data: { ...data, dateOfBirth: data.dateOfBirth ? asDate(data.dateOfBirth) : undefined } });
     await audit(tx, actor, "UPDATE", "Member", id);
     return item;
-  });
+  }, { isolationLevel: "Serializable" });
 }
 
 export async function archiveMember(id: string, actor: string) {

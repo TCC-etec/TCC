@@ -23,6 +23,11 @@ export const eventDecisionSchema = z.object({
   decision: z.enum(["APPROVED", "REJECTED"]),
   note: z.string().trim().max(500).optional(),
 });
+export const eventRequestListSchema = z.object({
+  status: z.enum(["PENDING", "APPROVED", "REJECTED"]).default("PENDING"),
+  page: z.coerce.number().int().min(1).max(100000).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+});
 export type EventData = z.infer<typeof eventDataSchema>;
 export type EventList = z.infer<typeof eventListSchema>;
 export type VisitData = z.infer<typeof visitSchema>;

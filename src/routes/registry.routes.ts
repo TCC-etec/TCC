@@ -119,11 +119,11 @@ registryRouter.patch(
 
 registryRouter.get(
   "/families",
-  reply(200, (req) => registry.families(list(req), conferenceFilter(req))),
+  reply(200, (req) => registry.families(list(req), actor(req), conferenceFilter(req))),
 );
 registryRouter.get(
   "/families/:id",
-  reply(200, (req) => registry.family(id(req))),
+  reply(200, (req) => registry.family(id(req), actor(req))),
 );
 registryRouter.post(
   "/families",

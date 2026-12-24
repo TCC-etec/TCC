@@ -38,10 +38,11 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
   try {
     const user = await prisma.user.findUnique({
       where: { id: userId },
-      select: { role: true },
+      select: { role: true, isActive: true },
     });
-    if (!user) {
-      return next(new HttpError(401, "UNAUTHORIZED", "Usuário não encontrado."));
+    // Uma conta desativada não pode continuar usando um token emitido anteriormente.
+    if (!user || !user.isActive) {
+      return next(new HttpError(401, "UNAUTHORIZED", "Conta indisponível."));
     }
 
     req.userId = userId;

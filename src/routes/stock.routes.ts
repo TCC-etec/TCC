@@ -8,7 +8,7 @@ import {
   exitSchema,
 } from "../validators/stock.validator.js";
 import { checkRole } from "../middlewares/auth.middleware.js";
-import { reconciliationSchema } from "../validators/stock.validator.js";
+import { reconciliationSchema, reversalSchema } from "../validators/stock.validator.js";
 
 export const stockRouter = Router();
 stockRouter.get("/stock/units", stock.units);
@@ -32,9 +32,11 @@ stockRouter.post(
 );
 stockRouter.get("/stock/products/:id/balance", stock.balance);
 stockRouter.get("/stock/movements", stock.movements);
+stockRouter.post("/stock/movements/:id/reversal", checkRole("ADMIN"), validateBody(reversalSchema), stock.reverse);
 stockRouter.post("/stock/entries", validateBody(entrySchema), stock.entry);
 stockRouter.post("/stock/exits", validateBody(exitSchema), stock.exit);
 stockRouter.get("/stock/alerts", stock.alerts);
+stockRouter.get("/stock/reports/monthly", stock.monthlyReport);
 stockRouter.post(
   "/stock/products/:id/reconciliations",
   checkRole("ADMIN"),

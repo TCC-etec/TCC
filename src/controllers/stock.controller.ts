@@ -3,7 +3,8 @@ import * as stock from "../services/stock.service.js";
 import { ProductUnit } from "../generated/prisma/enums.js";
 import { Request, Response } from "express";
 import { z } from "zod";
-import { reconcileProduct } from "../services/stock-maintenance.service.js";
+import { reconcileProduct, reverseMovement } from "../services/stock-maintenance.service.js";
+import { monthlyStock } from "../services/stock-report.service.js";
 
 export const units = respond(200, async () => Object.values(ProductUnit));
 export const listProducts = respond(200, () => stock.products());
@@ -16,6 +17,11 @@ export const entry = respond(201, req => stock.movement(req.body, actor(req)));
 export const exit = respond(201, req => stock.movement(req.body, actor(req)));
 export const movements = respond(200, () => stock.movements());
 export const alerts = respond(200, () => stock.alerts());
+export const reverse = respond(201, req => reverseMovement(id(req), req.body.reason, actor(req)));
+export const monthlyReport = respond(200, req => {
+  const { year } = z.object({ year: z.coerce.number().int().min(1900).max(9998).optional() }).parse(req.query);
+  return monthlyStock(year);
+});
 export async function reconcile(req: Request, res: Response) {
   const productId = z.uuid().parse(req.params.id);
   const { physical, notes } = req.body;

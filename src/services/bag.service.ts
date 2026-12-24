@@ -3,11 +3,17 @@ import { Prisma, DestinationType, StockMovementType } from "../generated/prisma/
 import { activeFamily, audit, missing } from "../helpers/registry.helpers.js";
 import { consolidateBagItems } from "../helpers/bag-items.js";
 import { isAdult } from "../helpers/stock-rules.js";
+import { accessibleFamily } from "../helpers/family-access.js";
 import { HttpError } from "../utils/http-error.js";
 import { checkNegativeBalances } from "./stock.service.js";
 import type { TemplateInput, DistributionInput } from "../validators/bag.validator.js";
 
 type Tx = Prisma.TransactionClient;
+const distributionInclude = {
+  // O vínculo de estorno informa que a entrega original foi compensada no estoque.
+  stockMovement: { include: { reversal: { select: { id: true, createdAt: true, reversalReason: true } } } },
+  items: { include: { movementItem: true } },
+} satisfies Prisma.BagDistributionInclude;
 async function activeProducts(tx: Tx, ids: string[]) {
   if (await tx.product.count({ where: { id: { in: ids }, isActive: true } }) !== ids.length) throw missing();
 }
@@ -56,11 +62,15 @@ export async function archiveTemplate(id: string, actor: string) {
 }
 
 export async function distribute(data: DistributionInput, actor: string) {
-  return prisma.$transaction(async tx => {
+  return prisma.$transaction(tx => distributeInTransaction(tx, data, actor), { isolationLevel: "Serializable" });
+}
+
+// O chamador mantém a entrega e a baixa dentro da mesma transação.
+export async function distributeInTransaction(tx: Tx, data: DistributionInput, actor: string) {
     const user = await tx.user.findUnique({ where: { id: actor }, select: { member: { select: { dateOfBirth: true } } } });
     if (!user?.member || !isAdult(user.member.dateOfBirth, new Date()))
       throw new HttpError(422, "AGE_REQUIREMENT", "A movimentação exige membro com 18 anos ou mais.");
-    if (data.familyId) await activeFamily(tx, data.familyId);
+    if (data.familyId) await accessibleFamily(tx, actor, data.familyId, true);
     if (data.memberId && !(await tx.member.findFirst({ where: { id: data.memberId, status: "ACTIVE" }, select: { id: true } }))) throw missing();
     if (data.organizationId && !(await tx.organization.findFirst({ where: { id: data.organizationId, isActive: true }, select: { id: true } }))) throw missing();
     const model = data.templateId ? await tx.bagTemplate.findFirst({ where: { id: data.templateId, isActive: true },
@@ -95,15 +105,14 @@ export async function distribute(data: DistributionInput, actor: string) {
     await audit(tx, actor, "CREATE", "StockMovement", movement.id);
     await audit(tx, actor, "CREATE", "BagDistribution", delivery.id);
     return delivery;
-  }, { isolationLevel: "Serializable" });
 }
 export async function distributions() {
-  return prisma.bagDistribution.findMany({ include: { stockMovement: true, items: { include: { movementItem: true } } },
+  return prisma.bagDistribution.findMany({ include: distributionInclude,
     orderBy: [{ distributedAt: "desc" }, { id: "asc" }], take: 100 });
 }
 export async function distribution(id: string) {
   const item = await prisma.bagDistribution.findUnique({ where: { id },
-    include: { stockMovement: true, items: { include: { movementItem: true } } } });
+    include: distributionInclude });
   if (!item) throw missing();
   return item;
 }

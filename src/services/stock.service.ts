@@ -4,6 +4,7 @@ import { audit, missing, activeFamily } from "../helpers/registry.helpers.js";
 import { HttpError } from "../utils/http-error.js";
 import { isAdult } from "../helpers/stock-rules.js";
 import { calculateBalance } from "../helpers/stock-balance.js";
+import { accessibleFamily } from "../helpers/family-access.js";
 import type { ProductInput, EntryInput, ExitInput } from "../validators/stock.validator.js";
 
 type Tx = Prisma.TransactionClient;
@@ -72,16 +73,20 @@ export async function productBalance(id: string) {
   return prisma.$transaction(async tx => ({ productId: id, balance: (await balance(tx, id)).toString() }), { isolationLevel: "RepeatableRead" });
 }
 
+// A idade vem do cadastro institucional e é calculada na data da operação.
+export async function requireAdultMovement(tx: Tx, actor: string) {
+  const user = await tx.user.findUnique({ where: { id: actor }, select: { member: { select: { dateOfBirth: true } } } });
+  if (!user?.member || !isAdult(user.member.dateOfBirth, new Date()))
+    throw new HttpError(422, "AGE_REQUIREMENT", "A movimentação exige membro com 18 anos ou mais.");
+}
+
 export async function movement(data: EntryInput | ExitInput, actor: string) {
   const isEntry = "entryMethod" in data;
   return prisma.$transaction(async tx => {
-    // A idade vem do cadastro institucional e é calculada na data da operação.
-    const user = await tx.user.findUnique({ where: { id: actor }, select: { member: { select: { dateOfBirth: true } } } });
-    if (!user?.member || !isAdult(user.member.dateOfBirth, new Date()))
-      throw new HttpError(422, "AGE_REQUIREMENT", "A movimentação exige membro com 18 anos ou mais.");
+    await requireAdultMovement(tx, actor);
     const ids = data.items.map(i => i.productId);
     if (await tx.product.count({ where: { id: { in: ids }, isActive: true } }) !== ids.length) throw missing();
-    if (!isEntry && data.destinationType === DestinationType.FAMILY) await activeFamily(tx, data.familyRecipientId!);
+    if (!isEntry && data.destinationType === DestinationType.FAMILY) await accessibleFamily(tx, actor, data.familyRecipientId!, true);
     if (!isEntry && data.destinationType === DestinationType.MEMBER &&
       !(await tx.member.findFirst({ where: { id: data.memberRecipientId, status: "ACTIVE" }, select: { id: true } }))) throw missing();
     if (!isEntry && data.destinationType === DestinationType.ORGANIZATION &&

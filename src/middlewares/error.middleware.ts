@@ -1,12 +1,18 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 import { HttpError } from "../utils/http-error.js";
+import { Prisma } from "../generated/prisma/client.js";
 
 export function notFoundHandler(_req: Request, _res: Response, next: NextFunction) {
   next(new HttpError(404, "NOT_FOUND", "Rota não encontrada."));
 }
 
 export function errorHandler(error: unknown, _req: Request, res: Response, _next: NextFunction) {
+  // Uma gravação concorrente pode invalidar uma transação serializável.
+  if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+    res.status(409).json({ error: { code: "TRANSACTION_CONFLICT", message: "Os dados mudaram durante a operação. Consulte o estado atual antes de tentar novamente." } });
+    return;
+  }
   if (error instanceof HttpError) {
     res.status(error.statusCode).json({
       error: {

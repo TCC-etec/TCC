@@ -4,6 +4,7 @@ import type { Prisma } from "../generated/prisma/client.js";
 import { activeConference, activeFamily, asDate, audit, missing } from "../helpers/registry.helpers.js";
 import type { EventData, EventList, VisitData } from "../validators/activity.validator.js";
 import { requireAvailableEventDate } from "../helpers/event-date.js";
+import { accessibleFamily } from "../helpers/family-access.js";
 
 const calendarNames: Record<CalendarKind, string> = {
   VICENTINOS: "Vicentinos", METROPOLITANO: "Metropolitano", CENTRAL: "Central",
@@ -70,16 +71,16 @@ export async function recordAttendance(eventId: string, conferenceId: string, me
   });
 }
 
-export async function visits(familyId: string) {
+export async function visits(familyId: string, actorId: string) {
   return prisma.$transaction(async tx => {
-    await activeFamily(tx, familyId);
+    await accessibleFamily(tx, actorId, familyId, true);
     return tx.familyVisit.findMany({ where: { familyId }, orderBy: [{ visitDate: "desc" }, { createdAt: "desc" }] });
   });
 }
 
 export async function createVisit(familyId: string, data: VisitData, actorId: string) {
   return prisma.$transaction(async tx => {
-    await activeFamily(tx, familyId);
+    await accessibleFamily(tx, actorId, familyId, true);
     // visitDate representa o dia da visita; createdAt registra o instante do cadastro.
     const item = await tx.familyVisit.create({ data: {
       familyId, visitDate: asDate(data.visitDate), description: data.description, createdByUserId: actorId,

@@ -62,13 +62,14 @@ export const exitSchema = z
     { message: "Informe somente o destino correspondente ao tipo." },
   );
 
-  export const reconciliationSchema = z.object({
+export const reconciliationSchema = z.object({
   physical: z.union([
-    z.number().nonnegative(),
-    z.string().regex(/^\d+(\.\d{1,3})?$/, "Quantidade inválida."),
+    z.number().min(0).max(99999999999.999).multipleOf(0.001),
+    z.string().max(15).regex(/^\d{1,11}(\.\d{1,3})?$/, "Quantidade inválida."),
   ]),
   notes: z.string().trim().min(1).max(500),
 });
+export const reversalSchema = z.object({ reason: z.string().trim().min(1).max(500) });
 export type ProductInput = z.infer<typeof productSchema>;
 export type EntryInput = z.infer<typeof entrySchema>;
 export type ExitInput = z.infer<typeof exitSchema>;
