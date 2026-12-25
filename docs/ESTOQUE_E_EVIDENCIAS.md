@@ -13,6 +13,7 @@ As rotas ficam em `src/routes/stock.routes.ts`, os controladores em `src/control
 | GET, PATCH | `/api/stock/products/:id` | Consultar e editar produto |
 | POST | `/api/stock/products/:id/archive` | Arquivar produto |
 | POST | `/api/stock/products/:id/reconciliations` | Registrar contagem física e ajuste com `physical` e `notes` |
+| POST | `/api/stock/movements/:id/reversal` | Registrar estorno compensatório; exige `ADMIN` |
 | GET | `/api/stock/products/:id/balance` | Consultar saldo |
 | GET | `/api/stock/movements` | Consultar até 100 movimentos recentes |
 | POST | `/api/stock/entries` | Registrar entrada |
@@ -25,7 +26,7 @@ Quantidades usam até três casas decimais. A entrada por doação exige local d
 
 ## Pendências
 
-- A reconciliação está disponível em `POST /api/stock/products/:id/reconciliations`. A verificação integrada da persistência e encerramento de alertas permanece pendente. O estorno permanece pendente.
+- A reconciliação e o estorno estão implementados. A verificação integrada da persistência, saldo, auditoria, encerramento de alertas e permissões permanece pendente.
 - Verificar persistência, saldo, concorrência e alertas com banco de teste isolado.
 - Confirmar com a equipe como provisionar unidades administrativas e registrar evidências da operação completa.
 - A restrição de alterações protegidas permanece no ToDo de encerramento do projeto.

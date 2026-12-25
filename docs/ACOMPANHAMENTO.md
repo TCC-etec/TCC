@@ -15,13 +15,15 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 | Implementar `GET /api/health` | Implementado | Resposta 200 confirmada anteriormente. |
 | Tratar erros globais e validar corpos com Zod | Implementado | Respostas de erro e validação foram verificadas anteriormente. |
 | Modelar banco e criar migration de domínio | Implementado | Schema validado e status de migrations atualizado em verificação anterior. Revisão do ER com a equipe depende de registro da equipe. |
-| Fluxo de contas e acesso | Em desenvolvimento | Há arquivos de rotas, controller, serviço e middleware. Conclusão e testes específicos não foram confirmados neste acompanhamento. |
+| Fluxo de contas e acesso | Implementado; evidência HTTP adicional pendente | Revisão estática confirmou `authMiddleware` nas rotas de negócio e `checkRole("ADMIN")` nas operações protegidas. Registrar os testes HTTP com contas distintas e os resultados do provisionamento inicial. |
 | Provisionamento inicial das três contas | Pendente de confirmação | Não há evidência registrada de conclusão. |
 | Cadastros de conferências, membros e famílias | Implementado, verificação integrada pendente | Rotas, serviço e validadores em `src/routes/registry.routes.ts`, `src/services/registry.service.ts` e `src/validators/registry.validator.ts`. Cinco testes de validação passaram. Veja [evidências](CADASTROS_E_EVIDENCIAS.md). |
-| Visitas, eventos, calendários e aprovações | Parcialmente implementado | Rotas de consulta, pedidos, contagens e visitas presentes. Aprovação e recusa de eventos ainda não foram testadas. Veja [evidências](EVENTOS_E_VISITAS.md). |
-| Produtos e estoque | Implementado parcialmente | Rotas de edição e reconciliação adicionadas. Persistência dos cadastros confirmada pela equipe; reconciliação integrada e estornos pendentes. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
+| Visitas, eventos, calendários e aprovações | Implementado; teste integrado pendente | Rotas de decisão e listagem de pedidos estão presentes e exigem `ADMIN`. Aprovação/recusa e auditoria ainda precisam de evidência integrada. Veja [evidências](EVENTOS_E_VISITAS.md). |
+| Produtos e estoque | Implementado parcialmente | Edição, reconciliação e estorno estão implementados. A validação integrada de saldo, alertas, auditoria e permissões continua pendente. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
 | Modelos e distribuições de bolsas | Implementado | 11 respostas HTTP esperadas relatadas pela equipe. Rollback com falha simulada ainda pendente. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
-| Referência e preparação final da API | Em andamento | 21 testes unitários, typecheck e build passaram. Serviço interno de decisão de eventos implementado, com integração e testes de persistência pendentes. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
+| Referência e preparação final da API | Em andamento | A evidência mais recente registrada em [lacunas](LACUNAS_REVISAO.md) informa 27 testes aprovados e um teste de integração ignorado por falta de banco isolado; typecheck e build passaram naquela execução. A rota de decisão existe, mas o teste integrado de persistência segue pendente. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
+| Rate limiter e cache | Planejado | Construção e testes ainda não iniciados. |
+| Vulnerabilidades reportadas pelo npm audit | Resolvido | Overrides de `effect` 3.22.1 e `mysql2` 3.25.0; `npm audit` retornou zero vulnerabilidades. Prisma CLI e cliente estão em 7.10.1. Typecheck e build passaram. Veja [revisão da API](REVISAO_API.md). |
 | Frontend Expo para app e web | Pendente neste repositório | Desenvolver primeiro no app e verificar os mesmos fluxos no navegador. |
 | Preparar operação, backup, treinamento e entrega | Pendente | Registrar evidências antes da liberação. |
 

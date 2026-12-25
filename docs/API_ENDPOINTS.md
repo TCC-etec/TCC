@@ -50,15 +50,17 @@ As listagens de cadastros aceitam `search`, `page`, `limit` e `includeArchived`.
 | GET `/api/events/:id` | Read | Consulta um evento publicado e suas contagens. |
 | POST `/api/events/requests` | Ação de negócio | Cria um pedido de inclusão. Envie `calendarKind`, `name`, `eventDate`, `location`, `theme` e `speaker`. |
 | POST `/api/events/:id/update-requests` | Ação de negócio | Solicita alteração de um evento existente com os dados completos propostos. A solicitação fica pendente. |
+| GET `/api/events/requests` | Read | Lista pedidos de evento por status, com paginação; exige `ADMIN`. |
+| POST `/api/events/requests/:id/decision` | Ação de negócio | Aprova ou recusa o pedido com `decision` e `note` opcional; exige `ADMIN`. |
 | PUT `/api/events/:id/attendance` | Update | Registra ou corrige `memberCount` para a conferência indicada por `conferenceId`. |
 | GET `/api/families/:familyId/visits` | Read | Lista as visitas da família indicada. |
 | POST `/api/families/:familyId/visits` | Create | Registra visita com `visitDate` e `description`; autor e instante são registrados pelo servidor. |
 
-O filtro Vicentinos inclui eventos metropolitanos. A decisão de pedidos possui serviço interno, ainda sem endpoint disponível. A verificação de data considera eventos ativos do mesmo calendário.
+O filtro Vicentinos inclui eventos metropolitanos. A listagem de pedidos, o registro de participantes e a decisão exigem o cargo `ADMIN`. A decisão publica ou altera o evento aprovado e registra a decisão na mesma transação. A verificação de data considera eventos ativos do mesmo calendário.
 
 ## Estoque
 
-O estorno usa `POST /api/stock/movements/:id/reversal` com `reason`. A consulta de pedidos de eventos usa `GET /api/events/requests` com `status`, `page` e `limit`. A decisão usa `POST /api/events/requests/:id/decision` com `decision` igual a `APPROVED` ou `REJECTED` e `note` opcional.
+O estorno usa `POST /api/stock/movements/:id/reversal` com `reason` e exige `ADMIN`.
 
 O relatório mensal está disponível em `GET /api/stock/reports/monthly?year=2026`. Consulte [Relatório mensal](RELATORIO_MENSAL_ESTOQUE.md) para o formato e as regras de agregação.
 
@@ -73,11 +75,12 @@ O relatório mensal está disponível em `GET /api/stock/reports/monthly?year=20
 | POST `/api/stock/products/:id/reconciliations` | Ação de negócio | Registra a contagem física com `physical` e `notes`, ajusta o saldo e encerra alertas abertos. |
 | GET `/api/stock/products/:id/balance` | Read | Calcula o saldo a partir dos movimentos do produto. |
 | GET `/api/stock/movements` | Read | Consulta até 100 movimentos recentes. |
+| POST `/api/stock/movements/:id/reversal` | Ação de negócio | Registra um movimento compensatório com `reason`; exige `ADMIN` e preserva o original. |
 | POST `/api/stock/entries` | Create | Registra entrada com `entryMethod` e `items`; doação exige `donationPlace`. |
 | POST `/api/stock/exits` | Create | Registra saída com `destinationType`, destino correspondente e `items`. |
 | GET `/api/stock/alerts` | Read | Consulta até 100 alertas recentes. |
 
-Cada item contém `productId` e `quantity`. Uma saída pode gerar saldo negativo e abrir alerta. Estornos ainda não possuem rota disponível.
+Cada item contém `productId` e `quantity`. Uma saída pode gerar saldo negativo e abrir alerta. O estorno preserva o movimento original e registra a compensação.
 
 ## Bolsas e entregas
 

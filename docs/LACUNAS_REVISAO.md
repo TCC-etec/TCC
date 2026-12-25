@@ -22,11 +22,13 @@
 | Item | Situação |
 | --- | --- |
 | Estorno e reconciliação | Código implementado. Conferir saldo, auditoria e permissões com dados sintéticos no banco de teste. |
-| Eventos | Conferir inclusão, aprovação, recusa e alteração com contas distintas. Confirmar que só o aprovado aparece no calendário. |
+| Eventos | As rotas de listagem de pedidos, contagem e decisão usam `checkRole("ADMIN")`. Conferir inclusão, aprovação, recusa e alteração com contas distintas e confirmar publicação e auditoria persistidas. |
 | Distribuição | Executar o teste de rollback em banco isolado. O teste foi preparado e ainda não foi executado contra banco. |
 | Desempenho | Medir com volume representativo e usuários simultâneos antes da entrega. |
 | Backup | Criar cópia e restaurar em ambiente isolado. Medir tempo e conferir integridade. |
 | Dados pessoais | Validar com a instituição a finalidade, acesso, correção e retenção de cada campo. |
+| Rate limiter e cache | Planejados; ainda não implementados nem testados. |
+| Dependências do Prisma CLI | Resolvido com overrides para `effect` 3.22.1 e `mysql2` 3.25.0. `npm audit` retornou zero vulnerabilidades; CLI e cliente Prisma continuam na versão 7.10.1. |
 
 O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhuma migration foi criada ou aplicada nesta etapa.
 
@@ -49,3 +51,9 @@ Status: Planned. Os testes unitários simulados não substituem a verificação 
 | Administrador consulta família de B | 200 |
 
 Preparar duas conferências, uma família fictícia em cada e uma conta comum vinculada a membro ativo da conferência A. Conferir o estado da família B com o administrador após as tentativas. Registrar data, commit, ambiente, status HTTP e evidência sem dados pessoais após executar.
+
+## Revisão das proteções de rota e do audit
+
+A revisão estática confirmou que `registryRouter.use(authMiddleware)` protege as rotas de cadastros, estoque, bolsas, eventos e visitas. As rotas administrativas de eventos usam `checkRole("ADMIN")`; a decisão de pedido não é uma rota aberta. Esta leitura não substitui os testes HTTP com contas e dados fictícios.
+
+Depois de `npm audit fix --force`, o Prisma CLI foi alinhado a `@prisma/client` e `@prisma/adapter-neon` na versão 7.10.1. Overrides de dependências transitivas fixaram `effect` em 3.22.1 e `mysql2` em 3.25.0. O `npm audit` retornou zero vulnerabilidades. `npx prisma -v`, `npm run typecheck` e `npm run build` passaram após a alteração. A suíte de testes não foi executada nesta revisão.

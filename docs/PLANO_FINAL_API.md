@@ -10,10 +10,10 @@ Os testes automatizados desta etapa cobrem validações e cálculos. Não foi ex
 
 ## Ordem das próximas entregas
 
-O serviço interno de decisão de eventos foi implementado nesta etapa. A integração administrativa, a rota e os testes de persistência continuam pendentes.
+O serviço interno e as rotas administrativas de decisão de eventos estão implementados. As rotas de listagem de pedidos e decisão exigem `ADMIN`. Os testes integrados de aprovação, recusa, persistência e auditoria continuam pendentes.
 
-1. Concluir a decisão de eventos, publicação após aprovação e registro de decisão. O quórum institucional é uma das três contas responsáveis. Encaminhar a verificação dos controles de acesso à equipe responsável.
-2. Verificar a reconciliação disponível em `POST /api/stock/products/:id/reconciliations` e concluir os estornos previstos, preservando movimentos e auditoria.
+1. Testar a decisão de eventos com contas distintas, verificar publicação após aprovação, recusa, registro da decisão e auditoria. A rota exige `ADMIN`.
+2. Verificar em banco de teste a reconciliação disponível em `POST /api/stock/products/:id/reconciliations` e os estornos implementados, preservando movimentos e auditoria.
 3. Conferir a auditoria dos fluxos restantes e a consistência entre movimentos, entregas e alertas.
 4. Executar integração em banco isolado com dados fictícios. Cobrir rollback de entrega com falha simulada, concorrência de saldo e persistência. Registrar versões e resultados.
 5. Completar a referência de endpoints e exemplos conforme os fluxos finais. Atualizar o acompanhamento e o material do TCC.
@@ -27,3 +27,9 @@ O serviço interno de decisão de eventos foi implementado nesta etapa. A integr
 - [Eventos e visitas](EVENTOS_E_VISITAS.md)
 - [Estoque](ESTOQUE_E_EVIDENCIAS.md)
 - [Bolsas](BOLSAS_E_EVIDENCIAS.md)
+
+## Atualização da revisão de segurança
+
+A revisão estática das rotas confirmou autenticação nas rotas de negócio e verificações `checkRole("ADMIN")` nas operações administrativas, inclusive na decisão de eventos. Isso registra a proteção encontrada no código; não substitui os testes HTTP e de persistência que continuam planejados.
+
+O rate limiter e o cache estão planejados. Após `npm audit fix --force`, o Prisma CLI foi alinhado a 7.10.1, mesma versão do cliente e adaptador instalados. Overrides para `effect` 3.22.1 e `mysql2` 3.25.0 fizeram `npm audit` retornar zero vulnerabilidades. `npx prisma -v`, typecheck e build passaram; a suíte de testes não foi executada nesta atualização.
