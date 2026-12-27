@@ -116,4 +116,37 @@ export const styles = StyleSheet.create({
         color: '#c87120'
 
     },
+
+    infoAdicionais: {
+        flexDirection: 'row',
+        gap: 12,
+    },
+
+    atividadesRecente: {
+        minWidth: 0,
+        width: '48%',
+        height: 150,
+        borderWidth: 1,
+        borderColor: 'rgba(144, 174, 204, 0.15)',
+        backgroundColor: colors.primary,
+        borderRadius: 8,
+        paddingTop: 16,
+        paddingLeft: 12,
+        paddingBottom: 16,
+        paddingRight: 12,
+    },
+
+    ultimosCadastros: {
+        minWidth: 0,
+        width: '48%',
+        borderWidth: 1,
+        borderColor: 'rgba(144, 174, 204, 0.15)',
+        backgroundColor: colors.primary,
+        borderRadius: 8,
+        paddingTop: 16,
+        paddingLeft: 12,
+        paddingBottom: 16,
+        paddingRight: 12,
+    },
+
 });
