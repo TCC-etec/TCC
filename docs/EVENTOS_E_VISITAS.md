@@ -2,7 +2,7 @@
 
 ## Fluxos disponíveis
 
-As rotas estão em `src/routes/activity.routes.ts`, os controladores em `src/controllers/activity.controller.ts` e as regras em `src/services/activity.service.ts` e `src/services/event-decision.service.ts`.
+As rotas estão em `src/routes/activity.routes.ts`, os controladores em `src/controllers/activity.controller.ts` e as regras em `src/services/activity.service.ts` e `src/services/event-decision.service.ts`. Os formatos de entrada ficam em `src/validators/activity.validator.ts`. Listagem de pedidos, decisão e contagem exigem `ADMIN`.
 
 | Método | Caminho | Uso |
 | --- | --- | --- |

@@ -31,6 +31,7 @@ Quantidades usam até três casas decimais. A entrada por doação exige local d
 - Verificar concorrência de saldo e alertas com volume representativo em banco isolado.
 - Confirmar com a equipe como provisionar unidades administrativas e registrar evidências da operação completa.
 - Contas administrativas podem reconciliar e estornar; movimentações rotineiras continuam diretas para membros adultos.
+- Conferir evidências integradas de auditoria e encerramento de alertas na reconciliação. A equipe informou teste de saída restrita à conferência da família; confirme a rota e o status no [registro](LACUNAS_REVISAO.md).
 
 ## Verificações
 

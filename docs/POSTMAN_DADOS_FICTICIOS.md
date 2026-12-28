@@ -32,4 +32,4 @@ Para arquivar os cadastros, use `POST /api/families/{{familyId}}/archive`, `POST
 
 Para solicitar alteração de evento publicado, use `POST /api/events/UUID_DO_EVENTO/update-requests` com os mesmos campos da requisição 16 e uma data disponível. Para contagem, use `PUT /api/events/UUID_DO_EVENTO/attendance` com `{"conferenceId":"UUID_DA_CONFERENCIA","memberCount":12}`.
 
-O serviço interno de decisão ainda não possui endpoint disponível. Eventos publicados necessários aos testes complementares devem ser preparados pela equipe no ambiente de teste. A coleção não executa decisão de eventos.
+O endpoint de decisão de evento está disponível em `POST /api/events/requests/:id/decision` e exige uma conta `ADMIN`. Esta coleção ainda não executa aprovação ou recusa; eventos publicados necessários aos testes complementares devem ser preparados pela equipe no ambiente de teste.

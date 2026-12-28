@@ -54,7 +54,7 @@ As listagens de cadastros aceitam `search`, `page`, `limit` e `includeArchived`.
 | GET `/api/families/:familyId/visits` | Read | Lista as visitas da família indicada. |
 | POST `/api/families/:familyId/visits` | Create | Registra visita com `visitDate` e `description`; autor e instante são registrados pelo servidor. |
 
-O filtro Vicentinos inclui eventos metropolitanos. Administradores consultam pedidos em `GET /api/events/requests` e decidem em `POST /api/events/requests/:id/decision` com `decision` igual a `APPROVED` ou `REJECTED` e `note` opcional. A verificação de data considera eventos ativos do mesmo calendário.
+O filtro Vicentinos inclui eventos metropolitanos. Administradores consultam pedidos em `GET /api/events/requests` e decidem em `POST /api/events/requests/:id/decision` com `decision` igual a `APPROVED` ou `REJECTED` e `note` opcional. A contagem de participantes também exige `ADMIN`. A verificação de data considera eventos ativos do mesmo calendário.
 
 ## Estoque
 

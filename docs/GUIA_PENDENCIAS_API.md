@@ -59,3 +59,9 @@ Backup é uma cópia recuperável dos dados. Restaurar significa abrir essa cóp
 ## Decisões da instituição
 
 A instituição precisa confirmar retenção, correção e remoção de dados pessoais e os responsáveis pela operação. A equipe deve validar esses pontos antes de inserir dados reais. O código não determina sozinho esses prazos.
+
+## Revisão de dependências e proteções de rota
+
+O comando `npm audit fix --force` alterou o Prisma CLI para 6.19.3, enquanto `@prisma/client` e `@prisma/adapter-neon` estavam em 7.10.1. O CLI foi alinhado a 7.10.1. Overrides no `package.json` fixam as dependências transitivas `effect` em 3.22.1 e `mysql2` em 3.25.0, eliminando os alertas sem alterar a versão principal do Prisma. A verificação seguinte de `npm audit` retornou zero vulnerabilidades. `npx prisma -v`, `npm run typecheck` e `npm run build` passaram. A suíte de testes não foi executada nesta correção.
+
+A revisão estática confirmou autenticação nas rotas de negócio e `checkRole("ADMIN")` nas rotas administrativas de decisão/listagem de pedidos de evento, contagem de participantes, manutenção de estoque e outras operações protegidas. Ainda falta registrar testes HTTP com usuários de cargos diferentes. Rate limiter e cache estão planejados; não há evidência de implementação ou teste deles nesta etapa.

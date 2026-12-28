@@ -22,6 +22,8 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 | Produtos e estoque | Implementado | Edição, reconciliação, estorno e relatório mensal disponíveis. A equipe informou estorno e consulta mensal positivos. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
 | Modelos e distribuições de bolsas | Implementado | A equipe informou testes HTTP positivos e rollback em banco isolado. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
 | Referência e preparação final da API | Em andamento | Typecheck, build e 30 testes passaram na última execução local, com um teste de banco ignorado nessa execução. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
+| Rate limiter e cache | Planejado | Implementação e testes ainda não iniciados. |
+| Dependências do Prisma CLI | Resolvido conforme revisão da equipe | CLI alinhado a 7.10.1, overrides de `effect` 3.22.1 e `mysql2` 3.25.0. Veja [revisão](REVISAO_API.md). |
 | Frontend Expo para app e web | Pendente neste repositório | Desenvolver primeiro no app e verificar os mesmos fluxos no navegador. |
 | Preparar operação, backup, treinamento e entrega | Em andamento | A equipe informou restauração positiva. Registrar procedimento, tempo e versão; retenção e treinamento dependem de confirmação. |
 
