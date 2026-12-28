@@ -1,6 +1,6 @@
 # Acompanhamento do projeto
 
-Referência para a equipe em 18/12/2026. Atualize esta página quando uma entrega, teste ou decisão mudar. Os documentos detalhados estão ligados ao final.
+Referência atualizada em 24/12/2026. Atualize esta página quando uma entrega, teste ou decisão mudar.
 
 ## Lista ToDo
 
@@ -15,15 +15,15 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 | Implementar `GET /api/health` | Implementado | Resposta 200 confirmada anteriormente. |
 | Tratar erros globais e validar corpos com Zod | Implementado | Respostas de erro e validação foram verificadas anteriormente. |
 | Modelar banco e criar migration de domínio | Implementado | Schema validado e status de migrations atualizado em verificação anterior. Revisão do ER com a equipe depende de registro da equipe. |
-| Fluxo de contas e acesso | Em desenvolvimento | Há arquivos de rotas, controller, serviço e middleware. Conclusão e testes específicos não foram confirmados neste acompanhamento. |
+| Fluxo de contas e acesso | Implementado | Login, cadastro administrativo, token, verificação de cargo e conta ativa. A equipe informou teste positivo de permissão administrativa. Registrar evidência HTTP e versão no Notion. |
 | Provisionamento inicial das três contas | Pendente de confirmação | Não há evidência registrada de conclusão. |
-| Cadastros de conferências, membros e famílias | Implementado, verificação integrada pendente | Rotas, serviço e validadores em `src/routes/registry.routes.ts`, `src/services/registry.service.ts` e `src/validators/registry.validator.ts`. Cinco testes de validação passaram. Veja [evidências](CADASTROS_E_EVIDENCIAS.md). |
-| Visitas, eventos, calendários e aprovações | Parcialmente implementado | Rotas de consulta, pedidos, contagens e visitas presentes. Aprovação e recusa de eventos ainda não foram testadas. Veja [evidências](EVENTOS_E_VISITAS.md). |
-| Produtos e estoque | Implementado parcialmente | Rotas de edição e reconciliação adicionadas. Persistência dos cadastros confirmada pela equipe; reconciliação integrada e estornos pendentes. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
-| Modelos e distribuições de bolsas | Implementado | 11 respostas HTTP esperadas relatadas pela equipe. Rollback com falha simulada ainda pendente. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
-| Referência e preparação final da API | Em andamento | 21 testes unitários, typecheck e build passaram. Serviço interno de decisão de eventos implementado, com integração e testes de persistência pendentes. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
+| Cadastros de conferências, membros e famílias | Implementado | A equipe informou aprovação dos testes HTTP 1 a 8 de acesso familiar, visitas e destino de estoque. Testes 9 a 11 planejados. Veja [evidências](CADASTROS_E_EVIDENCIAS.md) e [resultados](LACUNAS_REVISAO.md). |
+| Visitas, eventos, calendários e aprovações | Implementado | A equipe informou aprovação e recusa positivas. Decisão via API e auditoria na transação. Veja [evidências](EVENTOS_E_VISITAS.md). |
+| Produtos e estoque | Implementado | Edição, reconciliação, estorno e relatório mensal disponíveis. A equipe informou estorno e consulta mensal positivos. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
+| Modelos e distribuições de bolsas | Implementado | A equipe informou testes HTTP positivos e rollback em banco isolado. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
+| Referência e preparação final da API | Em andamento | Typecheck, build e 30 testes passaram na última execução local, com um teste de banco ignorado nessa execução. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
 | Frontend Expo para app e web | Pendente neste repositório | Desenvolver primeiro no app e verificar os mesmos fluxos no navegador. |
-| Preparar operação, backup, treinamento e entrega | Pendente | Registrar evidências antes da liberação. |
+| Preparar operação, backup, treinamento e entrega | Em andamento | A equipe informou restauração positiva. Registrar procedimento, tempo e versão; retenção e treinamento dependem de confirmação. |
 
 ## Decisões e discussões
 
@@ -41,7 +41,7 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 
 - **Equipe do projeto** — registrar a revisão conjunta do ER e as evidências de conclusão dos módulos e testes pendentes.
 - **Equipe do projeto** — definir os detalhes de implantação, recuperação e treinamento antes da entrega.
-- **Com os responsáveis da instituição** — confirmar a rotina operacional de retenção de dados quando a política de operação for preparada. Os três administradores poderão receber mensagens pelo aplicativo; Joaquim notificará a equipe do projeto por e-mail quando necessário.
+- **Com os responsáveis da instituição** — confirmar a rotina operacional de retenção de dados quando a política de operação for preparada. Os três administradores poderão receber mensagens pelo aplicativo; Joaquim notificará a equipe do projeto quando necessário.
 
 ## Documentos relacionados
 

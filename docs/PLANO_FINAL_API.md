@@ -1,5 +1,20 @@
 # Plano final da primeira versão da API
 
+## Situação em 24/12/2026
+
+O commit [9afdd2e](https://github.com/TCC-etec/TCC/commit/9afdd2e) reúne decisão e consulta de eventos, estornos, relatório mensal e controle de acesso familiar por conferência. A equipe informou resultados positivos de estornos, decisões de eventos, rollback e restauração. A captura de [rollback](images/evidencia-rollback-distribuicao.png) mostra o teste de distribuição aprovado.
+
+Na última execução local, typecheck e build passaram, com 30 testes aprovados e um teste de integração ignorado por padrão. A execução de integração exige banco isolado e ativação explícita.
+
+### Próximas verificações
+
+1. Consolidar as evidências dos [testes HTTP de acesso familiar](LACUNAS_REVISAO.md). A equipe informou aprovação dos testes 1 a 8; os testes 9 a 11 seguem planejados.
+2. Registrar data, versão, procedimento e tempo da restauração de backup e dos testes manuais.
+3. Avaliar concorrência e carga com dados sintéticos representativos.
+4. Confirmar com a instituição retenção, correção e remoção de dados. Preparar treinamento e operação antes de usar dados oficiais.
+
+As seções seguintes preservam o planejamento anterior para histórico.
+
 ## Verificação desta etapa
 
 `npm run db:generate`, `npm run typecheck`, `npm test` e `npm run build` passaram nesta sequência de trabalho. A suíte executou 21 testes unitários. Os resultados manuais anteriores de bolsas e estoque foram informados pela equipe e devem manter suas evidências no Notion.

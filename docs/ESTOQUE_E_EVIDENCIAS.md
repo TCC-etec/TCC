@@ -18,6 +18,8 @@ As rotas ficam em `src/routes/stock.routes.ts`, os controladores em `src/control
 | POST | `/api/stock/entries` | Registrar entrada |
 | POST | `/api/stock/exits` | Registrar saída |
 | GET | `/api/stock/alerts` | Consultar até 100 alertas recentes |
+| POST | `/api/stock/movements/:id/reversal` | Estornar movimento com motivo e permissão administrativa |
+| GET | `/api/stock/reports/monthly` | Consultar relatório mensal por ano e unidade |
 
 As unidades são um enum do schema. O cadastro de produtos escolhe uma unidade existente. A unidade não pode mudar após a primeira movimentação para preservar o significado do histórico.
 
@@ -25,11 +27,13 @@ Quantidades usam até três casas decimais. A entrada por doação exige local d
 
 ## Pendências
 
-- A reconciliação está disponível em `POST /api/stock/products/:id/reconciliations`. A verificação integrada da persistência e encerramento de alertas permanece pendente. O estorno permanece pendente.
-- Verificar persistência, saldo, concorrência e alertas com banco de teste isolado.
+- A equipe informou estorno positivo e consulta mensal funcionando. A reconciliação registra contagem, ajuste e encerramento de alertas.
+- Verificar concorrência de saldo e alertas com volume representativo em banco isolado.
 - Confirmar com a equipe como provisionar unidades administrativas e registrar evidências da operação completa.
-- A restrição de alterações protegidas permanece no ToDo de encerramento do projeto.
+- Contas administrativas podem reconciliar e estornar; movimentações rotineiras continuam diretas para membros adultos.
 
 ## Verificações
 
 Os testes automatizados de validação usam dados fictícios. O build e a verificação de tipos passaram. A persistência não foi testada nesta etapa.
+
+O teste de desempenho inicial informado pela equipe para 2026 registrou 2700, 442, 469, 464 e 463 ms. A média das últimas quatro consultas foi 459,5 ms. A medição não representa teste de carga. Consulte [Relatório mensal](RELATORIO_MENSAL_ESTOQUE.md).

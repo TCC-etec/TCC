@@ -54,11 +54,11 @@ As listagens de cadastros aceitam `search`, `page`, `limit` e `includeArchived`.
 | GET `/api/families/:familyId/visits` | Read | Lista as visitas da família indicada. |
 | POST `/api/families/:familyId/visits` | Create | Registra visita com `visitDate` e `description`; autor e instante são registrados pelo servidor. |
 
-O filtro Vicentinos inclui eventos metropolitanos. A decisão de pedidos possui serviço interno, ainda sem endpoint disponível. A verificação de data considera eventos ativos do mesmo calendário.
+O filtro Vicentinos inclui eventos metropolitanos. Administradores consultam pedidos em `GET /api/events/requests` e decidem em `POST /api/events/requests/:id/decision` com `decision` igual a `APPROVED` ou `REJECTED` e `note` opcional. A verificação de data considera eventos ativos do mesmo calendário.
 
 ## Estoque
 
-O estorno usa `POST /api/stock/movements/:id/reversal` com `reason`. A consulta de pedidos de eventos usa `GET /api/events/requests` com `status`, `page` e `limit`. A decisão usa `POST /api/events/requests/:id/decision` com `decision` igual a `APPROVED` ou `REJECTED` e `note` opcional.
+O estorno usa `POST /api/stock/movements/:id/reversal` com `reason`. A consulta de pedidos de eventos aceita `status`, `page` e `limit`.
 
 O relatório mensal está disponível em `GET /api/stock/reports/monthly?year=2026`. Consulte [Relatório mensal](RELATORIO_MENSAL_ESTOQUE.md) para o formato e as regras de agregação.
 
@@ -76,8 +76,10 @@ O relatório mensal está disponível em `GET /api/stock/reports/monthly?year=20
 | POST `/api/stock/entries` | Create | Registra entrada com `entryMethod` e `items`; doação exige `donationPlace`. |
 | POST `/api/stock/exits` | Create | Registra saída com `destinationType`, destino correspondente e `items`. |
 | GET `/api/stock/alerts` | Read | Consulta até 100 alertas recentes. |
+| POST `/api/stock/movements/:id/reversal` | Ação de negócio | Administrador registra compensação com `reason`. |
+| GET `/api/stock/reports/monthly` | Read | Consulta totais mensais por unidade, com `year` opcional. |
 
-Cada item contém `productId` e `quantity`. Uma saída pode gerar saldo negativo e abrir alerta. Estornos ainda não possuem rota disponível.
+Cada item contém `productId` e `quantity`. Uma saída pode gerar saldo negativo e abrir alerta. Estornos preservam o movimento original.
 
 ## Bolsas e entregas
 

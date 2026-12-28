@@ -35,4 +35,5 @@ Substitua os identificadores por registros fictícios existentes no ambiente de 
 
 - `npm run db:generate`, `npm run typecheck`, `npm test` e `npm run build` passaram.
 - Os 17 testes incluem validação de modelos, destinatário único e consolidação de quantidades.
-- A persistência das entregas e o rollback com falha simulada ainda precisam de teste de integração em banco isolado.
+- A equipe informou resultado positivo no teste de rollback em banco isolado. A evidência está em [captura do teste](images/evidencia-rollback-distribuicao.png). O arquivo de teste é `tests/distribution-rollback.integration.test.ts`.
+- A consulta de entregas informa o vínculo de estorno do movimento. Destinos familiares exigem acesso à conferência, exceto para administradores.

@@ -13,7 +13,7 @@
 ## Verificações executadas
 
 - `npm run typecheck` e `npm run build` concluídos.
-- `npm test` com 27 testes aprovados e um ignorado por falta de banco isolado configurado para o teste.
+- `npm test` com 30 testes aprovados e um ignorado na execução padrão. O teste de rollback requer ativação explícita e banco isolado.
 - `git diff --check` sem erros de espaços.
 - Consulta de relatório de 2026 no ambiente configurado, somente leitura, em cinco execuções. Tempos observados de 2290, 482, 477, 468 e 473 ms. A primeira pode incluir conexão. Não é teste de carga nem garantia de desempenho em produção.
 
@@ -21,11 +21,11 @@
 
 | Item | Situação |
 | --- | --- |
-| Estorno e reconciliação | Código implementado. Conferir saldo, auditoria e permissões com dados sintéticos no banco de teste. |
-| Eventos | Conferir inclusão, aprovação, recusa e alteração com contas distintas. Confirmar que só o aprovado aparece no calendário. |
-| Distribuição | Executar o teste de rollback em banco isolado. O teste foi preparado e ainda não foi executado contra banco. |
+| Estorno e reconciliação | A equipe informou estorno positivo. Registrar evidência de saldo, auditoria e permissões. |
+| Eventos | A equipe informou aprovação e recusa positivas. Registrar a versão e a evidência da publicação. |
+| Distribuição | A equipe informou rollback positivo. Veja [captura](images/evidencia-rollback-distribuicao.png). |
 | Desempenho | Medir com volume representativo e usuários simultâneos antes da entrega. |
-| Backup | Criar cópia e restaurar em ambiente isolado. Medir tempo e conferir integridade. |
+| Backup | A equipe informou restauração positiva. Registrar tempo, versão, procedimento e conferência de integridade. |
 | Dados pessoais | Validar com a instituição a finalidade, acesso, correção e retenção de cada campo. |
 
 O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhuma migration foi criada ou aplicada nesta etapa.
@@ -36,16 +36,18 @@ O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhum
 - Os testes unitários usam um banco simulado. A verificação HTTP com duas conferências e contas distintas ainda deve ser registrada.
 - O responsável pelo projeto informou resultado positivo no teste de permissão administrativa. Os status HTTP e a evidência de estado não foram fornecidos nesta etapa.
 
-### ToDo — testes HTTP de acesso a famílias
+### Testes HTTP de acesso a famílias — resultados informados pela equipe
 
-Status: Planned. Os testes unitários simulados não substituem a verificação no Postman com duas conferências fictícias.
+| Teste | Resultado informado | Situação |
+| --- | --- | --- |
+| 1. Listar famílias da própria conferência | 200, somente famílias da conferência do usuário | Pass informado |
+| 2. Consultar família de outra conferência | 404 | Pass informado |
+| 3. Editar família de outra conferência | 404 | Pass informado |
+| 4. Arquivar família de outra conferência | 404 | Pass informado |
+| 5. Administrador consulta família | 200 | Pass informado |
+| 6. Consultar visitas de outra família | 404 | Pass informado |
+| 7. Registrar visita em outra família | 404 | Pass informado |
+| 8. Saída destinada a família | Restrita à própria conferência, conforme relato | Pass informado; rota relatada `POST /api/stock/exists` diverge da rota implementada `POST /api/stock/exits`. Confirmar caminho e status HTTP da execução. |
+| 9, 10 e 11 | Planejados | Planned; registrar o cenário e a evidência individual ao executar |
 
-| Cenário | Resultado esperado |
-| --- | --- |
-| Conta comum da conferência A lista famílias | 200, somente famílias da conferência A |
-| Conta comum de A consulta família de B | 404, sem dados pessoais |
-| Conta comum de A edita família de B | 404, registro permanece intacto |
-| Conta comum de A tenta arquivar família de B | 404, família permanece ativa |
-| Administrador consulta família de B | 200 |
-
-Preparar duas conferências, uma família fictícia em cada e uma conta comum vinculada a membro ativo da conferência A. Conferir o estado da família B com o administrador após as tentativas. Registrar data, commit, ambiente, status HTTP e evidência sem dados pessoais após executar.
+Registrar data, versão testada e evidências HTTP no Notion. Para alterações negadas, conferir também se os registros permaneceram intactos.
