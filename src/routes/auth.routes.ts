@@ -5,6 +5,7 @@ import {
   register,
   me,
   changePasswordController,
+  deactivate,
 } from "../controllers/auth.controller.js";
 
 import {
@@ -14,12 +15,16 @@ import {
   changePasswordSchema,
 } from "../validators/validate-body.js";
 import { authMiddleware, checkRole } from "../middlewares/auth.middleware.js";
+import { loginRateLimit } from "../middlewares/rate-limit.middleware.js";
 
 export const authRouter = Router();
+
+authRouter.post("/users/:id/deactivate", authMiddleware, checkRole("ADMIN"), deactivate);
 
 // Login
 authRouter.post(
   "/login",
+  loginRateLimit,
   validateBody(loginSchema),
   login,
 );

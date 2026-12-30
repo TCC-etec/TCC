@@ -1,8 +1,13 @@
 import { prisma } from "../db/prisma.js";
 import { StockMovementType } from "../generated/prisma/client.js";
 import { monthlyStockReport, REPORT_TIME_ZONE, reportYear } from "../helpers/stock-monthly-report.js";
+import { cachedReport } from "../helpers/report-cache.js";
 
 export async function monthlyStock(year = reportYear()) {
+  return cachedReport(year, () => loadMonthlyStock(year));
+}
+
+async function loadMonthlyStock(year: number) {
   // A margem UTC inclui os limites do ano local. O agrupamento descarta os meses fora do ano.
   const start = new Date(Date.UTC(year - 1, 11, 31));
   const end = new Date(Date.UTC(year + 1, 0, 2));

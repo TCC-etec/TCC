@@ -17,12 +17,15 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 | Modelar banco e criar migration de domínio | Implementado | Schema validado e status de migrations atualizado em verificação anterior. Revisão do ER com a equipe depende de registro da equipe. |
 | Fluxo de contas e acesso | Implementado | Login, cadastro administrativo, token, verificação de cargo e conta ativa. A equipe informou teste positivo de permissão administrativa. Registrar evidência HTTP e versão no Notion. |
 | Provisionamento inicial das três contas | Pendente de confirmação | Não há evidência registrada de conclusão. |
-| Cadastros de conferências, membros e famílias | Implementado | A equipe informou aprovação dos testes HTTP 1 a 8 de acesso familiar, visitas e destino de estoque. Testes 9 a 11 planejados. Veja [evidências](CADASTROS_E_EVIDENCIAS.md) e [resultados](LACUNAS_REVISAO.md). |
+| Cadastros de conferências, membros e famílias | Implementado | A equipe informou aprovação dos testes HTTP 1 a 8 de acesso familiar, visitas e destino de estoque. Veja [evidências](CADASTROS_E_EVIDENCIAS.md) e [resultados](LACUNAS_REVISAO.md). |
 | Visitas, eventos, calendários e aprovações | Implementado | A equipe informou aprovação e recusa positivas. Decisão via API e auditoria na transação. Veja [evidências](EVENTOS_E_VISITAS.md). |
 | Produtos e estoque | Implementado | Edição, reconciliação, estorno e relatório mensal disponíveis. A equipe informou estorno e consulta mensal positivos. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
+| Concorrência e desempenho | Pass informado | Testes 9 e 10 aprovados conforme relato. A carga relatada não apresentou 429; registrar códigos, duração e concorrência para caracterizar a execução. |
+| Auditoria | Em andamento | Auditoria de eventos aprovada conforme relato. Auditoria de reconciliação permanece ToDo. |
 | Modelos e distribuições de bolsas | Implementado | A equipe informou testes HTTP positivos e rollback em banco isolado. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
-| Referência e preparação final da API | Em andamento | Typecheck, build e 30 testes passaram na última execução local, com um teste de banco ignorado nessa execução. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
-| Rate limiter e cache | Planejado | Implementação e testes ainda não iniciados. |
+| Referência e preparação final da API | Em andamento | Typecheck, build e 33 testes passaram na execução local desta revisão, com um teste de banco ignorado. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
+| Desativação de contas | Implementado | Administrador desativa conta USER com auditoria. Teste HTTP com banco ainda pendente. |
+| Rate limiter e cache | Implementado | Limites por IP com express-rate-limit e cache local de relatórios com lru-cache. Veja [configuração e limites](CONTAS_RATE_LIMIT_CACHE.md). |
 | Dependências do Prisma CLI | Resolvido conforme revisão da equipe | CLI alinhado a 7.10.1, overrides de `effect` 3.22.1 e `mysql2` 3.25.0. Veja [revisão](REVISAO_API.md). |
 | Frontend Expo para app e web | Pendente neste repositório | Desenvolver primeiro no app e verificar os mesmos fluxos no navegador. |
 | Preparar operação, backup, treinamento e entrega | Em andamento | A equipe informou restauração positiva. Registrar procedimento, tempo e versão; retenção e treinamento dependem de confirmação. |

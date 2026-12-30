@@ -64,4 +64,8 @@ A instituição precisa confirmar retenção, correção e remoção de dados pe
 
 O comando `npm audit fix --force` alterou o Prisma CLI para 6.19.3, enquanto `@prisma/client` e `@prisma/adapter-neon` estavam em 7.10.1. O CLI foi alinhado a 7.10.1. Overrides no `package.json` fixam as dependências transitivas `effect` em 3.22.1 e `mysql2` em 3.25.0, eliminando os alertas sem alterar a versão principal do Prisma. A verificação seguinte de `npm audit` retornou zero vulnerabilidades. `npx prisma -v`, `npm run typecheck` e `npm run build` passaram. A suíte de testes não foi executada nesta correção.
 
-A revisão estática confirmou autenticação nas rotas de negócio e `checkRole("ADMIN")` nas rotas administrativas de decisão/listagem de pedidos de evento, contagem de participantes, manutenção de estoque e outras operações protegidas. Ainda falta registrar testes HTTP com usuários de cargos diferentes. Rate limiter e cache estão planejados; não há evidência de implementação ou teste deles nesta etapa.
+A revisão estática confirmou autenticação nas rotas de negócio e `checkRole("ADMIN")` nas rotas administrativas de decisão/listagem de pedidos de evento, contagem de participantes, manutenção de estoque e outras operações protegidas. Ainda falta registrar testes HTTP com usuários de cargos diferentes. Rate limiter e cache estão implementados. Os testes locais cobrem bloqueio 429 no login e invalidação de cache. Veja [configuração](CONTAS_RATE_LIMIT_CACHE.md).
+
+## Desativação de conta
+
+Em desenvolvimento, entre com ADMIN e envie `POST /api/auth/users/:id/deactivate` para uma conta USER fictícia. Confirme a desativação e use o token anterior dessa conta em `GET /api/auth/me`. Espere 401. Com uma conta comum tentando desativar outra, espere 403. Uma conta ADMIN não pode ser desativada por essa rota. Registre os resultados e confirme a auditoria.

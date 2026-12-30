@@ -9,6 +9,7 @@ import { reconciliationDifference } from "../helpers/stock-reconciliation.js";
 import { balance, checkNegativeBalances, requireAdultMovement } from "./stock.service.js";
 import { HttpError } from "../utils/http-error.js";
 import { reversalType } from "../helpers/stock-reversal.js";
+import { invalidateAfterStockWrite } from "../helpers/report-cache.js";
 
 // A correção preserva o saldo anterior e a contagem física na mesma transação.
 export async function reconcileProduct(
@@ -17,7 +18,7 @@ export async function reconcileProduct(
   notes: string,
   actorId: string,
 ) {
-  return prisma.$transaction(
+  return invalidateAfterStockWrite(prisma.$transaction(
     async (tx) => {
       await requireAdultMovement(tx, actorId);
       if (
@@ -73,12 +74,12 @@ export async function reconcileProduct(
       return item;
     },
     { isolationLevel: "Serializable" },
-  );
+  ));
 }
 
 // O estorno lança a compensação uma única vez e mantém o movimento original.
 export async function reverseMovement(movementId: string, reason: string, actorId: string) {
-  return prisma.$transaction(async tx => {
+  return invalidateAfterStockWrite(prisma.$transaction(async tx => {
     await requireAdultMovement(tx, actorId);
     const original = await tx.stockMovement.findUnique({
       where: { id: movementId }, include: { items: true, reversal: { select: { id: true } } },
@@ -95,5 +96,5 @@ export async function reverseMovement(movementId: string, reason: string, actorI
     await checkNegativeBalances(tx, original.items.map(item => item.productId), reversal.id);
     await audit(tx, actorId, "REVERSE", "StockMovement", reversal.id);
     return reversal;
-  }, { isolationLevel: "Serializable" });
+  }, { isolationLevel: "Serializable" }));
 }

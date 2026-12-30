@@ -14,6 +14,18 @@ A base local depende da porta configurada. Os caminhos abaixo incluem o prefixo 
 
 As rotas de arquivamento não excluem fisicamente os registros. Os códigos de resposta dependem da validade dos dados e da existência dos registros.
 
+## Autenticação e contas
+
+| Método e caminho | Operação | Efeito e entrada |
+| --- | --- | --- |
+| POST `/api/auth/login` | Autenticação | Recebe `email` e `password` e emite token. |
+| POST `/api/auth/register` | Create | ADMIN cadastra conta de acesso. |
+| GET `/api/auth/me` | Read | Consulta a conta autenticada. |
+| PATCH `/api/auth/change-password` | Update | Altera a senha da conta autenticada. |
+| POST `/api/auth/users/:id/deactivate` | Ação de negócio | ADMIN desativa uma conta USER e registra auditoria. Contas ADMIN são protegidas. |
+
+A API limita requisições por IP. O login tem limite próprio para tentativas malsucedidas. Consulte [limites e cache](CONTAS_RATE_LIMIT_CACHE.md).
+
 ## Disponibilidade e cadastros
 
 | Método e caminho | Operação | Efeito e entrada |

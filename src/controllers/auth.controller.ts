@@ -1,7 +1,15 @@
 import type { RequestHandler } from "express";
 import { loginSchema, createUserSchema, ChangePasswordInput } from "../validators/validate-body.js";
-import { loginService, meService, passwordResetService, registerService } from "../services/auth.service.js";
+import { loginService, meService, passwordResetService, registerService, deactivateUser } from "../services/auth.service.js";
+import { id } from "./registry.controller-helpers.js";
 import { HttpError } from "../utils/http-error.js";
+
+export const deactivate: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.userId) throw new HttpError(401, "UNAUTHORIZED", "Conta indisponível.");
+    res.status(200).json(await deactivateUser(id(req), req.userId));
+  } catch (error) { next(error); }
+};
 
 export const login: RequestHandler = async (req, res, next) => {
   try {

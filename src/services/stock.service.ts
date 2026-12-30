@@ -5,6 +5,7 @@ import { HttpError } from "../utils/http-error.js";
 import { isAdult } from "../helpers/stock-rules.js";
 import { calculateBalance } from "../helpers/stock-balance.js";
 import { accessibleFamily } from "../helpers/family-access.js";
+import { invalidateAfterStockWrite } from "../helpers/report-cache.js";
 import type { ProductInput, EntryInput, ExitInput } from "../validators/stock.validator.js";
 
 type Tx = Prisma.TransactionClient;
@@ -82,7 +83,7 @@ export async function requireAdultMovement(tx: Tx, actor: string) {
 
 export async function movement(data: EntryInput | ExitInput, actor: string) {
   const isEntry = "entryMethod" in data;
-  return prisma.$transaction(async tx => {
+  return invalidateAfterStockWrite(prisma.$transaction(async tx => {
     await requireAdultMovement(tx, actor);
     const ids = data.items.map(i => i.productId);
     if (await tx.product.count({ where: { id: { in: ids }, isActive: true } }) !== ids.length) throw missing();
@@ -107,7 +108,7 @@ export async function movement(data: EntryInput | ExitInput, actor: string) {
     await checkNegativeBalances(tx, ids, item.id);
     await audit(tx, actor, "CREATE", "StockMovement", item.id);
     return item;
-  }, { isolationLevel: "Serializable" });
+  }, { isolationLevel: "Serializable" }));
 }
 
 export async function movements() {

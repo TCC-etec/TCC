@@ -31,4 +31,8 @@ O gráfico pode usar as contagens de entradas e saídas ou selecionar uma unidad
 
 Movimentos estornados e suas compensações ficam fora das séries. Um estorno posterior pode alterar totais de meses anteriores. O histórico original continua preservado.
 
-Os testes unitários cobrem meses vazios, unidades distintas, doações, ajustes e virada do ano. A consulta HTTP com banco e volumes reais de teste ainda precisa ser verificada. Em volumes grandes, avaliar agregação no PostgreSQL com medições.
+Os testes unitários cobrem meses vazios, unidades distintas, doações, ajustes e virada do ano. A equipe confirmou o funcionamento da consulta. A carga relatada passou, com média de 2,07 ms no GET do relatório; registrar volume, códigos e concorrência antes de extrapolar o resultado. Em volumes grandes, avaliar agregação no PostgreSQL com medições.
+
+## Cache
+
+O relatório é mantido em memória por até 15 segundos por ano consultado, com até 12 entradas. Gravações de estoque confirmadas invalidam o cache local. Em múltiplas instâncias, outra instância pode manter o resultado até a expiração. Veja [configuração](CONTAS_RATE_LIMIT_CACHE.md).

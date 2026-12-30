@@ -13,9 +13,9 @@
 ## Verificações executadas
 
 - `npm run typecheck` e `npm run build` concluídos.
-- `npm test` com 30 testes aprovados e um ignorado na execução padrão. O teste de rollback requer ativação explícita e banco isolado.
+- `npm test` com 33 testes aprovados e um ignorado na execução padrão. O teste de rollback requer ativação explícita e banco isolado.
 - `git diff --check` sem erros de espaços.
-- Consulta de relatório de 2026 no ambiente configurado, somente leitura, em cinco execuções. Tempos observados de 2290, 482, 477, 468 e 473 ms. A primeira pode incluir conexão. Não é teste de carga nem garantia de desempenho em produção.
+- Consulta anterior de relatório de 2026 no ambiente configurado, somente leitura, em cinco execuções. Tempos observados de 2290, 482, 477, 468 e 473 ms. A primeira pode incluir conexão. Não é teste de carga nem garantia de desempenho em produção.
 
 ## Ainda precisa de evidência ou decisão
 
@@ -27,7 +27,7 @@
 | Desempenho | Medir com volume representativo e usuários simultâneos antes da entrega. |
 | Backup | A equipe informou restauração positiva. Registrar tempo, versão, procedimento e conferência de integridade. |
 | Dados pessoais | Validar com a instituição a finalidade, acesso, correção e retenção de cada campo. |
-| Rate limiter e cache | Planejados; implementação e testes ainda não iniciados. |
+| Rate limiter e cache | Implementados e testados localmente. Veja [detalhes](CONTAS_RATE_LIMIT_CACHE.md). |
 | Dependências do Prisma CLI | CLI alinhado a 7.10.1, overrides de `effect` 3.22.1 e `mysql2` 3.25.0. A equipe informou `npm audit` sem vulnerabilidades. |
 
 O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhuma migration foi criada ou aplicada nesta etapa.
@@ -50,6 +50,19 @@ O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhum
 | 6. Consultar visitas de outra família | 404 | Pass informado |
 | 7. Registrar visita em outra família | 404 | Pass informado |
 | 8. Saída destinada a família | Restrita à própria conferência, conforme relato | Pass informado; rota relatada `POST /api/stock/exists` diverge da rota implementada `POST /api/stock/exits`. Confirmar caminho e status HTTP da execução. |
-| 9, 10 e 11 | Planejados | Planned; registrar o cenário e a evidência individual ao executar |
+| 9. Movimentações simultâneas | Pass informado | Pass; registrar evidência dos saldos e operações |
+| 10. Desempenho | GET relatório: 4309 requisições, média 2,07 ms. POST login: 4311 requisições, média 1,97 ms. A equipe informou que todas passaram e não observou 429. | Pass informado para a execução realizada; registrar códigos HTTP, duração e concorrência para caracterizar a carga |
+| 11. Backup | Backup criado, conforme relato | Pass para criação; registrar evidência de restauração separadamente |
+
+### Auditoria
+
+- Eventos — Pass informado. Registrar versão e evidência de autoria, decisão e horário.
+- Reconciliação — ToDo. Conferir ajuste, encerramento de alerta e autoria no banco de teste.
 
 Registrar data, versão testada e evidências HTTP no Notion. Para alterações negadas, conferir também se os registros permaneceram intactos.
+
+## Limites e cache
+
+A suíte local passou 33 testes e ignorou um teste de integração de banco. Os testes locais incluem 429 no login e invalidação do cache. A carga manual relatada não verificou o bloqueio por limite. Contadores e cache são locais ao processo. Veja [contas, limites e cache](CONTAS_RATE_LIMIT_CACHE.md).
+
+A desativação administrativa foi implementada. A confirmação HTTP com conta fictícia e token anterior continua pendente.

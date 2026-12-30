@@ -11,20 +11,20 @@
 
 | Trabalho | Estado |
 | --- | --- |
-| Rollback de distribuição em banco isolado | A fazer |
-| Desempenho com volume representativo | A planejar |
-| Restauração de backup | A fazer |
+| Rollback de distribuição em banco isolado | Pass informado; execução padrão ignora o teste sem configuração explícita |
+| Desempenho com volume representativo | Carga manual passou conforme relato; registrar códigos e concorrência |
+| Restauração de backup | Pass informado; registrar procedimento, tempo e versão |
 | Estornos e reconciliações | Implementados; falta evidência integrada de saldo, auditoria e permissões em banco de teste |
 | Auditoria de decisões e reconciliações no banco | Pendente de evidência integrada |
-| Rate limiter e cache | Planejados; ainda não implementados |
+| Rate limiter e cache | Implementados e testados localmente |
 
 ## Revisão de rotas e dependências
 
-A leitura dos arquivos de rotas confirmou que as rotas de negócio montadas pelo `registryRouter` passam pelo `authMiddleware`. Operações específicas também usam `checkRole`, incluindo cadastro de usuário, administração de cadastros, manutenção de estoque e decisão de pedidos de evento. Em `src/routes/activity.routes.ts`, a listagem de pedidos, a contagem de participantes e a decisão exigem o cargo `ADMIN`. Esta foi uma revisão estática das proteções no código; os testes HTTP com contas distintas continuam necessários para registrar status e estado persistido.
+A leitura dos arquivos de rotas confirmou que as rotas de negócio montadas pelo `registryRouter` passam pelo `authMiddleware`. Operações específicas também usam `checkRole`, incluindo cadastro de usuário, administração de cadastros, manutenção de estoque e decisão de pedidos de evento. Em `src/routes/activity.routes.ts`, a listagem de pedidos, a contagem de participantes e a decisão exigem o cargo `ADMIN`. Esta foi uma revisão estática das proteções no código; a equipe informou testes HTTP positivos de permissão e acesso por conferência. Registrar status, versão e estado persistido na evidência.
 
 Após `npm audit fix --force`, o Prisma CLI ficou na versão 6.19.3, incompatível com `@prisma/client` e `@prisma/adapter-neon` 7.10.1. O CLI foi alinhado para 7.10.1. Para corrigir os alertas sem downgrade, foram adicionados overrides para `effect` 3.22.1 e `mysql2` 3.25.0, versões corrigidas compatíveis com o Prisma CLI instalado. A verificação posterior de `npm audit` retornou zero vulnerabilidades. `npm ls` confirmou as versões sobrescritas; `npx prisma -v`, `npm run typecheck` e `npm run build` passaram. A suíte de testes não foi executada nesta atualização.
 
-O rate limiter e o cache continuam no planejamento e não fazem parte desta evidência.
+O rate limiter e o cache foram implementados nesta etapa. Os testes locais passaram; consulte [configuração e limites](CONTAS_RATE_LIMIT_CACHE.md).
 
 ## Roteiro de rollback
 

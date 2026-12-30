@@ -7,6 +7,7 @@ import { registryRouter } from "./routes/registry.routes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
 import { HttpError } from "./utils/http-error.js";
 import { authRouter } from "./routes/auth.routes.js";
+import { apiRateLimit } from "./middlewares/rate-limit.middleware.js";
 
 export const app = express();
 app.disable("x-powered-by");
@@ -25,6 +26,7 @@ const corsOptions: CorsOptions = {
 };
 
 app.use(cors(corsOptions));
+app.use("/api", apiRateLimit);
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);

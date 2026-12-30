@@ -4,6 +4,7 @@ import { activeFamily, audit, missing } from "../helpers/registry.helpers.js";
 import { consolidateBagItems } from "../helpers/bag-items.js";
 import { isAdult } from "../helpers/stock-rules.js";
 import { accessibleFamily } from "../helpers/family-access.js";
+import { invalidateAfterStockWrite } from "../helpers/report-cache.js";
 import { HttpError } from "../utils/http-error.js";
 import { checkNegativeBalances } from "./stock.service.js";
 import type { TemplateInput, DistributionInput } from "../validators/bag.validator.js";
@@ -62,7 +63,7 @@ export async function archiveTemplate(id: string, actor: string) {
 }
 
 export async function distribute(data: DistributionInput, actor: string) {
-  return prisma.$transaction(tx => distributeInTransaction(tx, data, actor), { isolationLevel: "Serializable" });
+  return invalidateAfterStockWrite(prisma.$transaction(tx => distributeInTransaction(tx, data, actor), { isolationLevel: "Serializable" }));
 }
 
 // O chamador mantém a entrega e a baixa dentro da mesma transação.

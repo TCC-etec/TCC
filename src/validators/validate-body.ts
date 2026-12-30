@@ -57,9 +57,8 @@ export const createUserSchema = z.object({
     .transform((email) => email.toLowerCase()),
 
   password: z
-    .string()
-    .min(12, "A senha deve ter pelo menos 12 caracteres.")
-    .max(128, "A senha deve ter no máximo 128 caracteres."),
+  .string()
+  .refine((s) => Buffer.byteLength(s, "utf8") <= 72, "A senha é longa demais."),
 });
 
 export const changePasswordSchema = z.object({
