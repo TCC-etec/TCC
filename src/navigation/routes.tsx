@@ -7,6 +7,7 @@ import { colors } from '../theme/colors';
 import Login from '../screens/login/index';
 import Dashboard from '../screens/dashboard/index';
 import Estoque from '../screens/estoque/index';
+import Usuario from '../screens/usuario/index';
 
 export type RootStackParamList = {
     Login: undefined;
@@ -16,6 +17,7 @@ export type RootStackParamList = {
 export type MainTabParamList = {
     Dashboard: undefined;
     Estoque: undefined;
+    Usuario: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -47,6 +49,16 @@ function MainTabs() {
                 options={{
                     tabBarIcon: ({ color, size }) => (
                         <Ionicons name="cube-outline" size={size} color={color} />
+                    ),
+                }}
+            />
+
+            <Tab.Screen
+                name="Usuários"
+                component={Usuario}
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="person-outline" size={size} color={color} />
                     ),
                 }}
             />

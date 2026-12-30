@@ -7,6 +7,7 @@ type SearchInputProps = {
     onChangeText: (text: string) => void;
     onSubmit?: () => void;
     placeholder?: string;
+    iconName?: React.ComponentProps<typeof Ionicons>['name'];
 };
 
 export function SearchInput({
@@ -14,6 +15,7 @@ export function SearchInput({
     onChangeText,
     onSubmit,
     placeholder = 'Buscar item',
+    iconName = 'search-outline',
 }: SearchInputProps) {
     return (
         <View style={styles.container}>
