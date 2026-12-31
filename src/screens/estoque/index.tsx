@@ -10,6 +10,7 @@ import {
 import { styles } from './style';
 import { Header } from '../../components/header';
 import { SearchInput } from '../../components/searchInput/index';
+import { Unidade } from '../../types/movimentacoes';
 
 export type StatusItem = 'disponivel' | 'baixo' | 'critico';
 
@@ -17,11 +18,11 @@ export type ItemEstoque = {
     id: string | number;
     produto: string;
     quantidade: number;
-    unidade?: string;
+    unidade?: Unidade;
     status: StatusItem;
 };
 
-type StatusFiltro = 'todos' | 'disponivel' | 'baixo' | 'critico';
+type StatusFiltro = 'todos' | StatusItem;
 type OrdemQuantidade = 'padrao' | 'menor' | 'maior';
 
 const OPCOES_STATUS: { label: string; value: StatusFiltro }[] = [
@@ -176,7 +177,7 @@ export default function Estoque() {
                                         <View style={styles.colQuantidade}>
 
                                             <Text style={styles.quantidadeTexto}>
-                                                {item.quantidade} {item.unidade ?? 'un.'}
+                                                {item.quantidade} {item.unidade ?? 'UNIT'}
                                             </Text>
 
                                         </View>

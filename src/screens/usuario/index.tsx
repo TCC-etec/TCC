@@ -31,12 +31,32 @@ const OPCOES_STATUS: { label: string; value: StatusFiltro }[] = [
     { label: 'Inativo', value: 'inativo' },
 ];
 
+const CORES_AVATAR = ['#0B57A4', '#1E73BE', '#D6892B', '#3B5E8C', '#475569'];
+
 function normalizar(texto: string) {
     return texto
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .trim();
+}
+
+function getIniciais(nome: string) {
+    const partes = nome.trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return '?';
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return `${partes[0][0]}${partes[partes.length - 1][0]}`.toUpperCase();
+}
+
+function getAvatarColor(id: string | number) {
+    const chave = String(id);
+    let soma = 0;
+
+    for (let i = 0; i < chave.length; i++) {
+        soma += chave.charCodeAt(i);
+    }
+
+    return CORES_AVATAR[soma % CORES_AVATAR.length];
 }
 
 export default function Usuarios() {
@@ -178,14 +198,120 @@ export default function Usuarios() {
 
                     </View>
 
+                    <View style={styles.searchInput}>
+
+                        <SearchInput
+                            value={buscaFuncao}
+                            onChangeText={setBuscaFuncao}
+                            placeholder="Filtrar por função (ex.: DECOM, Tesoureiro)..."
+                            iconName="briefcase-outline"
+                        />
+
+                    </View>
+
+                    <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={styles.filtroRow}
+                    >
+
+                        {OPCOES_STATUS.map((opcao) => {
+                            const ativo = statusFiltro === opcao.value;
+
+                            return (
+                                <Pressable
+                                    key={opcao.value}
+                                    onPress={() => setStatusFiltro(opcao.value)}
+                                    style={[styles.chip, ativo && styles.chipAtivo]}
+                                >
+
+                                    <Text style={[styles.chipTexto, ativo && styles.chipTextoAtivo]}>
+                                        {opcao.label}
+                                    </Text>
+
+                                </Pressable>
+                            );
+                        })}
+
+                    </ScrollView>
+
+                    {loadingBusca && <ActivityIndicator size="small" />}
+
+                    {erroBusca && (
+                        <Text style={styles.quantidadeTexto}>
+                            Não foi possível carregar os usuários.
+                        </Text>
+                    )}
+
+                    <View style={styles.article}>
+
+                        <View style={styles.listaCaixa}>
+
+                            {!loadingBusca && !erroBusca && usuariosFiltrados.length === 0 ? (
+
+                                <View style={styles.caixaItem}>
+
+                                    <Text style={styles.quantidadeTexto}>
+                                        Nenhum usuário encontrado para os filtros selecionados.
+                                    </Text>
+
+                                </View>
+
+                            ) : (
+
+                                usuariosFiltrados.map((usuario) => {
+                                    const statusInfo = getStatusConfig(usuario.status);
+
+                                    return (
+
+                                        <View key={usuario.id} style={styles.caixaItem}>
+
+                                            <View
+                                                style={[
+                                                    styles.avatar,
+                                                    { backgroundColor: getAvatarColor(usuario.id) },
+                                                ]}
+                                            >
+
+                                                <Text style={styles.avatarTexto}>
+                                                    {getIniciais(usuario.nome)}
+                                                </Text>
+
+                                            </View>
+
+                                            <View style={styles.colNome}>
+
+                                                <Text style={styles.nomeTexto} numberOfLines={1}>
+                                                    {usuario.nome}
+                                                </Text>
+
+                                                <Text style={styles.funcaoTexto} numberOfLines={1}>
+                                                    {usuario.funcao}
+                                                </Text>
+
+                                            </View>
+
+                                            <Text style={[styles.statusTexto, statusInfo.style]}>
+                                                {statusInfo.label}
+                                            </Text>
+
+                                        </View>
+
+                                    );
+                                })
+
+                            )}
+
+                        </View>
+
+                    </View>
+
                 </View>
 
             </ScrollView>
 
-
-
         </SafeAreaView>
 
-    )
+    );
 
 }

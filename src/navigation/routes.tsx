@@ -8,6 +8,7 @@ import Login from '../screens/login/index';
 import Dashboard from '../screens/dashboard/index';
 import Estoque from '../screens/estoque/index';
 import Usuario from '../screens/usuario/index';
+import Eventos from '../screens/eventos/index';
 
 export type RootStackParamList = {
     Login: undefined;
@@ -18,6 +19,7 @@ export type MainTabParamList = {
     Dashboard: undefined;
     Estoque: undefined;
     Usuario: undefined;
+    Eventos: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -59,6 +61,16 @@ function MainTabs() {
                 options={{
                     tabBarIcon: ({ color, size }) => (
                         <Ionicons name="person-outline" size={size} color={color} />
+                    ),
+                }}
+            />
+
+            <Tab.Screen
+                name="Eventos"
+                component={Eventos}
+                options={{
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="calendar-outline" size={size} color={color} />
                     ),
                 }}
             />
