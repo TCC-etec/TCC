@@ -51,13 +51,13 @@ O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhum
 | 7. Registrar visita em outra família | 404 | Pass informado |
 | 8. Saída destinada a família | Restrita à própria conferência, conforme relato | Pass informado; rota relatada `POST /api/stock/exists` diverge da rota implementada `POST /api/stock/exits`. Confirmar caminho e status HTTP da execução. |
 | 9. Movimentações simultâneas | Pass informado | Pass; registrar evidência dos saldos e operações |
-| 10. Desempenho | GET relatório: 4309 requisições, média 2,07 ms. POST login: 4311 requisições, média 1,97 ms. A equipe informou que todas passaram e não observou 429. | Pass informado para a execução realizada; registrar códigos HTTP, duração e concorrência para caracterizar a carga |
+| 10. Desempenho | GET relatório: 4309 requisições, média 2,07 ms. POST login: 4311 requisições, média 1,97 ms. A equipe informou que todas passaram e não observou 429. | Pass informado; a equipe confirmou registro de códigos HTTP, duração e concorrência |
 | 11. Backup | Backup criado, conforme relato | Pass para criação; registrar evidência de restauração separadamente |
 
 ### Auditoria
 
 - Eventos — Pass informado. Registrar versão e evidência de autoria, decisão e horário.
-- Reconciliação — ToDo. Conferir ajuste, encerramento de alerta e autoria no banco de teste.
+- A equipe informou consolidação das evidências de saldo, estornos, alertas e permissões. A autoria e o encerramento do alerta na reconciliação devem constar dessas evidências para fechar a auditoria específica.
 
 Registrar data, versão testada e evidências HTTP no Notion. Para alterações negadas, conferir também se os registros permaneceram intactos.
 
@@ -65,4 +65,4 @@ Registrar data, versão testada e evidências HTTP no Notion. Para alterações 
 
 A suíte local passou 33 testes e ignorou um teste de integração de banco. Os testes locais incluem 429 no login e invalidação do cache. A carga manual relatada não verificou o bloqueio por limite. Contadores e cache são locais ao processo. Veja [contas, limites e cache](CONTAS_RATE_LIMIT_CACHE.md).
 
-A desativação administrativa foi implementada. A confirmação HTTP com conta fictícia e token anterior continua pendente.
+Desativação administrativa, rejeição 401 do token anterior e 403 para conta comum tiveram Pass informado no Postman. A integração automatizada com banco isolado também teve Pass informado pela equipe.

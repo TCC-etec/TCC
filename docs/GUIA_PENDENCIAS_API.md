@@ -68,4 +68,4 @@ A revisão estática confirmou autenticação nas rotas de negócio e `checkRole
 
 ## Desativação de conta
 
-Em desenvolvimento, entre com ADMIN e envie `POST /api/auth/users/:id/deactivate` para uma conta USER fictícia. Confirme a desativação e use o token anterior dessa conta em `GET /api/auth/me`. Espere 401. Com uma conta comum tentando desativar outra, espere 403. Uma conta ADMIN não pode ser desativada por essa rota. Registre os resultados e confirme a auditoria.
+Em desenvolvimento, entre com ADMIN e envie `POST /api/auth/users/:id/deactivate` para uma conta USER fictícia. Confirme a desativação e use o token anterior dessa conta em `GET /api/auth/me`. Espere 401. Com uma conta comum tentando desativar outra, espere 403. Uma conta ADMIN não pode ser desativada por essa rota. A equipe informou Pass para desativação, 401 e 403 no Postman. Consulte a auditoria e preserve a evidência da execução.

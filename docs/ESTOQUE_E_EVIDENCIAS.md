@@ -28,10 +28,10 @@ Quantidades usam até três casas decimais. A entrada por doação exige local d
 ## Pendências
 
 - A equipe informou estorno positivo e consulta mensal funcionando. A reconciliação registra contagem, ajuste e encerramento de alertas.
-- Verificar concorrência de saldo e alertas com volume representativo em banco isolado.
+- Concorrência de saldo aprovada conforme relato; a equipe informou consolidação das evidências de saldo e alertas.
 - Confirmar com a equipe como provisionar unidades administrativas e registrar evidências da operação completa.
 - Contas administrativas podem reconciliar e estornar; movimentações rotineiras continuam diretas para membros adultos.
-- Conferir evidências integradas de auditoria e encerramento de alertas na reconciliação. A equipe informou teste de saída restrita à conferência da família; confirme a rota e o status no [registro](LACUNAS_REVISAO.md).
+- A equipe informou consolidação das evidências de saldo, estornos, alertas e permissões. Conferir se a evidência inclui autoria e encerramento do alerta na reconciliação. A equipe informou teste de saída restrita à conferência da família; confirme a rota e o status no [registro](LACUNAS_REVISAO.md).
 
 ## Verificações
 

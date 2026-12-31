@@ -15,5 +15,5 @@ O `lru-cache` mantém até 12 relatórios mensais anuais por 15 segundos em mem�
 ## Verificação
 
 - Testes automatizados cobrem resposta 429, reutilização e invalidação do cache.
-- Testar a desativação no Postman com uma conta USER fictícia e confirmar 401 ao reutilizar seu token.
-- Verificar 403 para uma conta comum tentando desativar outra e 409 para conta administrativa.
+- Pass informado no Postman para desativação de conta USER e resposta 401 ao reutilizar seu token.
+- Pass informado para 403 de conta comum tentando desativar outra. O bloqueio de conta ADMIN retorna 409 no código; teste HTTP específico não foi informado.

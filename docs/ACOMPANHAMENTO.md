@@ -20,11 +20,11 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 | Cadastros de conferências, membros e famílias | Implementado | A equipe informou aprovação dos testes HTTP 1 a 8 de acesso familiar, visitas e destino de estoque. Veja [evidências](CADASTROS_E_EVIDENCIAS.md) e [resultados](LACUNAS_REVISAO.md). |
 | Visitas, eventos, calendários e aprovações | Implementado | A equipe informou aprovação e recusa positivas. Decisão via API e auditoria na transação. Veja [evidências](EVENTOS_E_VISITAS.md). |
 | Produtos e estoque | Implementado | Edição, reconciliação, estorno e relatório mensal disponíveis. A equipe informou estorno e consulta mensal positivos. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
-| Concorrência e desempenho | Pass informado | Testes 9 e 10 aprovados conforme relato. A carga relatada não apresentou 429; registrar códigos, duração e concorrência para caracterizar a execução. |
-| Auditoria | Em andamento | Auditoria de eventos aprovada conforme relato. Auditoria de reconciliação permanece ToDo. |
-| Modelos e distribuições de bolsas | Implementado | A equipe informou testes HTTP positivos e rollback em banco isolado. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
+| Concorrência e desempenho | Pass informado | Testes 9 e 10 aprovados conforme relato. A equipe informou registro de códigos HTTP, duração e concorrência. |
+| Auditoria | Em andamento | Auditoria de eventos aprovada conforme relato. A consolidação das evidências de estoque, estornos, alertas e permissões foi informada como concluída. |
+| Modelos e distribuições de bolsas | Implementado | A equipe informou testes HTTP positivos e rollback em banco isolado, incluindo nova confirmação da integração automatizada. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
 | Referência e preparação final da API | Em andamento | Typecheck, build e 33 testes passaram na execução local desta revisão, com um teste de banco ignorado. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
-| Desativação de contas | Implementado | Administrador desativa conta USER com auditoria. Teste HTTP com banco ainda pendente. |
+| Desativação de contas | Implementado | Pass informado no Postman para desativação, rejeição 401 do token anterior e 403 para conta comum. |
 | Rate limiter e cache | Implementado | Limites por IP com express-rate-limit e cache local de relatórios com lru-cache. Veja [configuração e limites](CONTAS_RATE_LIMIT_CACHE.md). |
 | Dependências do Prisma CLI | Resolvido conforme revisão da equipe | CLI alinhado a 7.10.1, overrides de `effect` 3.22.1 e `mysql2` 3.25.0. Veja [revisão](REVISAO_API.md). |
 | Frontend Expo para app e web | Pendente neste repositório | Desenvolver primeiro no app e verificar os mesmos fluxos no navegador. |

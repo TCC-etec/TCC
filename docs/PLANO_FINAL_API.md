@@ -8,9 +8,9 @@ Na última execução local, typecheck e build passaram, com 33 testes aprovados
 
 ### Próximas verificações
 
-1. Consolidar as evidências dos [testes](LACUNAS_REVISAO.md). A equipe informou aprovação dos testes 1 a 10 e criação de backup no teste 11. A carga do teste 10 não observou 429; o bloqueio por limite é coberto por teste automatizado separado.
+1. Consultar as evidências dos [testes](LACUNAS_REVISAO.md). A equipe informou aprovação dos testes 1 a 10 e criação de backup no teste 11. A carga do teste 10 não observou 429; o bloqueio por limite é coberto por teste automatizado separado.
 2. Registrar data, versão, procedimento e tempo da restauração de backup e dos testes manuais.
-3. Registrar os códigos HTTP e erros da carga medida para caracterizar o resultado. A auditoria de eventos passou conforme relato; a auditoria de reconciliação continua pendente.
+3. A equipe informou registro dos códigos HTTP, duração e concorrência da carga. Auditoria de eventos e consolidação das evidências de estoque informadas como concluídas.
 4. Confirmar com a instituição retenção, correção e remoção de dados. Preparar treinamento e operação antes de usar dados oficiais.
 
 As seções seguintes preservam o planejamento anterior para histórico.
@@ -30,7 +30,7 @@ O serviço interno e as rotas administrativas de decisão de eventos estão impl
 1. Testar a decisão de eventos com contas distintas, verificar publicação após aprovação, recusa, registro da decisão e auditoria. A rota exige `ADMIN`.
 2. Verificar em banco de teste a reconciliação disponível em `POST /api/stock/products/:id/reconciliations` e os estornos implementados, preservando movimentos e auditoria.
 3. Conferir a auditoria dos fluxos restantes e a consistência entre movimentos, entregas e alertas.
-4. Executar integração em banco isolado com dados fictícios. Cobrir rollback de entrega com falha simulada, concorrência de saldo e persistência. Registrar versões e resultados.
+4. Integração automatizada em banco isolado aprovada conforme relato. Registrar versão e comando junto à evidência.
 5. Completar a referência de endpoints e exemplos conforme os fluxos finais. Atualizar o acompanhamento e o material do TCC.
 6. Definir retenção, frequência de backup, perda máxima tolerada e tempo de recuperação. Executar restauração isolada e registrar evidência. Preparar treinamento e suporte com a instituição.
 7. Revisar os critérios de entrega e consolidar as evidências antes de liberar dados oficiais.
