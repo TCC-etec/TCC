@@ -2,9 +2,9 @@
 
 ## Estado
 
-A instituição solicitou backup trimestral. A equipe informou criação de backup e restauração positiva em etapas anteriores. Não foram encontrados nesta revisão uma cópia local identificada, um procedimento completo de restauração ou medidas de perda e tempo. O teste de rollback da distribuição em banco isolado, também informado como Pass, não é um teste de restauração de backup.
+A instituição solicitou backup trimestral. A equipe informou restauração de backup do Neon Database com resultado Pass, duração de 2 minutos e preservação de todos os dados. A versão, data da cópia, procedimento detalhado e identificação do destino isolado ainda precisam ser registrados. O teste de rollback da distribuição é uma verificação independente.
 
-Existe configuração de `TEST_DATABASE_URL` distinta de `DATABASE_URL`. Isso não comprova isolamento físico ou lógico. Nenhuma restauração foi executada nesta revisão. Não houve alteração de banco.
+A restauração foi relatada pela equipe. A configuração de `TEST_DATABASE_URL` distinta de `DATABASE_URL` não comprova, por si só, isolamento físico ou lógico. Nenhuma restauração foi executada nesta revisão documental.
 
 ## Avaliação da frequência
 
@@ -29,6 +29,6 @@ Uma cópia apenas a cada trimestre pode deixar quase três meses de alterações
 | --- | --- |
 | Cópia, data e versão | A registrar |
 | Destino isolado confirmado | A registrar |
-| Procedimento e integridade | Pass anterior informado; detalhes a registrar |
+| Procedimento e integridade | Pass informado; backup do Neon Database e todos os dados preservados conforme relato. Detalhes do procedimento a registrar |
 | RPO, RTO e retenção aprovados | A definir |
-| Tempo medido e responsável | A registrar |
+| Tempo medido e responsável | 2 minutos informados; responsável a registrar |

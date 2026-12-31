@@ -25,7 +25,7 @@
 | Eventos | A equipe informou aprovação e recusa positivas. Registrar a versão e a evidência da publicação. |
 | Distribuição | A equipe informou rollback positivo. Veja [captura](images/evidencia-rollback-distribuicao.png). |
 | Desempenho | Medir com volume representativo e usuários simultâneos antes da entrega. |
-| Backup | A equipe informou restauração positiva. Registrar tempo, versão, procedimento e conferência de integridade. |
+| Backup | Pass informado para restauração do Neon em 2 minutos, com todos os dados preservados. Registrar versão, procedimento e destino isolado. |
 | Dados pessoais | Validar com a instituição a finalidade, acesso, correção e retenção de cada campo. |
 | Rate limiter e cache | Implementados e testados localmente. Veja [detalhes](CONTAS_RATE_LIMIT_CACHE.md). |
 | Dependências do Prisma CLI | CLI alinhado a 7.10.1, overrides de `effect` 3.22.1 e `mysql2` 3.25.0. A equipe informou `npm audit` sem vulnerabilidades. |
@@ -49,7 +49,7 @@ O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhum
 | 5. Administrador consulta família | 200 | Pass informado |
 | 6. Consultar visitas de outra família | 404 | Pass informado |
 | 7. Registrar visita em outra família | 404 | Pass informado |
-| 8. Saída destinada a família | Restrita à própria conferência, conforme relato | Pass informado; rota relatada `POST /api/stock/exists` diverge da rota implementada `POST /api/stock/exits`. Confirmar caminho e status HTTP da execução. |
+| 8. Saída destinada a família | Restrita à própria conferência, conforme relato | Pass informado e restrição confirmada pela equipe. A rota de saída é `POST /api/stock/exits`; anexar a execução correspondente. |
 | 9. Movimentações simultâneas | Pass informado | Pass; registrar evidência dos saldos e operações |
 | 10. Desempenho | GET relatório: 4309 requisições, média 2,07 ms. POST login: 4311 requisições, média 1,97 ms. A equipe informou que todas passaram e não observou 429. | Pass informado; a equipe confirmou registro de códigos HTTP, duração e concorrência |
 | 11. Backup | Backup criado, conforme relato | Pass para criação; registrar evidência de restauração separadamente |
@@ -57,6 +57,7 @@ O passo a passo está em [Guia de verificação](GUIA_PENDENCIAS_API.md). Nenhum
 ### Auditoria
 
 - Eventos — Pass informado. Registrar versão e evidência de autoria, decisão e horário.
+- Reconciliação — ToDo informado. Verificar autoria, ajuste de saldo e encerramento do alerta.
 - A equipe informou consolidação das evidências de saldo, estornos, alertas e permissões. A autoria e o encerramento do alerta na reconciliação devem constar dessas evidências para fechar a auditoria específica.
 
 Registrar data, versão testada e evidências HTTP no Notion. Para alterações negadas, conferir também se os registros permaneceram intactos.

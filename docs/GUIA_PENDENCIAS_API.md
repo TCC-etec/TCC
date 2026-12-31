@@ -1,5 +1,18 @@
 # Guia de verificação da API
 
+## Contas fictícias do seed
+
+O seed cria `admin.teste@example.invalid` (ADMIN) e `membro.teste@example.invalid` (USER), vinculados a membros adultos da conferência de teste. Use somente um banco de desenvolvimento. Em PowerShell, configure a senha localmente e execute
+
+```powershell
+$env:ENABLE_TEST_SEED = "1"
+$env:TEST_SEED_PASSWORD = Read-Host "Senha de teste com 12 a 72 bytes"
+npm run db:seed:test
+Remove-Item Env:ENABLE_TEST_SEED, Env:TEST_SEED_PASSWORD
+```
+
+O seed exige as variáveis normais da API. Contas existentes não têm senha, cargo ou estado alterados. Se houver conflito de CPF ou vínculo, o seed interrompe a transação. Não envie credenciais ao Git.
+
 ## O que foi entregue
 
 - Estorno de entrada ou saída por movimento compensatório, sem apagar o original. Exige administrador, motivo e membro adulto vinculado à conta. Ajustes de reconciliação não podem ser estornados por essa rota.

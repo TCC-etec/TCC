@@ -11,24 +11,54 @@ async function main() {
   if (process.env.ENABLE_TEST_SEED !== "1")
     throw new SeedConfigurationError("Ative ENABLE_TEST_SEED=1 no ambiente de desenvolvimento.");
   const password = process.env.TEST_SEED_PASSWORD;
-  if (!password || password.length < 12)
-    throw new SeedConfigurationError("Defina TEST_SEED_PASSWORD com pelo menos 12 caracteres.");
-  const admin = await prisma.user.findUnique({
-    where: { email: "admin.teste@email.com" },
-  });
-  const conference = await prisma.conference.findUnique({
-    where: { name: "Conferência de Teste" },
-  });
-  if (!admin || !conference)
-    throw new SeedConfigurationError("Prepare o administrador e a conferência de teste.");
+  if (!password || password.length < 12 || Buffer.byteLength(password, "utf8") > 72)
+    throw new SeedConfigurationError("Defina TEST_SEED_PASSWORD com pelo menos 12 caracteres e até 72 bytes.");
   const passwordHash = await bcrypt.hash(password, 12);
   await prisma.$transaction(async (tx) => {
-    const existing = await tx.user.findUnique({
-      where: { email: "membro.teste@example.invalid" },
+    const adminEmail = "admin.teste@example.invalid";
+    const memberEmail = "membro.teste@example.invalid";
+    const admin = await tx.user.findUnique({ where: { email: adminEmail } });
+    // Uma conta existente nunca recebe novo cargo, senha ou estado pelo seed.
+    if (admin && (admin.role !== "ADMIN" || !admin.isActive))
+      throw new SeedConfigurationError("A conta administrativa de teste existente não está ativa ou tem outro cargo.");
+    const administrator = admin ?? await tx.user.create({
+      data: { name: "Administrador Fictício", email: adminEmail, passwordHash, role: "ADMIN" },
     });
-    // Não reativar ou alterar privilégios de uma conta existente.
-    if (existing) return;
-    // O CPF anterior já pertence a um membro vinculado a outra conta.
+    const conference = await tx.conference.upsert({
+      where: { name: "Conferência de Teste" },
+      create: { name: "Conferência de Teste" },
+      update: {},
+    });
+    if (!conference.isActive)
+      throw new SeedConfigurationError("A conferência de teste está arquivada.");
+    if (!admin) {
+      const adminCpf = "00000000001";
+      if (await tx.member.findUnique({ where: { cpf: adminCpf }, select: { id: true } }))
+        throw new SeedConfigurationError("O CPF sintético do administrador já está em uso.");
+      const adminMember = await tx.member.create({
+        data: {
+          fullName: "Administrador Fictício",
+          cpf: adminCpf,
+          email: adminEmail,
+          phone: "000000000",
+          address: "Rua de Teste",
+          dateOfBirth: new Date("1990-01-01"),
+          conferenceId: conference.id,
+          createdByUserId: administrator.id,
+        },
+      });
+      await tx.user.update({ where: { id: administrator.id }, data: { memberId: adminMember.id } });
+    }
+    const existing = await tx.user.findUnique({
+      where: { email: memberEmail },
+      include: { member: true },
+    });
+    if (existing) {
+      if (existing.role !== "USER" || !existing.isActive || !existing.member ||
+          existing.member.conferenceId !== conference.id || existing.member.status !== "ACTIVE")
+        throw new SeedConfigurationError("A conta comum de teste existente não tem o vínculo ativo esperado.");
+      return;
+    }
     const cpf = "00000000000";
     if (await tx.member.findUnique({ where: { cpf }, select: { id: true } }))
       throw new SeedConfigurationError("O CPF sintético do seed já está em uso. Escolha outro CPF de teste disponível.");
@@ -41,7 +71,7 @@ async function main() {
         address: "Rua de Teste",
         dateOfBirth: new Date("1995-08-15"),
         conferenceId: conference.id,
-        createdByUserId: admin.id,
+        createdByUserId: administrator.id,
       },
     });
     await tx.user.create({
