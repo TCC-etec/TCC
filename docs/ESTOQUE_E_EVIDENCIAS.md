@@ -31,7 +31,7 @@ Quantidades usam até três casas decimais. A entrada por doação exige local d
 - Concorrência de saldo aprovada conforme relato; a equipe informou consolidação das evidências de saldo e alertas.
 - Confirmar com a equipe como provisionar unidades administrativas e registrar evidências da operação completa.
 - Contas administrativas podem reconciliar e estornar; movimentações rotineiras continuam diretas para membros adultos.
-- A equipe informou consolidação das evidências de saldo, estornos, alertas e permissões. Auditoria de reconciliação permanece ToDo.
+- A equipe informou consolidação das evidências de saldo, estornos, alertas e permissões. Auditoria de reconciliação — Pass informado após o fluxo de verificação.
 - Restrição de saída de estoque por conferência — Pass informado. A rota é `POST /api/stock/exits`. Registrar a evidência HTTP correspondente.
 
 ## Verificações

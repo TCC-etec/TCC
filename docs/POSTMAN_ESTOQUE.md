@@ -16,4 +16,4 @@ Execute as requisições na ordem numérica. A primeira gera um `runId` com o ho
 
 Para testar o limite de idade, a equipe precisa disponibilizar uma conta de teste vinculada a membro menor de 18 anos. Uma movimentação válida deve retornar `422` com `AGE_REQUIREMENT` e não gerar movimento. Uma conta sem membro vinculado também não pode movimentar.
 
-A lógica de reconciliação foi adicionada ao serviço, mas reconciliação e estorno ainda não estão disponíveis para execução pela coleção. Registre esses cenários como planejados até existir o fluxo aprovado e verificável. Guarde apenas evidências com dados fictícios.
+Reconciliação e estorno estão disponíveis nas rotas administrativas descritas em [endpoints](API_ENDPOINTS.md). A coleção pode não incluir essas etapas. O fluxo manual e o Pass informado para auditoria estão em [testes](TESTES_API.md). Guarde apenas evidências com dados fictícios.

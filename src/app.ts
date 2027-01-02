@@ -10,6 +10,8 @@ import { authRouter } from "./routes/auth.routes.js";
 import { apiRateLimit } from "./middlewares/rate-limit.middleware.js";
 
 export const app = express();
+// O número deve corresponder à topologia real, com acesso direto à API bloqueado.
+app.set("trust proxy", env.TRUST_PROXY);
 app.disable("x-powered-by");
 app.use(helmet());
 

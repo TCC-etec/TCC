@@ -1,5 +1,11 @@
 # Plano de execução — SSVP Tech
 
+## Organização das plataformas
+
+App e web compartilham a base Expo, React Native e TypeScript. A estrutura prevista usa Expo Router em `app`, componentes em `src/components`, chamadas HTTP com `fetch` em `src/services` e recursos compartilhados em `src/theme`, `src/types` e `src/hooks`. Validar exportação web, navegação por teclado, formulários e telas pequenas. Avaliar testes de interface quando as telas forem implementadas.
+
+O backend organiza rotas, controladores, serviços, validadores, middlewares e acesso Prisma em `src`. Consulte [inventário](INVENTARIO_API.md) para comandos e migrations e [testes](TESTES_API.md) para resultados.
+
 Plano sem datas de entrega. Consulte [Acompanhamento](ACOMPANHAMENTO.md) para tarefas e testes, [Decisões](DECISOES_INSTITUICAO.md) para regras institucionais e [Roteiro](ROTEIRO_PROJETO.md) para o escopo.
 
 ## Princípios de implementação

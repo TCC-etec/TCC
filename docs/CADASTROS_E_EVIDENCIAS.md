@@ -24,14 +24,14 @@ As rotas de conferências, membros, cargos e famílias estão em `src/routes/reg
 
 ## Verificações
 
-A equipe informou resultado positivo dos testes HTTP de acesso familiar 1 a 8. A listagem de uma conta comum retorna 200 com famílias da própria conferência. Consulta, edição e arquivamento de família de outra conferência retornaram 404. O administrador consultou a família com 200. Visitas e saída destinada a família também respeitaram o escopo. Consulte [resultados](LACUNAS_REVISAO.md) para os detalhes e testes 9 a 11 planejados.
+A equipe informou resultado positivo dos testes HTTP de acesso familiar 1 a 8. A listagem de uma conta comum retorna 200 com famílias da própria conferência. Consulta, edição e arquivamento de família de outra conferência retornaram 404. O administrador consultou a família com 200. Visitas e saída destinada a família também respeitaram o escopo. Consulte [resultados](TESTES_API.md) para os detalhes de concorrência, desempenho e backup.
 
 - Cinco testes de validação passaram com dados fictícios. Cobrem nome de conferência, campos de membro, período de cargo, integrantes e valores familiares e limites de paginação.
-- A geração do Prisma, o build e a verificação de tipos passaram na revisão mais recente registrada em [Plano final](PLANO_FINAL_API.md). O erro de compilação citado em uma etapa anterior foi superado.
-- Os fluxos de persistência dos novos cadastros e as respostas HTTP completas ainda precisam de verificação integrada em ambiente de desenvolvimento. Não foi executada migration nesta etapa.
+- A geração do Prisma, o build e a verificação de tipos passaram na revisão mais recente registrada em [Plano final](ACOMPANHAMENTO.md). O erro de compilação citado em uma etapa anterior foi superado.
+- A equipe informou testes positivos de persistência e acesso. Consulte [testes](TESTES_API.md) para os limites das evidências.
 - O workflow de backend passa a executar `npm test` além das verificações de tipos e build.
 
 ## Pendências
 
-- Verificar os fluxos integrados com dados fictícios, inclusive vínculos, arquivamento e paginação.
+- Manter evidências de vínculos, arquivamento e paginação junto à versão testada.
 - Registrar as evidências finais e atualizar a lista em [Acompanhamento](ACOMPANHAMENTO.md).

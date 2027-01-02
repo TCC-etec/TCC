@@ -26,7 +26,7 @@ Após a correção, execute novamente a coleção desde a primeira requisição.
 
 ## Complementos manuais
 
-Para arquivar um produto, use `POST /api/stock/products/{{productId}}/archive` após terminar as movimentações. A edição de produto não está exposta nas rotas atuais.
+Para arquivar um produto, use `POST /api/stock/products/{{productId}}/archive` após terminar as movimentações. A edição está disponível em `PATCH /api/stock/products/{{productId}}` com ADMIN.
 
 Para arquivar os cadastros, use `POST /api/families/{{familyId}}/archive`, `POST /api/members/{{memberId}}/archive` e, depois de arquivar os vínculos ativos, `POST /api/conferences/{{conferenceId}}/archive`.
 

@@ -24,5 +24,5 @@ Visitas registram data, descrição, autor e instante de cadastro. Administrador
 
 - A equipe informou resultado positivo para aprovação, recusa e publicação. O dia exato e a versão executada devem acompanhar a evidência no Notion.
 - A coleção de negócio inclui cadastro e consulta de visitas. A equipe relatou execução positiva da coleção; registrar a evidência específica da visita.
-- A equipe informou que consultar e registrar visitas de outra conferência retornou 404. Veja os [resultados](LACUNAS_REVISAO.md).
+- A equipe informou que consultar e registrar visitas de outra conferência retornou 404. Veja os [resultados](TESTES_API.md).
 - O commit [9afdd2e](https://github.com/TCC-etec/TCC/commit/9afdd2e) contém a consulta de pedidos e o controle de acesso às famílias. A data do commit não comprova a data de execução.

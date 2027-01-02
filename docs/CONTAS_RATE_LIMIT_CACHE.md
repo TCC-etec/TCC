@@ -6,6 +6,10 @@
 
 ## Limites
 
+### Proxy reverso
+
+O Express aceita `TRUST_PROXY` com o número de saltos confiáveis. O padrão é 0, que ignora cabeçalhos encaminhados. Use 1 apenas se houver exatamente um proxy confiável entre o cliente e a API, com acesso direto à API bloqueado e cabeçalhos saneados pelo proxy. Em topologias variáveis, configure uma função ou lista de redes confiáveis após definir a hospedagem. A configuração não cria infraestrutura de proxy ou termina TLS.
+
 O `express-rate-limit` aplica 200 requisições por minuto por IP em /api. O login admite 10 tentativas malsucedidas em 15 minutos por IP; respostas de sucesso não contam nesse limite. Ao exceder o limite, a API responde 429. Os contadores são locais ao processo e reiniciam com ele. Em múltiplas instâncias, avaliar armazenamento compartilhado e configuração de proxy antes de publicar.
 
 ## Cache

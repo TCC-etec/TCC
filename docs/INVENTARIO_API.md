@@ -15,7 +15,7 @@ npm test
 npm run build
 ```
 
-O script lê os manifests, o schema, os diretórios de migrations e as declarações estáticas de rotas. Não conecta ao banco. O prefixo considera a montagem em `src/app.ts` e `src/routes/registry.routes.ts`. Revise o script se a montagem mudar. Consulte [endpoints](API_ENDPOINTS.md) para os contratos e [evidências](LACUNAS_REVISAO.md) para resultados relatados.
+O script lê os manifests, o schema, os diretórios de migrations e as declarações estáticas de rotas. Não conecta ao banco. O prefixo considera a montagem em `src/app.ts` e `src/routes/registry.routes.ts`. Revise o script se a montagem mudar. Consulte [endpoints](API_ENDPOINTS.md) para os contratos e [evidências](TESTES_API.md) para resultados relatados.
 
 ## Estrutura e comandos
 
@@ -31,7 +31,7 @@ O script lê os manifests, o schema, os diretórios de migrations e as declaraç
 | npm run typecheck / npm test | Verificar tipos / executar suíte |
 | npm run db:generate | Gerar cliente Prisma |
 | npm run db:migrate | Criar e aplicar migration de desenvolvimento; conferir o banco antes |
-| npm run db:seed:test | Seed sintético com ativação e senha externas; exige registros preparatórios |
+| npm run db:seed:test | Seed sintético de ADMIN, USER e conferência, com ativação e senha externas |
 | npm run db:studio | Abrir interface do Prisma para o banco configurado |
 
 ## Migrations versionadas

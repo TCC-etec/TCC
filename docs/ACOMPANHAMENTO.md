@@ -1,10 +1,10 @@
 # Acompanhamento do projeto
 
-Referência atualizada em 24/12/2026. Atualize esta página quando uma entrega, teste ou decisão mudar.
+Referência consolidada em 31/12/2026. Atualize esta página quando uma entrega, teste ou decisão mudar.
 
 ## Lista ToDo
 
-Os estados abaixo refletem os arquivos disponíveis e as verificações já registradas na conversa. Uma implementação presente pode ainda precisar de testes. Nenhum teste foi executado para atualizar esta página.
+Os estados abaixo refletem os arquivos disponíveis e as verificações informadas pela equipe. Consulte [testes](TESTES_API.md) para distinguir execução local e relatos manuais.
 
 | Trabalho | Estado | Teste ou evidência |
 | --- | --- | --- |
@@ -17,16 +17,16 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 | Modelar banco e criar migration de domínio | Implementado | Schema validado e status de migrations atualizado em verificação anterior. Revisão do ER com a equipe depende de registro da equipe. |
 | Fluxo de contas e acesso | Implementado | Login, cadastro administrativo, token, verificação de cargo e conta ativa. A equipe informou teste positivo de permissão administrativa. Registrar evidência HTTP e versão no Notion. |
 | Provisionamento inicial das três contas | Pendente de confirmação | Não há evidência registrada de conclusão. |
-| Cadastros de conferências, membros e famílias | Implementado | A equipe informou aprovação dos testes HTTP 1 a 8 de acesso familiar, visitas e destino de estoque. Veja [evidências](CADASTROS_E_EVIDENCIAS.md) e [resultados](LACUNAS_REVISAO.md). |
+| Cadastros de conferências, membros e famílias | Implementado | A equipe informou aprovação dos testes HTTP 1 a 8 de acesso familiar, visitas e destino de estoque. Veja [evidências](CADASTROS_E_EVIDENCIAS.md) e [resultados](TESTES_API.md). |
 | Visitas, eventos, calendários e aprovações | Implementado | A equipe informou aprovação e recusa positivas. Decisão via API e auditoria na transação. Veja [evidências](EVENTOS_E_VISITAS.md). |
 | Produtos e estoque | Implementado | Edição, reconciliação, estorno e relatório mensal disponíveis. A equipe informou estorno e consulta mensal positivos. Veja [estoque](ESTOQUE_E_EVIDENCIAS.md). |
 | Concorrência e desempenho | Pass informado | Testes 9 e 10 aprovados conforme relato. A equipe informou registro de códigos HTTP, duração e concorrência. |
-| Auditoria | Em andamento | Auditoria de eventos aprovada conforme relato. Auditoria de reconciliação permanece ToDo. |
+| Auditoria | Pass informado | Auditorias de eventos e de reconciliação aprovadas conforme relato da equipe. |
 | Modelos e distribuições de bolsas | Implementado | A equipe informou testes HTTP positivos e rollback em banco isolado, incluindo nova confirmação da integração automatizada. Veja [bolsas](BOLSAS_E_EVIDENCIAS.md). |
-| Referência e preparação final da API | Em andamento | Typecheck, build e 33 testes passaram na execução local desta revisão, com um teste de banco ignorado. Veja [endpoints](API_ENDPOINTS.md) e [plano final](PLANO_FINAL_API.md). |
+| Referência e preparação final da API | Em andamento | Typecheck, build e 33 testes passaram na execução local desta revisão, com um teste de banco ignorado. Veja [endpoints](API_ENDPOINTS.md) e [plano final](ACOMPANHAMENTO.md). |
 | Desativação de contas | Implementado | Pass informado para desativação, 401 do token anterior, 403 para conta comum e proteção de contas ADMIN. |
 | Rate limiter e cache | Implementado | Limites por IP com express-rate-limit e cache local de relatórios com lru-cache. Veja [configuração e limites](CONTAS_RATE_LIMIT_CACHE.md). |
-| Dependências do Prisma CLI | Resolvido conforme revisão da equipe | CLI alinhado a 7.10.1, overrides de `effect` 3.22.1 e `mysql2` 3.25.0. Veja [revisão](REVISAO_API.md). |
+| Dependências do Prisma CLI | Resolvido conforme revisão da equipe | CLI alinhado a 7.10.1, overrides de `effect` 3.22.1 e `mysql2` 3.25.0. Veja [revisão](TESTES_API.md). |
 | Frontend Expo para app e web | Pendente neste repositório | Desenvolver primeiro no app e verificar os mesmos fluxos no navegador. |
 | Preparar operação, backup, treinamento e entrega | Em andamento | Restauração do Neon aprovada conforme relato em 2 minutos, com dados preservados. Registrar versão e procedimento; retenção e treinamento dependem de confirmação. |
 
@@ -52,5 +52,6 @@ Os estados abaixo refletem os arquivos disponíveis e as verificações já regi
 
 - [Decisões da instituição](DECISOES_INSTITUICAO.md)
 - [Roteiro do projeto](ROTEIRO_PROJETO.md)
-- [Plano técnico](PLANO_TECNICO.md)
 - [Plano de execução e decisões de modelagem](PLANO_DE_EXECUCAO.md)
+- [Testes e evidências](TESTES_API.md)
+- [Inventário da API](INVENTARIO_API.md)
